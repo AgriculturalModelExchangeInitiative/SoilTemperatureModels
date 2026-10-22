@@ -1,4 +1,3 @@
-#define _USE_MATH_DEFINES
 #include <cmath>
 #include <iostream>
 #include <vector>
@@ -7,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <map>
+#include <set>
 #include <tuple>
 #include "WithSnowSoilSurfaceTemperature.h"
 using namespace Monica_SoilTemp;
@@ -26,7 +26,7 @@ void WithSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureCompState &s
     //            * name: noSnowSoilSurfaceTemperature
     //                          ** description : soilSurfaceTemperature without snow
     //                          ** inputtype : variable
-    //                          ** variablecategory : state
+    //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 
     //                          ** min : 
@@ -58,12 +58,10 @@ void WithSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureCompState &s
     //                          ** max : 
     //                          ** min : 
     //                          ** unit : °C
-    if (ex.hasSnowCover)
-    {
+    if (ex.hasSnowCover) {
         s.soilSurfaceTemperature = ex.soilSurfaceTemperatureBelowSnow;
     }
-    else
-    {
-        s.soilSurfaceTemperature = s.noSnowSoilSurfaceTemperature;
+    else {
+        s.soilSurfaceTemperature = a.noSnowSoilSurfaceTemperature;
     }
 }

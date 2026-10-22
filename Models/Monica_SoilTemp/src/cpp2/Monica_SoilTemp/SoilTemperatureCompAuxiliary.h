@@ -8,5 +8,6 @@
 namespace Monica_SoilTemp {
 struct SoilTemperatureCompAuxiliary
 {
+    double noSnowSoilSurfaceTemperature{0.0};
 };
 }

@@ -1,4 +1,3 @@
-#define _USE_MATH_DEFINES
 #include <cmath>
 #include <iostream>
 #include <vector>
@@ -7,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <map>
+#include <set>
 #include <tuple>
 #include "SoilTemperature.h"
 using namespace Monica_SoilTemp;
@@ -61,8 +61,7 @@ void SoilTemperature::Init(SoilTemperatureCompState &s, SoilTemperatureCompState
     double hci_1;
     double hci;
     int i;
-    for (i=0 ; i!=noOfSoilLayers ; i+=1)
-    {
+    for (i=0; i!=noOfSoilLayers; i+=1) {
         s.soilTemperature[i] = (1.0 - (float(i) / noOfSoilLayers)) * initialSurfaceTemp + (float(i) / noOfSoilLayers * baseTemp);
     }
     groundLayer = noOfTempLayers - 2;
@@ -73,8 +72,7 @@ void SoilTemperature::Init(SoilTemperatureCompState &s, SoilTemperatureCompState
     s.soilTemperature[bottomLayer] = baseTemp;
     s.V[0] = layerThickness[0];
     s.B[0] = 2.0 / layerThickness[0];
-    for (i=1 ; i!=noOfTempLayers ; i+=1)
-    {
+    for (i=1; i!=noOfTempLayers; i+=1) {
         lti_1 = layerThickness[i - 1];
         lti = layerThickness[i];
         s.B[i] = 2.0 / (lti + lti_1);
@@ -89,8 +87,7 @@ void SoilTemperature::Init(SoilTemperatureCompState &s, SoilTemperatureCompState
     ca = specificHeatCapacityAir;
     dh = densityHumus;
     ch = specificHeatCapacityHumus;
-    for (i=0 ; i!=noOfSoilLayers ; i+=1)
-    {
+    for (i=0; i!=noOfSoilLayers; i+=1) {
         sbdi = soilBulkDensity[i];
         smi = soilMoistureConst[i];
         s.heatConductivity[i] = (3.0 * (sbdi / 1000.0) - 1.7) * 0.001 / (1.0 + ((11.5 - (5.0 * (sbdi / 1000.0))) * std::exp(-50.0 * std::pow(smi / (sbdi / 1000.0), 1.5)))) * 86400.0 * ts * 100.0 * 4.184;
@@ -104,23 +101,20 @@ void SoilTemperature::Init(SoilTemperatureCompState &s, SoilTemperatureCompState
     s.heatConductivity[bottomLayer] = s.heatConductivity[groundLayer];
     s.soilSurfaceTemperature = initialSurfaceTemp;
     s.heatConductivityMean[0] = s.heatConductivity[0];
-    for (i=1 ; i!=noOfTempLayers ; i+=1)
-    {
+    for (i=1; i!=noOfTempLayers; i+=1) {
         lti_1 = layerThickness[i - 1];
         lti = layerThickness[i];
         hci_1 = s.heatConductivity[i - 1];
         hci = s.heatConductivity[i];
         s.heatConductivityMean[i] = (lti_1 * hci_1 + (lti * hci)) / (lti + lti_1);
     }
-    for (i=0 ; i!=noOfTempLayers ; i+=1)
-    {
+    for (i=0; i!=noOfTempLayers; i+=1) {
         s.volumeMatrix[i] = s.V[i] * s.heatCapacity[i];
         s.volumeMatrixOld[i] = s.volumeMatrix[i];
         s.matrixSecondaryDiagonal[i] = -s.B[i] * s.heatConductivityMean[i];
     }
     s.matrixSecondaryDiagonal[bottomLayer + 1] = 0.0;
-    for (i=0 ; i!=noOfTempLayers ; i+=1)
-    {
+    for (i=0; i!=noOfTempLayers; i+=1) {
         s.matrixPrimaryDiagonal[i] = s.volumeMatrix[i] - s.matrixSecondaryDiagonal[i] - s.matrixSecondaryDiagonal[i + 1];
     }
 }
@@ -537,33 +531,27 @@ void SoilTemperature::Calculate_Model(SoilTemperatureCompState &s, SoilTemperatu
     groundLayer = noOfTempLayers - 2;
     bottomLayer = noOfTempLayers - 1;
     s.heatFlow[0] = s.soilSurfaceTemperature * s.B[0] * s.heatConductivityMean[0];
-    for (i=0 ; i!=noOfTempLayers ; i+=1)
-    {
+    for (i=0; i!=noOfTempLayers; i+=1) {
         s.solution[i] = (s.volumeMatrixOld[i] + ((s.volumeMatrix[i] - s.volumeMatrixOld[i]) / layerThickness[i])) * s.soilTemperature[i] + s.heatFlow[i];
     }
     s.matrixDiagonal[0] = s.matrixPrimaryDiagonal[0];
-    for (i=1 ; i!=noOfTempLayers ; i+=1)
-    {
+    for (i=1; i!=noOfTempLayers; i+=1) {
         s.matrixLowerTriangle[i] = s.matrixSecondaryDiagonal[i] / s.matrixDiagonal[(i - 1)];
         s.matrixDiagonal[i] = s.matrixPrimaryDiagonal[i] - (s.matrixLowerTriangle[i] * s.matrixSecondaryDiagonal[i]);
     }
-    for (i=1 ; i!=noOfTempLayers ; i+=1)
-    {
+    for (i=1; i!=noOfTempLayers; i+=1) {
         s.solution[i] = s.solution[i] - (s.matrixLowerTriangle[i] * s.solution[(i - 1)]);
     }
     s.solution[bottomLayer] = s.solution[bottomLayer] / s.matrixDiagonal[bottomLayer];
-    for (i=0 ; i!=bottomLayer ; i+=1)
-    {
+    for (i=0; i!=bottomLayer; i+=1) {
         j = bottomLayer - 1 - i;
         j_1 = j + 1;
         s.solution[j] = s.solution[j] / s.matrixDiagonal[j] - (s.matrixLowerTriangle[j_1] * s.solution[j_1]);
     }
-    for (i=0 ; i!=noOfTempLayers ; i+=1)
-    {
+    for (i=0; i!=noOfTempLayers; i+=1) {
         s.soilTemperature[i] = s.solution[i];
     }
-    for (i=0 ; i!=noOfSoilLayers ; i+=1)
-    {
+    for (i=0; i!=noOfSoilLayers; i+=1) {
         s.volumeMatrixOld[i] = s.volumeMatrix[i];
     }
     s.volumeMatrixOld[groundLayer] = s.volumeMatrix[groundLayer];

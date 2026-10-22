@@ -1,4 +1,3 @@
-#define _USE_MATH_DEFINES
 #include <cmath>
 #include <iostream>
 #include <vector>
@@ -7,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <map>
+#include <set>
 #include <tuple>
 #include "NoSnowSoilSurfaceTemperature.h"
 using namespace Monica_SoilTemp;
@@ -90,8 +90,7 @@ void NoSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureCompState &s, 
     ex.globrad = std::max(8.33, ex.globrad);
     shadingCoefficient = 0.1 + (ex.soilCoverage * dampingFactor + ((1 - ex.soilCoverage) * (1 - dampingFactor)));
     s.soilSurfaceTemperature = (1.0 - shadingCoefficient) * (ex.tmin + ((ex.tmax - ex.tmin) * std::pow(0.03 * ex.globrad, 0.5))) + (shadingCoefficient * s.soilSurfaceTemperature);
-    if (s.soilSurfaceTemperature < 0.0)
-    {
+    if (s.soilSurfaceTemperature < 0.0) {
         s.soilSurfaceTemperature = s.soilSurfaceTemperature * 0.5;
     }
 }

@@ -22,6 +22,5 @@ struct SoilTemperatureCompState
     std::vector<double> heatFlow;
     double soilSurfaceTemperature{0.0};
     std::vector<double> soilTemperature;
-    double noSnowSoilSurfaceTemperature{0.0};
 };
 }
