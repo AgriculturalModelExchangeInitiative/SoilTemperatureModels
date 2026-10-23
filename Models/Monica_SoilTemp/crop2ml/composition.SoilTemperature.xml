@@ -11,11 +11,11 @@
         <ShortDescription>Calculates the soil temperature in all layers and soil surface temperature</ShortDescription>
     </Description>
     <Composition>
-        <Model name="SoilTemperature" id="Monica_SoilTemp.SoilTemperature" filename="unit.SoilTemperature.xml"/>
         <Model name="NoSnowSoilSurfaceTemperature" id="Monica_SoilTemp.NoSnowSoilSurfaceTemperature"
                filename="unit.NoSnowSoilSurfaceTemperature.xml"/>
         <Model name="WithSnowSoilSurfaceTemperature" id="Monica_SoilTemp.WithSnowSoilSurfaceTemperature"
                filename="unit.WithSnowSoilSurfaceTemperature.xml"/>
+        <Model name="SoilTemperature" id="Monica_SoilTemp.SoilTemperature" filename="unit.SoilTemperature.xml"/>
         <Links>
             <InputLink source="tmin" target="NoSnowSoilSurfaceTemperature.tmin"/>
             <InputLink source="tmax" target="NoSnowSoilSurfaceTemperature.tmax"/>

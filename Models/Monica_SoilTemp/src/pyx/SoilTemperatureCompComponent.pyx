@@ -1,8 +1,8 @@
 from datetime import datetime
 from math import *
-from Monica_SoilTemp.soiltemperature import model_soiltemperature, init_soiltemperature
 from Monica_SoilTemp.nosnowsoilsurfacetemperature import model_nosnowsoilsurfacetemperature
 from Monica_SoilTemp.withsnowsoilsurfacetemperature import model_withsnowsoilsurfacetemperature
+from Monica_SoilTemp.soiltemperature import model_soiltemperature, init_soiltemperature
 def model_soiltemperaturecomp(float tmin,
       float tmax,
       float globrad,
@@ -44,8 +44,8 @@ def model_soiltemperaturecomp(float tmin,
       float matrixLowerTriangle[noOfTempLayers],
       float heatFlow[noOfTempLayers]):
     cdef float soilSurfaceTemperature
-    cdef float soilTemperature[noOfTempLayers]
     cdef float noSnowSoilSurfaceTemperature
+    cdef float soilTemperature[noOfTempLayers]
     soilSurfaceTemperature = model_nosnowsoilsurfacetemperature(tmin,tmax,globrad,soilCoverage,dampingFactor,soilSurfaceTemperature)
     noSnowSoilSurfaceTemperature = soilSurfaceTemperature
     soilSurfaceTemperature = model_withsnowsoilsurfacetemperature(noSnowSoilSurfaceTemperature,soilSurfaceTemperatureBelowSnow,hasSnowCover)
@@ -53,7 +53,14 @@ def model_soiltemperaturecomp(float tmin,
 
     return (soilSurfaceTemperature, soilTemperature)
 
-def init_soiltemperaturecomp(int noOfSoilLayers,
+def init_soiltemperaturecomp(float tmin,
+                               float tmax,
+                               float globrad,
+                               float soilCoverage,
+                               float dampingFactor,
+                               float soilSurfaceTemperatureBelowSnow,
+                               bool hasSnowCover,
+                               int noOfSoilLayers,
                                int noOfTempLayers,
                                int noOfTempLayersPlus1,
                                float timeStep,
@@ -72,14 +79,7 @@ def init_soiltemperaturecomp(int noOfSoilLayers,
                                float layerThickness[noOfTempLayers],
                                float soilBulkDensity[noOfSoilLayers],
                                float saturation[noOfSoilLayers],
-                               float soilOrganicMatter[noOfSoilLayers],
-                               float tmin,
-                               float tmax,
-                               float globrad,
-                               float soilCoverage,
-                               float dampingFactor,
-                               float soilSurfaceTemperatureBelowSnow,
-                               bool hasSnowCover):
+                               float soilOrganicMatter[noOfSoilLayers]):
 
     cdef float V[noOfTempLayers]
     cdef float B[noOfTempLayers]
