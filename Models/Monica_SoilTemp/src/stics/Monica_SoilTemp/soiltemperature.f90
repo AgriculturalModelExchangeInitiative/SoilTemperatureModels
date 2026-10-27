@@ -61,32 +61,23 @@ CONTAINS
         REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: saturation
         REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: soilOrganicMatter
         REAL, INTENT(OUT) :: soilSurfaceTemperature
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                soilTemperature
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) :: V
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) :: B
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                volumeMatrix
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                volumeMatrixOld
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: soilTemperature
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: V
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: B
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: volumeMatrix
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: volumeMatrixOld
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) ::  &
                 matrixPrimaryDiagonal
-        REAL , DIMENSION(noOfTempLayersPlus1 ), ALLOCATABLE , INTENT(OUT) ::  &
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) ::  &
                 matrixSecondaryDiagonal
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                heatConductivity
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: heatConductivity
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) ::  &
                 heatConductivityMean
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                heatCapacity
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                solution
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                matrixDiagonal
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                matrixLowerTriangle
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                heatFlow
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: heatCapacity
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: solution
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: matrixDiagonal
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: matrixLowerTriangle
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: heatFlow
         INTEGER:: groundLayer
         INTEGER:: bottomLayer
         REAL:: lti_1
@@ -108,19 +99,47 @@ CONTAINS
         REAL:: hci
         INTEGER:: i
         soilSurfaceTemperature = 0.0
+        ALLOCATE(soilTemperature(noOfTempLayers))
+        ALLOCATE(V(noOfTempLayers))
+        ALLOCATE(B(noOfTempLayers))
+        ALLOCATE(volumeMatrix(noOfTempLayers))
+        ALLOCATE(volumeMatrixOld(noOfTempLayers))
+        ALLOCATE(matrixPrimaryDiagonal(noOfTempLayers))
+        ALLOCATE(matrixSecondaryDiagonal(noOfTempLayersPlus1))
+        ALLOCATE(heatConductivity(noOfTempLayers))
+        ALLOCATE(heatConductivityMean(noOfTempLayers))
+        ALLOCATE(heatCapacity(noOfTempLayers))
+        ALLOCATE(solution(noOfTempLayers))
+        ALLOCATE(matrixDiagonal(noOfTempLayers))
+        ALLOCATE(matrixLowerTriangle(noOfTempLayers))
+        ALLOCATE(heatFlow(noOfTempLayers))
+        ALLOCATE(soilTemperature(noOfTempLayers))
         soilTemperature = 0.0
+        ALLOCATE(V(noOfTempLayers))
         V = 0.0
+        ALLOCATE(B(noOfTempLayers))
         B = 0.0
+        ALLOCATE(volumeMatrix(noOfTempLayers))
         volumeMatrix = 0.0
+        ALLOCATE(volumeMatrixOld(noOfTempLayers))
         volumeMatrixOld = 0.0
+        ALLOCATE(matrixPrimaryDiagonal(noOfTempLayers))
         matrixPrimaryDiagonal = 0.0
+        ALLOCATE(matrixSecondaryDiagonal(noOfTempLayersPlus1))
         matrixSecondaryDiagonal = 0.0
+        ALLOCATE(heatConductivity(noOfTempLayers))
         heatConductivity = 0.0
+        ALLOCATE(heatConductivityMean(noOfTempLayers))
         heatConductivityMean = 0.0
+        ALLOCATE(heatCapacity(noOfTempLayers))
         heatCapacity = 0.0
+        ALLOCATE(solution(noOfTempLayers))
         solution = 0.0
+        ALLOCATE(matrixDiagonal(noOfTempLayers))
         matrixDiagonal = 0.0
+        ALLOCATE(matrixLowerTriangle(noOfTempLayers))
         matrixLowerTriangle = 0.0
+        ALLOCATE(heatFlow(noOfTempLayers))
         heatFlow = 0.0
         DO i = 0 , noOfSoilLayers-1, 1
             soilTemperature(i+1) = (1.0 - (REAL(i) / noOfSoilLayers)) *  &
@@ -246,7 +265,7 @@ CONTAINS
         REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: soilBulkDensity
         REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: saturation
         REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: soilOrganicMatter
-        REAL , DIMENSION(noOfTempLayers ), INTENT(INOUT) :: soilTemperature
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) :: soilTemperature
         REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: V
         REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: B
         REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: volumeMatrix

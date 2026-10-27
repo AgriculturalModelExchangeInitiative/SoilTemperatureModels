@@ -8,8 +8,11 @@ namespace Monica_SoilTemp {
 class SoilTemperatureCompAuxiliary
 {
     private:
+        double noSnowSoilSurfaceTemperature ;
     public:
         SoilTemperatureCompAuxiliary();
+        double getnoSnowSoilSurfaceTemperature();
+        void setnoSnowSoilSurfaceTemperature(double _noSnowSoilSurfaceTemperature);
 
 };
 }

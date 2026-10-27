@@ -18,7 +18,6 @@ public class SoilTemperatureCompState
     private Double [] heatFlow;
     private double soilSurfaceTemperature;
     private Double [] soilTemperature;
-    private double noSnowSoilSurfaceTemperature;
     
     public SoilTemperatureCompState() { }
     
@@ -97,7 +96,6 @@ public class SoilTemperatureCompState
         {
             soilTemperature[i] = toCopy.getsoilTemperature()[i];
         }
-            this.noSnowSoilSurfaceTemperature = toCopy.getnoSnowSoilSurfaceTemperature();
         }
     }
     public Double [] getV()
@@ -189,11 +187,5 @@ public class SoilTemperatureCompState
 
     public void setsoilTemperature(Double [] _soilTemperature)
     { this.soilTemperature= _soilTemperature; } 
-    
-    public double getnoSnowSoilSurfaceTemperature()
-    { return noSnowSoilSurfaceTemperature; }
-
-    public void setnoSnowSoilSurfaceTemperature(double _noSnowSoilSurfaceTemperature)
-    { this.noSnowSoilSurfaceTemperature= _noSnowSoilSurfaceTemperature; } 
     
 }

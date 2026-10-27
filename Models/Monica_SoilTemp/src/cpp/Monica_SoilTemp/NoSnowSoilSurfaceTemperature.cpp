@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <map>
+#include <set>
 #include <tuple>
 #include "NoSnowSoilSurfaceTemperature.h"
 using namespace Monica_SoilTemp;

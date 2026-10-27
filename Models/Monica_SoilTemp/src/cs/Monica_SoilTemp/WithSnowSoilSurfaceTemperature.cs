@@ -4,7 +4,10 @@ using System.Linq;
 public class WithSnowSoilSurfaceTemperature
 {
     
-        public WithSnowSoilSurfaceTemperature() { }
+    /// <summary>
+    /// Constructor of the WithSnowSoilSurfaceTemperature component")
+    /// </summary>  
+    public WithSnowSoilSurfaceTemperature() { }
     
     public void  CalculateModel(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
     {
@@ -21,7 +24,7 @@ public class WithSnowSoilSurfaceTemperature
     //            * name: noSnowSoilSurfaceTemperature
     //                          ** description : soilSurfaceTemperature without snow
     //                          ** inputtype : variable
-    //                          ** variablecategory : state
+    //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 
     //                          ** min : 
@@ -53,7 +56,7 @@ public class WithSnowSoilSurfaceTemperature
     //                          ** max : 
     //                          ** min : 
     //                          ** unit : °C
-        double noSnowSoilSurfaceTemperature = s.noSnowSoilSurfaceTemperature;
+        double noSnowSoilSurfaceTemperature = a.noSnowSoilSurfaceTemperature;
         double soilSurfaceTemperatureBelowSnow = ex.soilSurfaceTemperatureBelowSnow;
         bool hasSnowCover = ex.hasSnowCover;
         double soilSurfaceTemperature;

@@ -23,7 +23,6 @@ class SoilTemperatureCompState
         std::vector<double> heatFlow ;
         double soilSurfaceTemperature ;
         std::vector<double> soilTemperature ;
-        double noSnowSoilSurfaceTemperature ;
     public:
         SoilTemperatureCompState();
         std::vector<double> & getV();
@@ -56,8 +55,6 @@ class SoilTemperatureCompState
         void setsoilSurfaceTemperature(double _soilSurfaceTemperature);
         std::vector<double> & getsoilTemperature();
         void setsoilTemperature(const std::vector<double> &  _soilTemperature);
-        double getnoSnowSoilSurfaceTemperature();
-        void setnoSnowSoilSurfaceTemperature(double _noSnowSoilSurfaceTemperature);
 
 };
 }

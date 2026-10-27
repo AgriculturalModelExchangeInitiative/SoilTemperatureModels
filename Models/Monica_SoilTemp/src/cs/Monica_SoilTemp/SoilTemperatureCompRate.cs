@@ -4,14 +4,17 @@ using System.Collections.Generic;
 public class SoilTemperatureCompRate 
 {
     
-        public SoilTemperatureCompRate() { }
+    /// <summary>
+    /// Constructor of the SoilTemperatureCompRate component")
+    /// </summary>  
+    public SoilTemperatureCompRate() { }
     
     
     public SoilTemperatureCompRate(SoilTemperatureCompRate toCopy, bool copyAll) // copy constructor 
     {
-    if (copyAll)
-    {
+        if (copyAll)
+        {
     
-    }
+        }
     }
 }

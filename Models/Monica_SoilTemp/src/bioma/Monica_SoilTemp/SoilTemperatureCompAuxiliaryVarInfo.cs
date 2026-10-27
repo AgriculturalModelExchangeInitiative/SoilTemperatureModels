@@ -6,33 +6,47 @@ using System.Reflection;
 using CRA.ModelLayer.ParametersManagement;   
 
 namespace SoilTemperatureComp.DomainClass
-{
-    public class SoilTemperatureCompAuxiliaryVarInfo : IVarInfoClass
-    {
+                                {
+                                    public class SoilTemperatureCompAuxiliaryVarInfo : IVarInfoClass
+                                    {
+                                        static VarInfo _noSnowSoilSurfaceTemperature = new VarInfo();
 
-        static SoilTemperatureCompAuxiliaryVarInfo()
-        {
-            SoilTemperatureCompAuxiliaryVarInfo.DescribeVariables();
-        }
+                                        static SoilTemperatureCompAuxiliaryVarInfo()
+                                        {
+                                            SoilTemperatureCompAuxiliaryVarInfo.DescribeVariables();
+                                        }
 
-        public virtual string Description
-        {
-            get { return "SoilTemperatureCompAuxiliary Domain class of the component";}
-        }
+                                        public virtual string Description
+                                        {
+                                            get { return "SoilTemperatureCompAuxiliary Domain class of the component";}
+                                        }
 
-        public string URL
-        {
-            get { return "http://" ;}
-        }
+                                        public string URL
+                                        {
+                                            get { return "http://" ;}
+                                        }
 
-        public string DomainClassOfReference
-        {
-            get { return "SoilTemperatureCompAuxiliary";}
-        }
+                                        public string DomainClassOfReference
+                                        {
+                                            get { return "SoilTemperatureCompAuxiliary";}
+                                        }
 
-        static void DescribeVariables()
-        {
-        }
+                                        public static  VarInfo noSnowSoilSurfaceTemperature
+                                        {
+                                            get { return _noSnowSoilSurfaceTemperature;}
+                                        }
 
-    }
-}
+                                        static void DescribeVariables()
+                                        {
+                                            _noSnowSoilSurfaceTemperature.Name = "noSnowSoilSurfaceTemperature";
+                                            _noSnowSoilSurfaceTemperature.Description = "soilSurfaceTemperature without snow";
+                                            _noSnowSoilSurfaceTemperature.MaxValue = -1D;
+                                            _noSnowSoilSurfaceTemperature.MinValue = -1D;
+                                            _noSnowSoilSurfaceTemperature.DefaultValue = 0.0;
+                                            _noSnowSoilSurfaceTemperature.Units = "°C";
+                                            _noSnowSoilSurfaceTemperature.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
+
+                                        }
+
+                                    }
+                                }

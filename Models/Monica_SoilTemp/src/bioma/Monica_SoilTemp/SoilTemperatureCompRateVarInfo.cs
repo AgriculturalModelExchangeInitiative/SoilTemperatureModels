@@ -6,33 +6,33 @@ using System.Reflection;
 using CRA.ModelLayer.ParametersManagement;   
 
 namespace SoilTemperatureComp.DomainClass
-{
-    public class SoilTemperatureCompRateVarInfo : IVarInfoClass
-    {
+                                {
+                                    public class SoilTemperatureCompRateVarInfo : IVarInfoClass
+                                    {
 
-        static SoilTemperatureCompRateVarInfo()
-        {
-            SoilTemperatureCompRateVarInfo.DescribeVariables();
-        }
+                                        static SoilTemperatureCompRateVarInfo()
+                                        {
+                                            SoilTemperatureCompRateVarInfo.DescribeVariables();
+                                        }
 
-        public virtual string Description
-        {
-            get { return "SoilTemperatureCompRate Domain class of the component";}
-        }
+                                        public virtual string Description
+                                        {
+                                            get { return "SoilTemperatureCompRate Domain class of the component";}
+                                        }
 
-        public string URL
-        {
-            get { return "http://" ;}
-        }
+                                        public string URL
+                                        {
+                                            get { return "http://" ;}
+                                        }
 
-        public string DomainClassOfReference
-        {
-            get { return "SoilTemperatureCompRate";}
-        }
+                                        public string DomainClassOfReference
+                                        {
+                                            get { return "SoilTemperatureCompRate";}
+                                        }
 
-        static void DescribeVariables()
-        {
-        }
+                                        static void DescribeVariables()
+                                        {
+                                        }
 
-    }
-}
+                                    }
+                                }

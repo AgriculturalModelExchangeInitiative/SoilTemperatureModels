@@ -18,7 +18,7 @@ namespace Models.Crop2ML;
 ///            * name: noSnowSoilSurfaceTemperature
 ///                          ** description : soilSurfaceTemperature without snow
 ///                          ** inputtype : variable
-///                          ** variablecategory : state
+///                          ** variablecategory : auxiliary
 ///                          ** datatype : DOUBLE
 ///                          ** max : 
 ///                          ** min : 
@@ -65,7 +65,7 @@ public class WithSnowSoilSurfaceTemperature
     /// </summary>
     public void  CalculateModel(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
     {
-        double noSnowSoilSurfaceTemperature = s.noSnowSoilSurfaceTemperature;
+        double noSnowSoilSurfaceTemperature = a.noSnowSoilSurfaceTemperature;
         double soilSurfaceTemperatureBelowSnow = ex.soilSurfaceTemperatureBelowSnow;
         bool hasSnowCover = ex.hasSnowCover;
         double soilSurfaceTemperature;

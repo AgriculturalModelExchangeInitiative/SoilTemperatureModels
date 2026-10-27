@@ -1,10 +1,55 @@
 library(gsubfn)
-library (gsubfn) 
-setwd('/src/r')
-source('Soiltemperature.r')
-source('Nosnowsoilsurfacetemperature.r')
-source('Withsnowsoilsurfacetemperature.r')
 
+#' SoilTemperature model
+#'
+#' This function compute the SoilTemperature model
+#' @param tmin (°C) the days min air temperature exogenous (, -50.0-70.0) 
+#' @param tmax (°C) the days max air temperature exogenous (, -50.0-70.0) 
+#' @param globrad (MJ/m**2/d) the days global radiation exogenous (0.0, 0.0-30.0) 
+#' @param dampingFactor (dimensionless) dampingFactor constant (0.8, -) 
+#' @param soilCoverage (dimensionless) soilCoverage exogenous (0.0, 0.0-) 
+#' @param soilSurfaceTemperatureBelowSnow (°C) soilSurfaceTemperature below snow cover exogenous (0.0, -) 
+#' @param hasSnowCover (dimensionless) is soil covered by snow exogenous (false, -) 
+#' @param timeStep (dimensionless) timeStep constant (1.0, -) 
+#' @param soilMoistureConst (m**3/m**3) constant soilmoisture during the model run constant (, -) 
+#' @param baseTemp (°C) baseTemperature constant (9.5, -) 
+#' @param initialSurfaceTemp (°C) initialSurfaceTemperature constant (10.0, -) 
+#' @param densityAir (kg/m**3) DensityAir constant (1.25, -) 
+#' @param specificHeatCapacityAir (J/kg/K) SpecificHeatCapacityAir constant (1005.0, -) 
+#' @param densityHumus (kg/m**3) DensityHumus constant (1300.0, -) 
+#' @param specificHeatCapacityHumus (J/kg/K) SpecificHeatCapacityHumus constant (1920.0, -) 
+#' @param densityWater (kg/m**3) DensityWater constant (1000.0, -) 
+#' @param specificHeatCapacityWater (J/kg/K) SpecificHeatCapacityWater constant (4192.0, -) 
+#' @param quartzRawDensity (kg/m**3) QuartzRawDensity constant (2650.0, -) 
+#' @param specificHeatCapacityQuartz (J/kg/K) SpecificHeatCapacityQuartz constant (750.0, -) 
+#' @param nTau (?) NTau constant (0.65, -) 
+#' @param noOfTempLayers (dimensionless) noOfTempLayers=noOfSoilLayers+2 constant (22, -) 
+#' @param noOfTempLayersPlus1 (dimensionless) for matrixSecondaryDiagonal constant (23, -) 
+#' @param noOfSoilLayers (dimensionless) noOfSoilLayers constant (20, -) 
+#' @param layerThickness (m) layerThickness constant (, -) 
+#' @param soilBulkDensity (kg/m**3) bulkDensity constant (, -) 
+#' @param saturation (m**3/m**3) saturation constant (, -) 
+#' @param soilOrganicMatter (m**3/m**3) soilOrganicMatter constant (, -) 
+#' @param V (°C) V state (, -) 
+#' @param B (°C) B state (, -) 
+#' @param volumeMatrix (°C) volumeMatrix state (, -) 
+#' @param volumeMatrixOld (°C) volumeMatrixOld state (, -) 
+#' @param matrixPrimaryDiagonal (°C) matrixPrimaryDiagonal state (, -) 
+#' @param matrixSecondaryDiagonal (°C) matrixSecondaryDiagonal state (, -) 
+#' @param heatConductivity (°C) heatConductivity state (, -) 
+#' @param heatConductivityMean (°C) heatConductivityMean state (, -) 
+#' @param heatCapacity (°C) heatCapacity state (, -) 
+#' @param solution (°C) solution state (, -) 
+#' @param matrixDiagonal (°C) matrixDiagonal state (, -) 
+#' @param matrixLowerTriangle (°C) matrixLowerTriangle state (, -) 
+#' @param heatFlow (°C) heatFlow state (, -) 
+#'
+#' @return
+#' \describe{
+#'   \item{soilSurfaceTemperature (°C)}{soilSurfaceTemperature state (-)} 
+#'   \item{soilTemperature (°C)}{soilTemperature next day state (-)} 
+#' }
+#' @export
 model_soiltemperaturecomp <- function (tmin,
          tmax,
          globrad,
@@ -45,413 +90,110 @@ model_soiltemperaturecomp <- function (tmin,
          matrixDiagonal,
          matrixLowerTriangle,
          heatFlow){
-    #'- Name: SoilTemperatureComp -Version: 1, -Time step: 1
-    #'- Description:
-    #'            * Title: SoilTemperature model
-    #'            * Authors: Michael Berg-Mohnicke
-    #'            * Reference: None
-    #'            * Institution: ZALF e.V.
-    #'            * ExtendedDescription: None
-    #'            * ShortDescription: Calculates the soil temperature in all layers and soil surface temperature
-    #'- inputs:
-    #'            * name: tmin
-    #'                          ** description : the days min air temperature
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : exogenous
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 70.0
-    #'                          ** min : -50.0
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: tmax
-    #'                          ** description : the days max air temperature
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : exogenous
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 70.0
-    #'                          ** min : -50.0
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: globrad
-    #'                          ** description : the days global radiation
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : exogenous
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 30.0
-    #'                          ** min : 0.0
-    #'                          ** default : 0.0
-    #'                          ** unit : MJ/m**2/d
-    #'            * name: dampingFactor
-    #'                          ** description : dampingFactor
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 0.8
-    #'                          ** unit : dimensionless
-    #'            * name: soilCoverage
-    #'                          ** description : soilCoverage
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : exogenous
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 0.0
-    #'                          ** default : 0.0
-    #'                          ** unit : dimensionless
-    #'            * name: soilSurfaceTemperatureBelowSnow
-    #'                          ** description : soilSurfaceTemperature below snow cover
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : exogenous
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 0.0
-    #'                          ** unit : °C
-    #'            * name: hasSnowCover
-    #'                          ** description : is soil covered by snow
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : exogenous
-    #'                          ** datatype : BOOLEAN
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : false
-    #'                          ** unit : dimensionless
-    #'            * name: timeStep
-    #'                          ** description : timeStep
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 1.0
-    #'                          ** unit : dimensionless
-    #'            * name: soilMoistureConst
-    #'                          ** description : constant soilmoisture during the model run
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfSoilLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : m**3/m**3
-    #'            * name: baseTemp
-    #'                          ** description : baseTemperature
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 9.5
-    #'                          ** unit : °C
-    #'            * name: initialSurfaceTemp
-    #'                          ** description : initialSurfaceTemperature
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 10.0
-    #'                          ** unit : °C
-    #'            * name: densityAir
-    #'                          ** description : DensityAir
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 1.25
-    #'                          ** unit : kg/m**3
-    #'            * name: specificHeatCapacityAir
-    #'                          ** description : SpecificHeatCapacityAir
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 1005.0
-    #'                          ** unit : J/kg/K
-    #'            * name: densityHumus
-    #'                          ** description : DensityHumus
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 1300.0
-    #'                          ** unit : kg/m**3
-    #'            * name: specificHeatCapacityHumus
-    #'                          ** description : SpecificHeatCapacityHumus
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 1920.0
-    #'                          ** unit : J/kg/K
-    #'            * name: densityWater
-    #'                          ** description : DensityWater
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 1000.0
-    #'                          ** unit : kg/m**3
-    #'            * name: specificHeatCapacityWater
-    #'                          ** description : SpecificHeatCapacityWater
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 4192.0
-    #'                          ** unit : J/kg/K
-    #'            * name: quartzRawDensity
-    #'                          ** description : QuartzRawDensity
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 2650.0
-    #'                          ** unit : kg/m**3
-    #'            * name: specificHeatCapacityQuartz
-    #'                          ** description : SpecificHeatCapacityQuartz
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 750.0
-    #'                          ** unit : J/kg/K
-    #'            * name: nTau
-    #'                          ** description : NTau
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 0.65
-    #'                          ** unit : ?
-    #'            * name: noOfTempLayers
-    #'                          ** description : noOfTempLayers=noOfSoilLayers+2
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : INT
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 22
-    #'                          ** unit : dimensionless
-    #'            * name: noOfTempLayersPlus1
-    #'                          ** description : for matrixSecondaryDiagonal
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : INT
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 23
-    #'                          ** unit : dimensionless
-    #'            * name: noOfSoilLayers
-    #'                          ** description : noOfSoilLayers
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : INT
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 20
-    #'                          ** unit : dimensionless
-    #'            * name: layerThickness
-    #'                          ** description : layerThickness
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : m
-    #'            * name: soilBulkDensity
-    #'                          ** description : bulkDensity
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfSoilLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : kg/m**3
-    #'            * name: saturation
-    #'                          ** description : saturation
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfSoilLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : m**3/m**3
-    #'            * name: soilOrganicMatter
-    #'                          ** description : soilOrganicMatter
-    #'                          ** inputtype : parameter
-    #'                          ** parametercategory : constant
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfSoilLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : m**3/m**3
-    #'            * name: V
-    #'                          ** description : V
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: B
-    #'                          ** description : B
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: volumeMatrix
-    #'                          ** description : volumeMatrix
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: volumeMatrixOld
-    #'                          ** description : volumeMatrixOld
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: matrixPrimaryDiagonal
-    #'                          ** description : matrixPrimaryDiagonal
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: matrixSecondaryDiagonal
-    #'                          ** description : matrixSecondaryDiagonal
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayersPlus1
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: heatConductivity
-    #'                          ** description : heatConductivity
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: heatConductivityMean
-    #'                          ** description : heatConductivityMean
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: heatCapacity
-    #'                          ** description : heatCapacity
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: solution
-    #'                          ** description : solution
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: matrixDiagonal
-    #'                          ** description : matrixDiagonal
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: matrixLowerTriangle
-    #'                          ** description : matrixLowerTriangle
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'            * name: heatFlow
-    #'                          ** description : heatFlow
-    #'                          ** inputtype : variable
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : noOfTempLayers
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** default : 
-    #'                          ** unit : °C
-    #'- outputs:
-    #'            * name: soilSurfaceTemperature
-    #'                          ** description : soilSurfaceTemperature
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLE
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** unit : °C
-    #'            * name: soilTemperature
-    #'                          ** description : soilTemperature next day
-    #'                          ** variablecategory : state
-    #'                          ** datatype : DOUBLEARRAY
-    #'                          ** len : 22
-    #'                          ** max : 
-    #'                          ** min : 
-    #'                          ** unit : °C
+    soilSurfaceTemperature <- 0.0
+    noSnowSoilSurfaceTemperature <- 0.0
     soilTemperature <- vector(,noOfTempLayers)
     soilSurfaceTemperature <- model_nosnowsoilsurfacetemperature(tmin, tmax, globrad, soilCoverage, dampingFactor, soilSurfaceTemperature)
     noSnowSoilSurfaceTemperature <- soilSurfaceTemperature
     soilSurfaceTemperature <- model_withsnowsoilsurfacetemperature(noSnowSoilSurfaceTemperature, soilSurfaceTemperatureBelowSnow, hasSnowCover)
     soilTemperature <- model_soiltemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, soilSurfaceTemperature, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow)
     return (list ("soilSurfaceTemperature" = soilSurfaceTemperature,"soilTemperature" = soilTemperature))
+}
+
+#' Initialization of the SoilTemperature model
+#' 
+#' This function initialize the SoilTemperature model
+#' @param tmin (°C) the days min air temperature exogenous (, -50.0-70.0) 
+#' @param tmax (°C) the days max air temperature exogenous (, -50.0-70.0) 
+#' @param globrad (MJ/m**2/d) the days global radiation exogenous (0.0, 0.0-30.0) 
+#' @param soilCoverage (dimensionless) soilCoverage exogenous (0.0, 0.0-) 
+#' @param dampingFactor (dimensionless) dampingFactor constant (0.8, -) 
+#' @param soilSurfaceTemperatureBelowSnow (°C) soilSurfaceTemperature below snow cover exogenous (0.0, -) 
+#' @param hasSnowCover (dimensionless) is soil covered by snow exogenous (false, -) 
+#' @param noOfSoilLayers (dimensionless) noOfSoilLayers constant (20, -) 
+#' @param noOfTempLayers (dimensionless) noOfTempLayers=noOfSoilLayers+2 constant (22, -) 
+#' @param noOfTempLayersPlus1 (dimensionless) for matrixSecondaryDiagonal constant (23, -) 
+#' @param timeStep (dimensionless) timeStep constant (1.0, -) 
+#' @param soilMoistureConst (m**3/m**3) constant soilmoisture during the model run constant (, -) 
+#' @param baseTemp (°C) baseTemperature constant (9.5, -) 
+#' @param initialSurfaceTemp (°C) initialSurfaceTemperature constant (10.0, -) 
+#' @param densityAir (kg/m**3) DensityAir constant (1.25, -) 
+#' @param specificHeatCapacityAir (J/kg/K) SpecificHeatCapacityAir constant (1005.0, -) 
+#' @param densityHumus (kg/m**3) DensityHumus constant (1300.0, -) 
+#' @param specificHeatCapacityHumus (J/kg/K) SpecificHeatCapacityHumus constant (1920.0, -) 
+#' @param densityWater (kg/m**3) DensityWater constant (1000.0, -) 
+#' @param specificHeatCapacityWater (J/kg/K) SpecificHeatCapacityWater constant (4192.0, -) 
+#' @param quartzRawDensity (kg/m**3) QuartzRawDensity constant (2650.0, -) 
+#' @param specificHeatCapacityQuartz (J/kg/K) SpecificHeatCapacityQuartz constant (750.0, -) 
+#' @param nTau (?) NTau constant (0.65, -) 
+#' @param layerThickness (m) layerThickness constant (, -) 
+#' @param soilBulkDensity (kg/m**3) bulkDensity constant (, -) 
+#' @param saturation (m**3/m**3) saturation constant (, -) 
+#' @param soilOrganicMatter (m**3/m**3) soilOrganicMatter constant (, -) 
+#'
+#' @return
+#' \describe{
+#'   \item{soilSurfaceTemperature (°C)}{soilSurfaceTemperature state (-)}
+#'   \item{soilTemperature (°C)}{soilTemperature next day state (-)}
+#' }
+#' @export
+init_soiltemperaturecomp <- function (tmin,
+         tmax,
+         globrad,
+         soilCoverage,
+         dampingFactor,
+         soilSurfaceTemperatureBelowSnow,
+         hasSnowCover,
+         noOfSoilLayers,
+         noOfTempLayers,
+         noOfTempLayersPlus1,
+         timeStep,
+         soilMoistureConst,
+         baseTemp,
+         initialSurfaceTemp,
+         densityAir,
+         specificHeatCapacityAir,
+         densityHumus,
+         specificHeatCapacityHumus,
+         densityWater,
+         specificHeatCapacityWater,
+         quartzRawDensity,
+         specificHeatCapacityQuartz,
+         nTau,
+         layerThickness,
+         soilBulkDensity,
+         saturation,
+         soilOrganicMatter){
+    V <- vector(,noOfTempLayers)
+    B <- vector(,noOfTempLayers)
+    volumeMatrix <- vector(,noOfTempLayers)
+    volumeMatrixOld <- vector(,noOfTempLayers)
+    matrixPrimaryDiagonal <- vector(,noOfTempLayers)
+    matrixSecondaryDiagonal <- vector(,noOfTempLayersPlus1)
+    heatConductivity <- vector(,noOfTempLayers)
+    heatConductivityMean <- vector(,noOfTempLayers)
+    heatCapacity <- vector(,noOfTempLayers)
+    solution <- vector(,noOfTempLayers)
+    matrixDiagonal <- vector(,noOfTempLayers)
+    matrixLowerTriangle <- vector(,noOfTempLayers)
+    heatFlow <- vector(,noOfTempLayers)
+    soilSurfaceTemperature <- 0.0
+    soilTemperature <- vector(,22)
+    result <-  init_soiltemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter)
+    soilSurfaceTemperature <- result[[1]]
+    soilTemperature <- result[[2]]
+    V <- result[[3]]
+    B <- result[[4]]
+    volumeMatrix <- result[[5]]
+    volumeMatrixOld <- result[[6]]
+    matrixPrimaryDiagonal <- result[[7]]
+    matrixSecondaryDiagonal <- result[[8]]
+    heatConductivity <- result[[9]]
+    heatConductivityMean <- result[[10]]
+    heatCapacity <- result[[11]]
+    solution <- result[[12]]
+    matrixDiagonal <- result[[13]]
+    matrixLowerTriangle <- result[[14]]
+    heatFlow <- result[[15]]
+    return (list ("soilSurfaceTemperature" = soilSurfaceTemperature,"soilTemperature" = soilTemperature,"V" = V,"B" = B,"volumeMatrix" = volumeMatrix,"volumeMatrixOld" = volumeMatrixOld,"matrixPrimaryDiagonal" = matrixPrimaryDiagonal,"matrixSecondaryDiagonal" = matrixSecondaryDiagonal,"heatConductivity" = heatConductivity,"heatConductivityMean" = heatConductivityMean,"heatCapacity" = heatCapacity,"solution" = solution,"matrixDiagonal" = matrixDiagonal,"matrixLowerTriangle" = matrixLowerTriangle,"heatFlow" = heatFlow))
 }

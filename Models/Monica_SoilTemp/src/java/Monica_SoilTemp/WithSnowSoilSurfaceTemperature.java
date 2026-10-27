@@ -22,7 +22,7 @@ public class WithSnowSoilSurfaceTemperature
     //            * name: noSnowSoilSurfaceTemperature
     //                          ** description : soilSurfaceTemperature without snow
     //                          ** inputtype : variable
-    //                          ** variablecategory : state
+    //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 
     //                          ** min : 
@@ -54,7 +54,7 @@ public class WithSnowSoilSurfaceTemperature
     //                          ** max : 
     //                          ** min : 
     //                          ** unit : °C
-        double noSnowSoilSurfaceTemperature = s.getnoSnowSoilSurfaceTemperature();
+        double noSnowSoilSurfaceTemperature = a.getnoSnowSoilSurfaceTemperature();
         double soilSurfaceTemperatureBelowSnow = ex.getsoilSurfaceTemperatureBelowSnow();
         Boolean hasSnowCover = ex.gethasSnowCover();
         double soilSurfaceTemperature;

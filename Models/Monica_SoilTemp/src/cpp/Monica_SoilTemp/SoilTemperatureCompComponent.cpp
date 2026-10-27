@@ -115,7 +115,7 @@ void SoilTemperatureCompComponent::setsoilOrganicMatter(const std::vector<double
 void SoilTemperatureCompComponent::Calculate_Model(SoilTemperatureCompState &s, SoilTemperatureCompState &s1, SoilTemperatureCompRate &r, SoilTemperatureCompAuxiliary &a, SoilTemperatureCompExogenous &ex)
 {
     _NoSnowSoilSurfaceTemperature.Calculate_Model(s, s1, r, a, ex);
-    s.setnoSnowSoilSurfaceTemperature(s.getsoilSurfaceTemperature());
+    a.setnoSnowSoilSurfaceTemperature(s.getsoilSurfaceTemperature());
     _WithSnowSoilSurfaceTemperature.Calculate_Model(s, s1, r, a, ex);
     _SoilTemperature.Calculate_Model(s, s1, r, a, ex);
 }
@@ -162,4 +162,10 @@ SoilTemperatureCompComponent::SoilTemperatureCompComponent(SoilTemperatureCompCo
     soilOrganicMatter[i] = toCopy.getsoilOrganicMatter()[i];
 }
 
+}
+
+
+void SoilTemperatureCompComponent::Init(SoilTemperatureCompState &s, SoilTemperatureCompState &s1, SoilTemperatureCompRate &r, SoilTemperatureCompAuxiliary &a, SoilTemperatureCompExogenous &ex)
+{
+    _SoilTemperature.Init(s, s1, r, a, ex);
 }

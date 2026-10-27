@@ -1,6 +1,6 @@
-#include "SoilTemperature.h"
 #include "NoSnowSoilSurfaceTemperature.h"
 #include "WithSnowSoilSurfaceTemperature.h"
+#include "SoilTemperature.h"
 
 namespace Monica_SoilTemp {
 class SoilTemperatureCompComponent
@@ -75,9 +75,9 @@ class SoilTemperatureCompComponent
         std::vector<double> & getsoilOrganicMatter();
         void setsoilOrganicMatter(const std::vector<double> &  _soilOrganicMatter);
 
-        SoilTemperature _SoilTemperature;
         NoSnowSoilSurfaceTemperature _NoSnowSoilSurfaceTemperature;
         WithSnowSoilSurfaceTemperature _WithSnowSoilSurfaceTemperature;
+        SoilTemperature _SoilTemperature;
 
 };
 }

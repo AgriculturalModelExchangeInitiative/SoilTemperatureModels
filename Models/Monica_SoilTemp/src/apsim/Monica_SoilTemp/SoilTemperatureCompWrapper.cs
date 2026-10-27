@@ -89,23 +89,23 @@ class SoilTemperatureCompWrapper :  Model
     /// </summary>
     private void loadParameters()
     {
-        soiltemperaturecompComponent.dampingFactor = null; // To be modified
-        soiltemperaturecompComponent.timeStep = null; // To be modified
+        soiltemperaturecompComponent.dampingFactor = 0.8; 
+        soiltemperaturecompComponent.timeStep = 1.0; 
         soiltemperaturecompComponent.soilMoistureConst = null; // To be modified
-        soiltemperaturecompComponent.baseTemp = null; // To be modified
-        soiltemperaturecompComponent.initialSurfaceTemp = null; // To be modified
-        soiltemperaturecompComponent.densityAir = null; // To be modified
-        soiltemperaturecompComponent.specificHeatCapacityAir = null; // To be modified
-        soiltemperaturecompComponent.densityHumus = null; // To be modified
-        soiltemperaturecompComponent.specificHeatCapacityHumus = null; // To be modified
-        soiltemperaturecompComponent.densityWater = null; // To be modified
-        soiltemperaturecompComponent.specificHeatCapacityWater = null; // To be modified
-        soiltemperaturecompComponent.quartzRawDensity = null; // To be modified
-        soiltemperaturecompComponent.specificHeatCapacityQuartz = null; // To be modified
-        soiltemperaturecompComponent.nTau = null; // To be modified
-        soiltemperaturecompComponent.noOfTempLayers = null; // To be modified
-        soiltemperaturecompComponent.noOfTempLayersPlus1 = null; // To be modified
-        soiltemperaturecompComponent.noOfSoilLayers = null; // To be modified
+        soiltemperaturecompComponent.baseTemp = 9.5; 
+        soiltemperaturecompComponent.initialSurfaceTemp = 10.0; 
+        soiltemperaturecompComponent.densityAir = 1.25; 
+        soiltemperaturecompComponent.specificHeatCapacityAir = 1005.0; 
+        soiltemperaturecompComponent.densityHumus = 1300.0; 
+        soiltemperaturecompComponent.specificHeatCapacityHumus = 1920.0; 
+        soiltemperaturecompComponent.densityWater = 1000.0; 
+        soiltemperaturecompComponent.specificHeatCapacityWater = 4192.0; 
+        soiltemperaturecompComponent.quartzRawDensity = 2650.0; 
+        soiltemperaturecompComponent.specificHeatCapacityQuartz = 750.0; 
+        soiltemperaturecompComponent.nTau = 0.65; 
+        soiltemperaturecompComponent.noOfTempLayers = 22; 
+        soiltemperaturecompComponent.noOfTempLayersPlus1 = 23; 
+        soiltemperaturecompComponent.noOfSoilLayers = 20; 
         soiltemperaturecompComponent.layerThickness = null; // To be modified
         soiltemperaturecompComponent.soilBulkDensity = null; // To be modified
         soiltemperaturecompComponent.saturation = null; // To be modified

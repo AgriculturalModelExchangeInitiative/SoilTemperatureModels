@@ -194,9 +194,9 @@ namespace SoilTemperatureComp.Strategies
             _outputs0_0.Add(pd21);
             mo0_0.Outputs=_outputs0_0;
             List<string> lAssStrat0_0 = new List<string>();
-            lAssStrat0_0.Add(typeof(SoilTemperatureComp.Strategies.SoilTemperature).FullName);
             lAssStrat0_0.Add(typeof(SoilTemperatureComp.Strategies.NoSnowSoilSurfaceTemperature).FullName);
             lAssStrat0_0.Add(typeof(SoilTemperatureComp.Strategies.WithSnowSoilSurfaceTemperature).FullName);
+            lAssStrat0_0.Add(typeof(SoilTemperatureComp.Strategies.SoilTemperature).FullName);
             mo0_0.AssociatedStrategies = lAssStrat0_0;
             _modellingOptionsManager = new ModellingOptionsManager(mo0_0);
             SetStaticParametersVarInfoDefinitions();
@@ -497,9 +497,9 @@ namespace SoilTemperatureComp.Strategies
         public void SetParametersDefaultValue()
         {
             _modellingOptionsManager.SetParametersDefaultValue();
-            _SoilTemperature.SetParametersDefaultValue();
             _NoSnowSoilSurfaceTemperature.SetParametersDefaultValue();
             _WithSnowSoilSurfaceTemperature.SetParametersDefaultValue();
+            _SoilTemperature.SetParametersDefaultValue();
         }
 
         private static void SetStaticParametersVarInfoDefinitions()
@@ -796,9 +796,9 @@ namespace SoilTemperatureComp.Strategies
                 if(r42.ApplicableVarInfoValueTypes.Contains( SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.soilTemperature.ValueType)){prc.AddCondition(r42);}
 
                 string ret = "";
-                ret += _SoilTemperature.TestPostConditions(s, s1, r, a, ex, " strategy SoilTemperatureComp.Strategies.SoilTemperatureComp");
                 ret += _NoSnowSoilSurfaceTemperature.TestPostConditions(s, s1, r, a, ex, " strategy SoilTemperatureComp.Strategies.SoilTemperatureComp");
                 ret += _WithSnowSoilSurfaceTemperature.TestPostConditions(s, s1, r, a, ex, " strategy SoilTemperatureComp.Strategies.SoilTemperatureComp");
+                ret += _SoilTemperature.TestPostConditions(s, s1, r, a, ex, " strategy SoilTemperatureComp.Strategies.SoilTemperatureComp");
                 if (ret != "") { pre.TestsOut(ret, true, "   postconditions tests of associated classes"); }
 
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
@@ -897,9 +897,9 @@ namespace SoilTemperatureComp.Strategies
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("saturation")));
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("soilOrganicMatter")));
                 string ret = "";
-                ret += _SoilTemperature.TestPreConditions(s, s1, r, a, ex, " strategy SoilTemperatureComp.Strategies.SoilTemperatureComp");
                 ret += _NoSnowSoilSurfaceTemperature.TestPreConditions(s, s1, r, a, ex, " strategy SoilTemperatureComp.Strategies.SoilTemperatureComp");
                 ret += _WithSnowSoilSurfaceTemperature.TestPreConditions(s, s1, r, a, ex, " strategy SoilTemperatureComp.Strategies.SoilTemperatureComp");
+                ret += _SoilTemperature.TestPreConditions(s, s1, r, a, ex, " strategy SoilTemperatureComp.Strategies.SoilTemperatureComp");
                 if (ret != "") { pre.TestsOut(ret, true, "   preconditions tests of associated classes"); }
 
                 string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in component " + this.GetType().Name); } return preConditionsResult;
@@ -930,16 +930,21 @@ namespace SoilTemperatureComp.Strategies
         }
 
         //Declaration of the associated strategies
-        SoilTemperature _SoilTemperature = new SoilTemperature();
         NoSnowSoilSurfaceTemperature _NoSnowSoilSurfaceTemperature = new NoSnowSoilSurfaceTemperature();
         WithSnowSoilSurfaceTemperature _WithSnowSoilSurfaceTemperature = new WithSnowSoilSurfaceTemperature();
+        SoilTemperature _SoilTemperature = new SoilTemperature();
 
         private void EstimateOfAssociatedClasses(SoilTemperatureComp.DomainClass.SoilTemperatureCompState s,SoilTemperatureComp.DomainClass.SoilTemperatureCompState s1,SoilTemperatureComp.DomainClass.SoilTemperatureCompRate r,SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary a,SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous ex)
         {
-            _nosnowsoilsurfacetemperature.Estimate(s,s1, r, a, ex);
-            s.noSnowSoilSurfaceTemperature = s.soilSurfaceTemperature;
-            _withsnowsoilsurfacetemperature.Estimate(s,s1, r, a, ex);
-            _soiltemperature.Estimate(s,s1, r, a, ex);
+            _NoSnowSoilSurfaceTemperature.Estimate(s,s1, r, a, ex);
+            a.noSnowSoilSurfaceTemperature = s.soilSurfaceTemperature;
+            _WithSnowSoilSurfaceTemperature.Estimate(s,s1, r, a, ex);
+            _SoilTemperature.Estimate(s,s1, r, a, ex);
+        }
+
+        public void Init(SoilTemperatureComp.DomainClass.SoilTemperatureCompState s,SoilTemperatureComp.DomainClass.SoilTemperatureCompState s1,SoilTemperatureComp.DomainClass.SoilTemperatureCompRate r,SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary a,SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous ex)
+        {
+            Tuple.Create(s.soilSurfaceTemperature, s.soilTemperature, s.V, s.B, s.volumeMatrix, s.volumeMatrixOld, s.matrixPrimaryDiagonal, s.matrixSecondaryDiagonal, s.heatConductivity, s.heatConductivityMean, s.heatCapacity, s.solution, s.matrixDiagonal, s.matrixLowerTriangle, s.heatFlow) = init_soiltemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter);
         }
 
         public SoilTemperatureCompComponent(SoilTemperatureCompComponent toCopy): this() // copy constructor 
@@ -947,7 +952,7 @@ namespace SoilTemperatureComp.Strategies
                 dampingFactor = toCopy.dampingFactor;
                 timeStep = toCopy.timeStep;
                 
-            for (int i = 0; i < noOfSoilLayers; i++)
+        for (int i = 0; i < noOfSoilLayers; i++)
             { soilMoistureConst[i] = toCopy.soilMoistureConst[i]; }
     
                 baseTemp = toCopy.baseTemp;
@@ -965,21 +970,21 @@ namespace SoilTemperatureComp.Strategies
                 noOfTempLayersPlus1 = toCopy.noOfTempLayersPlus1;
                 noOfSoilLayers = toCopy.noOfSoilLayers;
                 
-            for (int i = 0; i < noOfTempLayers; i++)
+        for (int i = 0; i < noOfTempLayers; i++)
             { layerThickness[i] = toCopy.layerThickness[i]; }
     
                 
-            for (int i = 0; i < noOfSoilLayers; i++)
+        for (int i = 0; i < noOfSoilLayers; i++)
             { soilBulkDensity[i] = toCopy.soilBulkDensity[i]; }
     
                 
-            for (int i = 0; i < noOfSoilLayers; i++)
+        for (int i = 0; i < noOfSoilLayers; i++)
             { saturation[i] = toCopy.saturation[i]; }
     
                 
-            for (int i = 0; i < noOfSoilLayers; i++)
+        for (int i = 0; i < noOfSoilLayers; i++)
             { soilOrganicMatter[i] = toCopy.soilOrganicMatter[i]; }
     
+            }
         }
     }
-}

@@ -33,12 +33,12 @@ public class NoSnowSoilSurfaceTemperature extends FWSimComponent
     @Override
     public HashMap<String, FWSimVariable<?>> createVariables()
     {
-        addVariable(FWSimVariable.createSimVariable("tmin", "the days min air temperature", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"°C", -50.0, 70.0, null, this));
-        addVariable(FWSimVariable.createSimVariable("tmax", "the days max air temperature", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"°C", -50.0, 70.0, null, this));
+        addVariable(FWSimVariable.createSimVariable("tmin", "the days min air temperature", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"°C", -50.0, 70.0, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("tmax", "the days max air temperature", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"°C", -50.0, 70.0, 0.0, this));
         addVariable(FWSimVariable.createSimVariable("globrad", "the days global radiation", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"MJ/m**2/d", 0.0, 30.0, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("soilCoverage", "soilCoverage", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"dimensionless", 0.0, null, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("dampingFactor", "dampingFactor", DATA_TYPE.DOUBLE, CONTENT_TYPE.constant,"dimensionless", null, null, 0.8, this));
-        addVariable(FWSimVariable.createSimVariable("soilSurfaceTemperature", "soilSurfaceTemperature of previous day", DATA_TYPE.DOUBLE, CONTENT_TYPE.state,"°C", null, null, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("soilCoverage", "soilCoverage", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"dimensionless", 0.0, 0.0, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("dampingFactor", "dampingFactor", DATA_TYPE.DOUBLE, CONTENT_TYPE.constant,"dimensionless", 0.0, 0.0, 0.8, this));
+        addVariable(FWSimVariable.createSimVariable("soilSurfaceTemperature", "soilSurfaceTemperature of previous day", DATA_TYPE.DOUBLE, CONTENT_TYPE.state,"°C", 0.0, 0.0, 0.0, this));
 
         return iFieldMap;
     }

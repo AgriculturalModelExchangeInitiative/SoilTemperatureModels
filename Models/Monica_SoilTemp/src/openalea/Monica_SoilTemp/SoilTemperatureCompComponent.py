@@ -5,9 +5,9 @@ from math import *
 from typing import *
 from datetime import datetime
 
-from Monica_SoilTemp.soiltemperature import model_soiltemperature
 from Monica_SoilTemp.nosnowsoilsurfacetemperature import model_nosnowsoilsurfacetemperature
 from Monica_SoilTemp.withsnowsoilsurfacetemperature import model_withsnowsoilsurfacetemperature
+from Monica_SoilTemp.soiltemperature import model_soiltemperature, init_soiltemperature
 
 #%%CyML Model Begin%%
 def model_soiltemperaturecomp(tmin:float,
@@ -18,7 +18,7 @@ def model_soiltemperaturecomp(tmin:float,
          soilSurfaceTemperatureBelowSnow:float,
          hasSnowCover:bool,
          timeStep:float,
-         soilMoistureConst:float,
+         soilMoistureConst:'Array[float]',
          baseTemp:float,
          initialSurfaceTemp:float,
          densityAir:float,
@@ -31,6 +31,7 @@ def model_soiltemperaturecomp(tmin:float,
          specificHeatCapacityQuartz:float,
          nTau:float,
          noOfTempLayers:int,
+         noOfTempLayersPlus1:int,
          noOfSoilLayers:int,
          layerThickness:'Array[float]',
          soilBulkDensity:'Array[float]',
@@ -132,13 +133,14 @@ def model_soiltemperaturecomp(tmin:float,
                                ** default : 1.0
                                ** unit : dimensionless
                  * name: soilMoistureConst
-                               ** description : initial soilmoisture
+                               ** description : constant soilmoisture during the model run
                                ** inputtype : parameter
                                ** parametercategory : constant
-                               ** datatype : DOUBLE
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfSoilLayers
                                ** max : 
                                ** min : 
-                               ** default : 0.25
+                               ** default : 
                                ** unit : m**3/m**3
                  * name: baseTemp
                                ** description : baseTemperature
@@ -248,6 +250,15 @@ def model_soiltemperaturecomp(tmin:float,
                                ** min : 
                                ** default : 22
                                ** unit : dimensionless
+                 * name: noOfTempLayersPlus1
+                               ** description : for matrixSecondaryDiagonal
+                               ** inputtype : parameter
+                               ** parametercategory : constant
+                               ** datatype : INT
+                               ** max : 
+                               ** min : 
+                               ** default : 23
+                               ** unit : dimensionless
                  * name: noOfSoilLayers
                                ** description : noOfSoilLayers
                                ** inputtype : parameter
@@ -255,14 +266,14 @@ def model_soiltemperaturecomp(tmin:float,
                                ** datatype : INT
                                ** max : 
                                ** min : 
-                               ** default : 20.0
+                               ** default : 20
                                ** unit : dimensionless
                  * name: layerThickness
                                ** description : layerThickness
                                ** inputtype : parameter
                                ** parametercategory : constant
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -272,7 +283,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : parameter
                                ** parametercategory : constant
                                ** datatype : DOUBLEARRAY
-                               ** len : 20
+                               ** len : noOfSoilLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -282,7 +293,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : parameter
                                ** parametercategory : constant
                                ** datatype : DOUBLEARRAY
-                               ** len : 20
+                               ** len : noOfSoilLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -292,7 +303,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : parameter
                                ** parametercategory : constant
                                ** datatype : DOUBLEARRAY
-                               ** len : 20
+                               ** len : noOfSoilLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -302,7 +313,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -312,7 +323,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -322,7 +333,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -332,7 +343,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -342,7 +353,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -352,7 +363,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 23
+                               ** len : noOfTempLayersPlus1
                                ** max : 
                                ** min : 
                                ** default : 
@@ -362,7 +373,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -372,7 +383,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -382,7 +393,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -392,7 +403,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -402,7 +413,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -412,7 +423,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -422,7 +433,7 @@ def model_soiltemperaturecomp(tmin:float,
                                ** inputtype : variable
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** default : 
@@ -446,11 +457,58 @@ def model_soiltemperaturecomp(tmin:float,
     """
 
     soilSurfaceTemperature:float
-    soilTemperature:'array[float]' = array('f',[0.0]*22)
     noSnowSoilSurfaceTemperature:float
+    soilTemperature:'array[float]' = array('f',[0.0]*(noOfTempLayers))
     soilSurfaceTemperature = model_nosnowsoilsurfacetemperature(tmin, tmax, globrad, soilCoverage, dampingFactor, soilSurfaceTemperature)
     noSnowSoilSurfaceTemperature = soilSurfaceTemperature
     soilSurfaceTemperature = model_withsnowsoilsurfacetemperature(noSnowSoilSurfaceTemperature, soilSurfaceTemperatureBelowSnow, hasSnowCover)
-    soilTemperature = model_soiltemperature(noOfTempLayers, noOfSoilLayers, soilSurfaceTemperature, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow)
+    soilTemperature = model_soiltemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, soilSurfaceTemperature, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow)
     return (soilSurfaceTemperature, soilTemperature)
 #%%CyML Model End%%
+
+#%%CyML Init Begin%%
+def init_soiltemperaturecomp(tmin:float,
+         tmax:float,
+         globrad:float,
+         soilCoverage:float,
+         dampingFactor:float,
+         soilSurfaceTemperatureBelowSnow:float,
+         hasSnowCover:bool,
+         noOfSoilLayers:int,
+         noOfTempLayers:int,
+         noOfTempLayersPlus1:int,
+         timeStep:float,
+         soilMoistureConst:'Array[float]',
+         baseTemp:float,
+         initialSurfaceTemp:float,
+         densityAir:float,
+         specificHeatCapacityAir:float,
+         densityHumus:float,
+         specificHeatCapacityHumus:float,
+         densityWater:float,
+         specificHeatCapacityWater:float,
+         quartzRawDensity:float,
+         specificHeatCapacityQuartz:float,
+         nTau:float,
+         layerThickness:'Array[float]',
+         soilBulkDensity:'Array[float]',
+         saturation:'Array[float]',
+         soilOrganicMatter:'Array[float]'):
+    V:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    B:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    volumeMatrix:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    volumeMatrixOld:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    matrixPrimaryDiagonal:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    matrixSecondaryDiagonal:'array[float]' = array('f',[0.0]*(noOfTempLayersPlus1))
+    heatConductivity:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    heatConductivityMean:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    heatCapacity:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    solution:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    matrixDiagonal:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    matrixLowerTriangle:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    heatFlow:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    soilSurfaceTemperature:float = 0.0
+    soilTemperature:'array[float]' = array('f',[0.0]*(22))
+    (soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow) = init_soiltemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter)
+    return (soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow)
+#%%CyML Init End%%

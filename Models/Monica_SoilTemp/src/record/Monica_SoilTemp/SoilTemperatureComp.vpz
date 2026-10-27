@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE vle_project PUBLIC "-//VLE TEAM//DTD Strict//EN" "https://raw.githubusercontent.com/vle-forge/vle/master/share/dtd/vle-2.1.dtd">
+<vle_project version="0.5" date="Mon, 27 Dec 2010" author="Gauthier Quesnel">
+    <structures>
+        <model name="top" type="coupled" width="">
+            <in>
+                <port name="tmin"/>
+                <port name="tmax"/>
+                <port name="globrad"/>
+                <port name="soilCoverage"/>
+                <port name="soilSurfaceTemperatureBelowSnow"/>
+                <port name="hasSnowCover"/>
+                <port name="V"/>
+                <port name="B"/>
+                <port name="volumeMatrix"/>
+                <port name="volumeMatrixOld"/>
+                <port name="matrixPrimaryDiagonal"/>
+                <port name="matrixSecondaryDiagonal"/>
+                <port name="heatConductivity"/>
+                <port name="heatConductivityMean"/>
+                <port name="heatCapacity"/>
+                <port name="solution"/>
+                <port name="matrixDiagonal"/>
+                <port name="matrixLowerTriangle"/>
+                <port name="heatFlow"/></in>
+            <out>
+                <port name="soilSurfaceTemperature"/>
+                <port name="soilTemperature"/></out>
+            <submodels>
+                <model width=" " height=" " x=" " y=" " dynamics="Nosnowsoilsurfacetemperature" name="NoSnowSoilSurfaceTemperature" type="atomic">
+                    <in>
+                        <port name="tmin"/>
+                        <port name="tmax"/>
+                        <port name="globrad"/>
+                        <port name="soilCoverage"/>
+                        <port name="soilSurfaceTemperature"/></in>
+                    <out>
+                        <port name="soilSurfaceTemperature"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Withsnowsoilsurfacetemperature" name="WithSnowSoilSurfaceTemperature" type="atomic">
+                    <in>
+                        <port name="noSnowSoilSurfaceTemperature"/>
+                        <port name="soilSurfaceTemperatureBelowSnow"/>
+                        <port name="hasSnowCover"/></in>
+                    <out>
+                        <port name="soilSurfaceTemperature"/></out></model>
+                <model width=" " height=" " x=" " y=" " dynamics="Soiltemperature" name="SoilTemperature" type="atomic">
+                    <in>
+                        <port name="soilSurfaceTemperature"/>
+                        <port name="soilTemperature"/>
+                        <port name="V"/>
+                        <port name="B"/>
+                        <port name="volumeMatrix"/>
+                        <port name="volumeMatrixOld"/>
+                        <port name="matrixPrimaryDiagonal"/>
+                        <port name="matrixSecondaryDiagonal"/>
+                        <port name="heatConductivity"/>
+                        <port name="heatConductivityMean"/>
+                        <port name="heatCapacity"/>
+                        <port name="solution"/>
+                        <port name="matrixDiagonal"/>
+                        <port name="matrixLowerTriangle"/>
+                        <port name="heatFlow"/></in>
+                    <out>
+                        <port name="soilTemperature"/></out></model></submodels>
+            <connections>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="tmin"/>
+                    <destination model="NoSnowSoilSurfaceTemperature" port="tmin"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="tmax"/>
+                    <destination model="NoSnowSoilSurfaceTemperature" port="tmax"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="globrad"/>
+                    <destination model="NoSnowSoilSurfaceTemperature" port="globrad"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="soilCoverage"/>
+                    <destination model="NoSnowSoilSurfaceTemperature" port="soilCoverage"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="soilSurfaceTemperatureBelowSnow"/>
+                    <destination model="WithSnowSoilSurfaceTemperature" port="soilSurfaceTemperatureBelowSnow"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="hasSnowCover"/>
+                    <destination model="WithSnowSoilSurfaceTemperature" port="hasSnowCover"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="V"/>
+                    <destination model="SoilTemperature" port="V"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="B"/>
+                    <destination model="SoilTemperature" port="B"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="volumeMatrix"/>
+                    <destination model="SoilTemperature" port="volumeMatrix"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="volumeMatrixOld"/>
+                    <destination model="SoilTemperature" port="volumeMatrixOld"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="matrixPrimaryDiagonal"/>
+                    <destination model="SoilTemperature" port="matrixPrimaryDiagonal"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="matrixSecondaryDiagonal"/>
+                    <destination model="SoilTemperature" port="matrixSecondaryDiagonal"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="heatConductivity"/>
+                    <destination model="SoilTemperature" port="heatConductivity"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="heatConductivityMean"/>
+                    <destination model="SoilTemperature" port="heatConductivityMean"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="heatCapacity"/>
+                    <destination model="SoilTemperature" port="heatCapacity"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="solution"/>
+                    <destination model="SoilTemperature" port="solution"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="matrixDiagonal"/>
+                    <destination model="SoilTemperature" port="matrixDiagonal"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="matrixLowerTriangle"/>
+                    <destination model="SoilTemperature" port="matrixLowerTriangle"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperatureComp" port="heatFlow"/>
+                    <destination model="SoilTemperature" port="heatFlow"/></connection>
+                <connection type="internal">
+                    <origin model="SoilTemperatureComp" port="NoSnowSoilSurfaceTemperature.soilSurfaceTemperature"/>
+                    <destination model="WithSnowSoilSurfaceTemperature" port="noSnowSoilSurfaceTemperature"/></connection>
+                <connection type="internal">
+                    <origin model="SoilTemperatureComp" port="WithSnowSoilSurfaceTemperature.soilSurfaceTemperature"/>
+                    <destination model="SoilTemperature" port="soilSurfaceTemperature"/></connection></connections></model></structures>
+    <dynamics>
+        <dynamic library="Nosnowsoilsurfacetemperature" package="SoilTemperatureComp" name="Nosnowsoilsurfacetemperature"/>
+        <dynamic library="Withsnowsoilsurfacetemperature" package="SoilTemperatureComp" name="Withsnowsoilsurfacetemperature"/>
+        <dynamic library="Soiltemperature" package="SoilTemperatureComp" name="Soiltemperature"/></dynamics>
+    <experiment name=""/></vle_project>

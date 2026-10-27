@@ -3,9 +3,9 @@ public class SoilTemperatureCompComponent
     
     public SoilTemperatureCompComponent() { }
 
-    SoilTemperature _SoilTemperature = new SoilTemperature();
     NoSnowSoilSurfaceTemperature _NoSnowSoilSurfaceTemperature = new NoSnowSoilSurfaceTemperature();
     WithSnowSoilSurfaceTemperature _WithSnowSoilSurfaceTemperature = new WithSnowSoilSurfaceTemperature();
+    SoilTemperature _SoilTemperature = new SoilTemperature();
 
     public double getdampingFactor()
     { return _NoSnowSoilSurfaceTemperature.getdampingFactor(); }
@@ -135,7 +135,7 @@ public class SoilTemperatureCompComponent
     public void  Calculate_Model(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
     {
         _NoSnowSoilSurfaceTemperature.Calculate_Model(s, s1, r, a, ex);
-        s.setnoSnowSoilSurfaceTemperature(s.getsoilSurfaceTemperature());
+        a.setnoSnowSoilSurfaceTemperature(s.getsoilSurfaceTemperature());
         _WithSnowSoilSurfaceTemperature.Calculate_Model(s, s1, r, a, ex);
         _SoilTemperature.Calculate_Model(s, s1, r, a, ex);
     }
@@ -205,4 +205,13 @@ public class SoilTemperatureCompComponent
         }
 
     }
+    
+
+    
+
+    public void Init(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
+    {
+        _SoilTemperature.Init(s, s1, r, a, ex);
+    }
+    
 }

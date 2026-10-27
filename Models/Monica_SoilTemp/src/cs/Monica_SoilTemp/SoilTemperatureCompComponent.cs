@@ -1,13 +1,16 @@
 public class SoilTemperatureCompComponent
 {
     
-        public SoilTemperatureCompComponent() { }
+    /// <summary>
+    /// Constructor of the SoilTemperatureCompComponent component")
+    /// </summary>  
+    public SoilTemperatureCompComponent() { }
     
 
     //Declaration of the associated strategies
-    SoilTemperature _SoilTemperature = new SoilTemperature();
     NoSnowSoilSurfaceTemperature _NoSnowSoilSurfaceTemperature = new NoSnowSoilSurfaceTemperature();
     WithSnowSoilSurfaceTemperature _WithSnowSoilSurfaceTemperature = new WithSnowSoilSurfaceTemperature();
+    SoilTemperature _SoilTemperature = new SoilTemperature();
 
     public double dampingFactor
     {
@@ -244,7 +247,7 @@ public class SoilTemperatureCompComponent
     public void  CalculateModel(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
     {
         _NoSnowSoilSurfaceTemperature.CalculateModel(s,s1, r, a, ex);
-        s.noSnowSoilSurfaceTemperature = s.soilSurfaceTemperature;
+        a.noSnowSoilSurfaceTemperature = s.soilSurfaceTemperature;
         _WithSnowSoilSurfaceTemperature.CalculateModel(s,s1, r, a, ex);
         _SoilTemperature.CalculateModel(s,s1, r, a, ex);
     }
@@ -255,7 +258,7 @@ public class SoilTemperatureCompComponent
         dampingFactor = toCopy.dampingFactor;
         timeStep = toCopy.timeStep;
         
-            for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 100; i++)
             { soilMoistureConst[i] = toCopy.soilMoistureConst[i]; }
     
         baseTemp = toCopy.baseTemp;
@@ -273,20 +276,33 @@ public class SoilTemperatureCompComponent
         noOfTempLayersPlus1 = toCopy.noOfTempLayersPlus1;
         noOfSoilLayers = toCopy.noOfSoilLayers;
         
-            for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 100; i++)
             { layerThickness[i] = toCopy.layerThickness[i]; }
     
         
-            for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 100; i++)
             { soilBulkDensity[i] = toCopy.soilBulkDensity[i]; }
     
         
-            for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 100; i++)
             { saturation[i] = toCopy.saturation[i]; }
     
         
-            for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 100; i++)
             { soilOrganicMatter[i] = toCopy.soilOrganicMatter[i]; }
     
     }
+    
+
+    
+
+    /// <summary>
+    /// Initialization of SoilTemperatureComp component
+    /// </summary>
+
+    public void Init(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
+    {
+        _SoilTemperature.Init(s,s1, r, a, ex);
+    }
+    
 }

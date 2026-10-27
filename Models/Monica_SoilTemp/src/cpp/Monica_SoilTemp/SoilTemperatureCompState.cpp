@@ -18,7 +18,6 @@ std::vector<double> & SoilTemperatureCompState::getmatrixLowerTriangle() { retur
 std::vector<double> & SoilTemperatureCompState::getheatFlow() { return this->heatFlow; }
 double SoilTemperatureCompState::getsoilSurfaceTemperature() { return this->soilSurfaceTemperature; }
 std::vector<double> & SoilTemperatureCompState::getsoilTemperature() { return this->soilTemperature; }
-double SoilTemperatureCompState::getnoSnowSoilSurfaceTemperature() { return this->noSnowSoilSurfaceTemperature; }
 
 void SoilTemperatureCompState::setV(std::vector<double> const &_V){
     this->V = _V;
@@ -63,4 +62,3 @@ void SoilTemperatureCompState::setsoilSurfaceTemperature(double _soilSurfaceTemp
 void SoilTemperatureCompState::setsoilTemperature(std::vector<double> const &_soilTemperature){
     this->soilTemperature = _soilTemperature;
 }
-void SoilTemperatureCompState::setnoSnowSoilSurfaceTemperature(double _noSnowSoilSurfaceTemperature) { this->noSnowSoilSurfaceTemperature = _noSnowSoilSurfaceTemperature; }

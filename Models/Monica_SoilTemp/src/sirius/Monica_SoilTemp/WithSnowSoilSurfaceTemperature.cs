@@ -25,10 +25,10 @@ namespace SiriusQualitySoilTemperatureComp.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompState);
+            pd1.DomainClassType = typeof(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary);
             pd1.PropertyName = "noSnowSoilSurfaceTemperature";
-            pd1.PropertyType = (SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature);
+            pd1.PropertyType = (SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
             pd2.DomainClassType = typeof(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous);
@@ -158,13 +158,13 @@ namespace SiriusQualitySoilTemperatureComp.Strategies
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature.CurrentValue=s.noSnowSoilSurfaceTemperature;
+                SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature.CurrentValue=a.noSnowSoilSurfaceTemperature;
                 SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow.CurrentValue=ex.soilSurfaceTemperatureBelowSnow;
                 SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.hasSnowCover.CurrentValue=ex.hasSnowCover;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature);
-                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature);
+                if(r1.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature.ValueType)){prc.AddCondition(r1);}
                 RangeBasedCondition r2 = new RangeBasedCondition(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow);
                 if(r2.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow.ValueType)){prc.AddCondition(r2);}
                 RangeBasedCondition r3 = new RangeBasedCondition(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.hasSnowCover);
@@ -191,9 +191,60 @@ namespace SiriusQualitySoilTemperatureComp.Strategies
             }
         }
 
-        private void CalculateModel(SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompState s, SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompState s1, SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompRate r, SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary a, SiriusQualitySoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous ex)
+        
+    /// <summary>
+    /// Constructor of the WithSnowSoilSurfaceTemperature component")
+    /// </summary>  
+    public WithSnowSoilSurfaceTemperature() { }
+    
+        public void  CalculateModel(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
         {
-            double noSnowSoilSurfaceTemperature = s.noSnowSoilSurfaceTemperature;
+            //- Name: WithSnowSoilSurfaceTemperature -Version: 1, -Time step: 1
+            //- Description:
+    //            * Title: Soil surface temperature with potential snow cover
+    //            * Authors: Michael Berg-Mohnicke
+    //            * Reference: None
+    //            * Institution: ZALF e.V.
+    //            * ExtendedDescription: None
+    //            * ShortDescription: It calculates the soil surface temperature taking a potential snow cover into account
+    //        
+            //- inputs:
+    //            * name: noSnowSoilSurfaceTemperature
+    //                          ** description : soilSurfaceTemperature without snow
+    //                          ** inputtype : variable
+    //                          ** variablecategory : auxiliary
+    //                          ** datatype : DOUBLE
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** default : 0.0
+    //                          ** unit : °C
+    //            * name: soilSurfaceTemperatureBelowSnow
+    //                          ** description : soilSurfaceTemperature below snow cover
+    //                          ** inputtype : variable
+    //                          ** variablecategory : exogenous
+    //                          ** datatype : DOUBLE
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** default : 0.0
+    //                          ** unit : °C
+    //            * name: hasSnowCover
+    //                          ** description : is soil covered by snow
+    //                          ** inputtype : variable
+    //                          ** variablecategory : exogenous
+    //                          ** datatype : BOOLEAN
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** default : false
+    //                          ** unit : dimensionless
+            //- outputs:
+    //            * name: soilSurfaceTemperature
+    //                          ** description : soilSurfaceTemperature
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLE
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+            double noSnowSoilSurfaceTemperature = a.noSnowSoilSurfaceTemperature;
             double soilSurfaceTemperatureBelowSnow = ex.soilSurfaceTemperatureBelowSnow;
             bool hasSnowCover = ex.hasSnowCover;
             double soilSurfaceTemperature;
@@ -207,6 +258,5 @@ namespace SiriusQualitySoilTemperatureComp.Strategies
             }
             s.soilSurfaceTemperature= soilSurfaceTemperature;
         }
-
     }
 }

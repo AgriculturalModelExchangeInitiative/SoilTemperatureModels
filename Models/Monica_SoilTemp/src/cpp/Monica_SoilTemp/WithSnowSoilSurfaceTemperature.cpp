@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <array>
 #include <map>
+#include <set>
 #include <tuple>
 #include "WithSnowSoilSurfaceTemperature.h"
 using namespace Monica_SoilTemp;
@@ -26,7 +27,7 @@ void WithSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureCompState &s
     //            * name: noSnowSoilSurfaceTemperature
     //                          ** description : soilSurfaceTemperature without snow
     //                          ** inputtype : variable
-    //                          ** variablecategory : state
+    //                          ** variablecategory : auxiliary
     //                          ** datatype : DOUBLE
     //                          ** max : 
     //                          ** min : 
@@ -58,7 +59,7 @@ void WithSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureCompState &s
     //                          ** max : 
     //                          ** min : 
     //                          ** unit : °C
-    double noSnowSoilSurfaceTemperature = s.getnoSnowSoilSurfaceTemperature();
+    double noSnowSoilSurfaceTemperature = a.getnoSnowSoilSurfaceTemperature();
     double soilSurfaceTemperatureBelowSnow = ex.getsoilSurfaceTemperatureBelowSnow();
     bool hasSnowCover = ex.gethasSnowCover();
     double soilSurfaceTemperature;

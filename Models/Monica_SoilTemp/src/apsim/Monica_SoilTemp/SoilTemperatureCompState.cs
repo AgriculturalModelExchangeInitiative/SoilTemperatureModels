@@ -23,7 +23,6 @@ public class SoilTemperatureCompState
     private double[] _heatFlow;
     private double _soilSurfaceTemperature;
     private double[] _soilTemperature = new double[22];
-    private double _noSnowSoilSurfaceTemperature;
 
     /// <summary>
     /// Constructor SoilTemperatureCompState domain class
@@ -40,63 +39,62 @@ public class SoilTemperatureCompState
         if (copyAll)
         {
             V = new double[toCopy.V.Length];
-            for (int i = 0; i < toCopy.V.Length; i++)
-                { V[i] = toCopy.V[i]; }
+        for (int i = 0; i < toCopy.V.Length; i++)
+            { V[i] = toCopy.V[i]; }
     
             B = new double[toCopy.B.Length];
-            for (int i = 0; i < toCopy.B.Length; i++)
-                { B[i] = toCopy.B[i]; }
+        for (int i = 0; i < toCopy.B.Length; i++)
+            { B[i] = toCopy.B[i]; }
     
             volumeMatrix = new double[toCopy.volumeMatrix.Length];
-            for (int i = 0; i < toCopy.volumeMatrix.Length; i++)
-                { volumeMatrix[i] = toCopy.volumeMatrix[i]; }
+        for (int i = 0; i < toCopy.volumeMatrix.Length; i++)
+            { volumeMatrix[i] = toCopy.volumeMatrix[i]; }
     
             volumeMatrixOld = new double[toCopy.volumeMatrixOld.Length];
-            for (int i = 0; i < toCopy.volumeMatrixOld.Length; i++)
-                { volumeMatrixOld[i] = toCopy.volumeMatrixOld[i]; }
+        for (int i = 0; i < toCopy.volumeMatrixOld.Length; i++)
+            { volumeMatrixOld[i] = toCopy.volumeMatrixOld[i]; }
     
             matrixPrimaryDiagonal = new double[toCopy.matrixPrimaryDiagonal.Length];
-            for (int i = 0; i < toCopy.matrixPrimaryDiagonal.Length; i++)
-                { matrixPrimaryDiagonal[i] = toCopy.matrixPrimaryDiagonal[i]; }
+        for (int i = 0; i < toCopy.matrixPrimaryDiagonal.Length; i++)
+            { matrixPrimaryDiagonal[i] = toCopy.matrixPrimaryDiagonal[i]; }
     
             matrixSecondaryDiagonal = new double[toCopy.matrixSecondaryDiagonal.Length];
-            for (int i = 0; i < toCopy.matrixSecondaryDiagonal.Length; i++)
-                { matrixSecondaryDiagonal[i] = toCopy.matrixSecondaryDiagonal[i]; }
+        for (int i = 0; i < toCopy.matrixSecondaryDiagonal.Length; i++)
+            { matrixSecondaryDiagonal[i] = toCopy.matrixSecondaryDiagonal[i]; }
     
             heatConductivity = new double[toCopy.heatConductivity.Length];
-            for (int i = 0; i < toCopy.heatConductivity.Length; i++)
-                { heatConductivity[i] = toCopy.heatConductivity[i]; }
+        for (int i = 0; i < toCopy.heatConductivity.Length; i++)
+            { heatConductivity[i] = toCopy.heatConductivity[i]; }
     
             heatConductivityMean = new double[toCopy.heatConductivityMean.Length];
-            for (int i = 0; i < toCopy.heatConductivityMean.Length; i++)
-                { heatConductivityMean[i] = toCopy.heatConductivityMean[i]; }
+        for (int i = 0; i < toCopy.heatConductivityMean.Length; i++)
+            { heatConductivityMean[i] = toCopy.heatConductivityMean[i]; }
     
             heatCapacity = new double[toCopy.heatCapacity.Length];
-            for (int i = 0; i < toCopy.heatCapacity.Length; i++)
-                { heatCapacity[i] = toCopy.heatCapacity[i]; }
+        for (int i = 0; i < toCopy.heatCapacity.Length; i++)
+            { heatCapacity[i] = toCopy.heatCapacity[i]; }
     
             solution = new double[toCopy.solution.Length];
-            for (int i = 0; i < toCopy.solution.Length; i++)
-                { solution[i] = toCopy.solution[i]; }
+        for (int i = 0; i < toCopy.solution.Length; i++)
+            { solution[i] = toCopy.solution[i]; }
     
             matrixDiagonal = new double[toCopy.matrixDiagonal.Length];
-            for (int i = 0; i < toCopy.matrixDiagonal.Length; i++)
-                { matrixDiagonal[i] = toCopy.matrixDiagonal[i]; }
+        for (int i = 0; i < toCopy.matrixDiagonal.Length; i++)
+            { matrixDiagonal[i] = toCopy.matrixDiagonal[i]; }
     
             matrixLowerTriangle = new double[toCopy.matrixLowerTriangle.Length];
-            for (int i = 0; i < toCopy.matrixLowerTriangle.Length; i++)
-                { matrixLowerTriangle[i] = toCopy.matrixLowerTriangle[i]; }
+        for (int i = 0; i < toCopy.matrixLowerTriangle.Length; i++)
+            { matrixLowerTriangle[i] = toCopy.matrixLowerTriangle[i]; }
     
             heatFlow = new double[toCopy.heatFlow.Length];
-            for (int i = 0; i < toCopy.heatFlow.Length; i++)
-                { heatFlow[i] = toCopy.heatFlow[i]; }
+        for (int i = 0; i < toCopy.heatFlow.Length; i++)
+            { heatFlow[i] = toCopy.heatFlow[i]; }
     
             soilSurfaceTemperature = toCopy.soilSurfaceTemperature;
             soilTemperature = new double[22];
-            for (int i = 0; i < 22; i++)
-                { soilTemperature[i] = toCopy.soilTemperature[i]; }
+        for (int i = 0; i < 22; i++)
+            { soilTemperature[i] = toCopy.soilTemperature[i]; }
     
-            noSnowSoilSurfaceTemperature = toCopy.noSnowSoilSurfaceTemperature;
         }
     }
 
@@ -263,17 +261,6 @@ public class SoilTemperatureCompState
     {
         get { return this._soilTemperature; }
         set { this._soilTemperature= value; } 
-    }
-
-    /// <summary>
-    /// Gets and sets the soilSurfaceTemperature without snow
-    /// </summary>
-    [Description("soilSurfaceTemperature without snow")] 
-    [Units("°C")] 
-    public double noSnowSoilSurfaceTemperature
-    {
-        get { return this._noSnowSoilSurfaceTemperature; }
-        set { this._noSnowSoilSurfaceTemperature= value; } 
     }
 
 }

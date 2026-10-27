@@ -1,7 +1,6 @@
 #include "SoilTemperatureCompExogenous.h"
 using namespace Monica_SoilTemp;
 
-
 SoilTemperatureCompExogenous::SoilTemperatureCompExogenous() {}
 
 double SoilTemperatureCompExogenous::gettmin() { return this->tmin; }

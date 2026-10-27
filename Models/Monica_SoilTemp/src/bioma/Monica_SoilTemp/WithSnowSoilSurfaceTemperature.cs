@@ -25,10 +25,10 @@ namespace SoilTemperatureComp.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompState);
+            pd1.DomainClassType = typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary);
             pd1.PropertyName = "noSnowSoilSurfaceTemperature";
-            pd1.PropertyType = (SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature);
+            pd1.PropertyType = (SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
             pd2.DomainClassType = typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous);
@@ -158,13 +158,13 @@ namespace SoilTemperatureComp.Strategies
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature.CurrentValue=s.noSnowSoilSurfaceTemperature;
+                SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature.CurrentValue=a.noSnowSoilSurfaceTemperature;
                 SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow.CurrentValue=ex.soilSurfaceTemperatureBelowSnow;
                 SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.hasSnowCover.CurrentValue=ex.hasSnowCover;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature);
-                if(r1.ApplicableVarInfoValueTypes.Contains( SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.noSnowSoilSurfaceTemperature.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r1 = new RangeBasedCondition(SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature);
+                if(r1.ApplicableVarInfoValueTypes.Contains( SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature.ValueType)){prc.AddCondition(r1);}
                 RangeBasedCondition r2 = new RangeBasedCondition(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow);
                 if(r2.ApplicableVarInfoValueTypes.Contains( SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow.ValueType)){prc.AddCondition(r2);}
                 RangeBasedCondition r3 = new RangeBasedCondition(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.hasSnowCover);
@@ -193,7 +193,7 @@ namespace SoilTemperatureComp.Strategies
 
         private void CalculateModel(SoilTemperatureComp.DomainClass.SoilTemperatureCompState s, SoilTemperatureComp.DomainClass.SoilTemperatureCompState s1, SoilTemperatureComp.DomainClass.SoilTemperatureCompRate r, SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary a, SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous ex)
         {
-            double noSnowSoilSurfaceTemperature = s.noSnowSoilSurfaceTemperature;
+            double noSnowSoilSurfaceTemperature = a.noSnowSoilSurfaceTemperature;
             double soilSurfaceTemperatureBelowSnow = ex.soilSurfaceTemperatureBelowSnow;
             bool hasSnowCover = ex.hasSnowCover;
             double soilSurfaceTemperature;
@@ -207,6 +207,5 @@ namespace SoilTemperatureComp.Strategies
             }
             s.soilSurfaceTemperature= soilSurfaceTemperature;
         }
-
     }
 }

@@ -1,7 +1,7 @@
 MODULE Soiltemperaturecompmod
-    USE Soiltemperaturemod
     USE Nosnowsoilsurfacetemperaturemod
     USE Withsnowsoilsurfacetemperaturemod
+    USE Soiltemperaturemod
     IMPLICIT NONE
 CONTAINS
 
@@ -91,9 +91,9 @@ CONTAINS
         REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: matrixLowerTriangle
         REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: heatFlow
         REAL, INTENT(OUT) :: soilSurfaceTemperature
-        REAL , DIMENSION(noOfTempLayers ), ALLOCATABLE , INTENT(OUT) ::  &
-                soilTemperature
         REAL:: noSnowSoilSurfaceTemperature
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: soilTemperature
+        ALLOCATE(soilTemperature(noOfTempLayers))
         !- Name: SoilTemperatureComp -Version: 1, -Time step: 1
         !- Description:
     !            * Title: SoilTemperature model
@@ -514,5 +514,117 @@ CONTAINS
                 heatConductivity, heatConductivityMean, heatCapacity, solution,  &
                 matrixDiagonal, matrixLowerTriangle, heatFlow)
     END SUBROUTINE model_soiltemperaturecomp
+
+    SUBROUTINE init_soiltemperaturecomp(tmin, &
+        tmax, &
+        globrad, &
+        soilCoverage, &
+        dampingFactor, &
+        soilSurfaceTemperatureBelowSnow, &
+        hasSnowCover, &
+        noOfSoilLayers, &
+        noOfTempLayers, &
+        noOfTempLayersPlus1, &
+        timeStep, &
+        soilMoistureConst, &
+        baseTemp, &
+        initialSurfaceTemp, &
+        densityAir, &
+        specificHeatCapacityAir, &
+        densityHumus, &
+        specificHeatCapacityHumus, &
+        densityWater, &
+        specificHeatCapacityWater, &
+        quartzRawDensity, &
+        specificHeatCapacityQuartz, &
+        nTau, &
+        layerThickness, &
+        soilBulkDensity, &
+        saturation, &
+        soilOrganicMatter, &
+        soilSurfaceTemperature, &
+        soilTemperature, &
+        V, &
+        B, &
+        volumeMatrix, &
+        volumeMatrixOld, &
+        matrixPrimaryDiagonal, &
+        matrixSecondaryDiagonal, &
+        heatConductivity, &
+        heatConductivityMean, &
+        heatCapacity, &
+        solution, &
+        matrixDiagonal, &
+        matrixLowerTriangle, &
+        heatFlow)
+        IMPLICIT NONE
+        INTEGER:: i_cyml_r
+        REAL, INTENT(IN) :: tmin
+        REAL, INTENT(IN) :: tmax
+        REAL, INTENT(IN) :: globrad
+        REAL, INTENT(IN) :: soilCoverage
+        REAL, INTENT(IN) :: dampingFactor
+        REAL, INTENT(IN) :: soilSurfaceTemperatureBelowSnow
+        LOGICAL, INTENT(IN) :: hasSnowCover
+        INTEGER, INTENT(IN) :: noOfSoilLayers
+        INTEGER, INTENT(IN) :: noOfTempLayers
+        INTEGER, INTENT(IN) :: noOfTempLayersPlus1
+        REAL, INTENT(IN) :: timeStep
+        REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: soilMoistureConst
+        REAL, INTENT(IN) :: baseTemp
+        REAL, INTENT(IN) :: initialSurfaceTemp
+        REAL, INTENT(IN) :: densityAir
+        REAL, INTENT(IN) :: specificHeatCapacityAir
+        REAL, INTENT(IN) :: densityHumus
+        REAL, INTENT(IN) :: specificHeatCapacityHumus
+        REAL, INTENT(IN) :: densityWater
+        REAL, INTENT(IN) :: specificHeatCapacityWater
+        REAL, INTENT(IN) :: quartzRawDensity
+        REAL, INTENT(IN) :: specificHeatCapacityQuartz
+        REAL, INTENT(IN) :: nTau
+        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: layerThickness
+        REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: soilBulkDensity
+        REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: saturation
+        REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: soilOrganicMatter
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: V
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: B
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: volumeMatrix
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: volumeMatrixOld
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) ::  &
+                matrixPrimaryDiagonal
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) ::  &
+                matrixSecondaryDiagonal
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: heatConductivity
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) ::  &
+                heatConductivityMean
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: heatCapacity
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: solution
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: matrixDiagonal
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: matrixLowerTriangle
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: heatFlow
+        REAL, INTENT(OUT) :: soilSurfaceTemperature
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: soilTemperature
+        ALLOCATE(V(noOfTempLayers))
+        ALLOCATE(B(noOfTempLayers))
+        ALLOCATE(volumeMatrix(noOfTempLayers))
+        ALLOCATE(volumeMatrixOld(noOfTempLayers))
+        ALLOCATE(matrixPrimaryDiagonal(noOfTempLayers))
+        ALLOCATE(matrixSecondaryDiagonal(noOfTempLayersPlus1))
+        ALLOCATE(heatConductivity(noOfTempLayers))
+        ALLOCATE(heatConductivityMean(noOfTempLayers))
+        ALLOCATE(heatCapacity(noOfTempLayers))
+        ALLOCATE(solution(noOfTempLayers))
+        ALLOCATE(matrixDiagonal(noOfTempLayers))
+        ALLOCATE(matrixLowerTriangle(noOfTempLayers))
+        ALLOCATE(heatFlow(noOfTempLayers))
+        call init_soiltemperature(noOfSoilLayers, noOfTempLayers,  &
+                noOfTempLayersPlus1, timeStep, soilMoistureConst, baseTemp,  &
+                initialSurfaceTemp, densityAir, specificHeatCapacityAir,  &
+                densityHumus, specificHeatCapacityHumus, densityWater,  &
+                specificHeatCapacityWater, quartzRawDensity,  &
+                specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity,  &
+                saturation,  &
+                soilOrganicMatter,soilSurfaceTemperature,soilTemperature,V,B,volumeMatrix,volumeMatrixOld,matrixPrimaryDiagonal,matrixSecondaryDiagonal,heatConductivity,heatConductivityMean,heatCapacity,solution,matrixDiagonal,matrixLowerTriangle,heatFlow)
+    END SUBROUTINE init_soiltemperaturecomp
 
 END MODULE

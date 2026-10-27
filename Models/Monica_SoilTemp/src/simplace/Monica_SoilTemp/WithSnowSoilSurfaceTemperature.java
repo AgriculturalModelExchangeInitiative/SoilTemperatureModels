@@ -31,10 +31,10 @@ public class WithSnowSoilSurfaceTemperature extends FWSimComponent
     @Override
     public HashMap<String, FWSimVariable<?>> createVariables()
     {
-        addVariable(FWSimVariable.createSimVariable("noSnowSoilSurfaceTemperature", "soilSurfaceTemperature without snow", DATA_TYPE.DOUBLE, CONTENT_TYPE.state,"°C", null, null, 0.0, this));
-        addVariable(FWSimVariable.createSimVariable("soilSurfaceTemperatureBelowSnow", "soilSurfaceTemperature below snow cover", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"°C", null, null, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("noSnowSoilSurfaceTemperature", "soilSurfaceTemperature without snow", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"°C", 0.0, 0.0, 0.0, this));
+        addVariable(FWSimVariable.createSimVariable("soilSurfaceTemperatureBelowSnow", "soilSurfaceTemperature below snow cover", DATA_TYPE.DOUBLE, CONTENT_TYPE.input,"°C", 0.0, 0.0, 0.0, this));
         addVariable(FWSimVariable.createSimVariable("hasSnowCover", "is soil covered by snow", DATA_TYPE.BOOLEAN, CONTENT_TYPE.input,"dimensionless", null, null, false, this));
-        addVariable(FWSimVariable.createSimVariable("soilSurfaceTemperature", "soilSurfaceTemperature", DATA_TYPE.DOUBLE, CONTENT_TYPE.state,"°C", null, null, null, this));
+        addVariable(FWSimVariable.createSimVariable("soilSurfaceTemperature", "soilSurfaceTemperature", DATA_TYPE.DOUBLE, CONTENT_TYPE.state,"°C", 0.0, 0.0, 0.0, this));
 
         return iFieldMap;
     }
@@ -44,7 +44,7 @@ public class WithSnowSoilSurfaceTemperature extends FWSimComponent
         double t_noSnowSoilSurfaceTemperature = noSnowSoilSurfaceTemperature.getValue();
         double t_soilSurfaceTemperatureBelowSnow = soilSurfaceTemperatureBelowSnow.getValue();
         Boolean t_hasSnowCover = hasSnowCover.getValue();
-        double t_soilSurfaceTemperature;
+        double t_soilSurfaceTemperature = soilSurfaceTemperature.getDefault();
         if (t_hasSnowCover)
         {
             t_soilSurfaceTemperature = t_soilSurfaceTemperatureBelowSnow;

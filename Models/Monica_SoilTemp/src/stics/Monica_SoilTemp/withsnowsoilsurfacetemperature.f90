@@ -25,7 +25,7 @@ CONTAINS
     !            * name: noSnowSoilSurfaceTemperature
     !                          ** description : soilSurfaceTemperature without snow
     !                          ** inputtype : variable
-    !                          ** variablecategory : state
+    !                          ** variablecategory : auxiliary
     !                          ** datatype : DOUBLE
     !                          ** max : 
     !                          ** min : 

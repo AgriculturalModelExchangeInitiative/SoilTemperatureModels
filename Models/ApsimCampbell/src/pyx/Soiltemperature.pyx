@@ -235,6 +235,7 @@ def getIniVariables(float instrumentHeight,
         instrumentHeight=defaultInstrumentHeight
     return instrumentHeight
 
+
 def getProfileVariables(floatarray heatStorage,
          floatarray minSoilTemp,
          floatarray bulkDensity,
@@ -351,6 +352,7 @@ def getProfileVariables(floatarray heatStorage,
     thermalConductance=array('f', [0.0]*(numNodes + 1 + 1))
     return (heatStorage, minSoilTemp, bulkDensity, maxSoilTemp, nodeDepth, newTemperature, soilWater, thermalConductance, thermalConductivity, sand, carbon, thickness, rocks, clay, soilTemp, silt, volSpecHeatSoil, aveSoilTemp, morningSoilTemp, numNodes, numLayers)
 
+
 def doThermalConductivityCoeffs(floatarray thermCondPar2,
          int numLayers,
          floatarray bulkDensity,
@@ -389,7 +391,6 @@ def doThermalConductivityCoeffs(floatarray thermCondPar2,
         thermCondPar4[element]=0.03 + (0.1 * pow(bulkDensity[layer], 2))
     return (thermCondPar2, thermCondPar3, thermCondPar4, thermCondPar1)
 
-
 def readParam(float bareSoilRoughness,
          floatarray newTemperature,
          float soilRoughnessHeight,
@@ -414,6 +415,7 @@ def readParam(float bareSoilRoughness,
     soilRoughnessHeight=bareSoilRoughness
     return (newTemperature, soilTemp, thermCondPar2, thermCondPar3, thermCondPar4, thermCondPar1, soilRoughnessHeight)
 
+
 def getOtherVariables(int numLayers,
          int numNodes,
          floatarray soilWater,
@@ -428,21 +430,19 @@ def getOtherVariables(int numLayers,
     instrumentHeight=max(instrumentHeight, canopyHeight + 0.5)
     return (soilWater, instrumentHeight, canopyHeight)
 
+
 def volumetricFractionOrganicMatter(int layer,
          floatarray carbon,
          floatarray bulkDensity,
          float pom):
     return carbon[layer] / 100.0 * 2.5 * bulkDensity[layer] / pom
 
-
 def volumetricFractionRocks(int layer,
          floatarray rocks):
     return rocks[layer] / 100.0
 
-
 def volumetricFractionIce(int layer):
     return 0.0
-
 
 def volumetricFractionWater(int layer,
          floatarray soilWater,
@@ -450,7 +450,6 @@ def volumetricFractionWater(int layer,
          floatarray bulkDensity,
          float pom):
     return (1 - volumetricFractionOrganicMatter(layer, carbon, bulkDensity, pom)) * soilWater[layer]
-
 
 def volumetricFractionClay(int layer,
          floatarray bulkDensity,
@@ -461,7 +460,6 @@ def volumetricFractionClay(int layer,
          floatarray rocks):
     return (1 - volumetricFractionOrganicMatter(layer, carbon, bulkDensity, pom) - volumetricFractionRocks(layer, rocks)) * clay[layer] / 100.0 * bulkDensity[layer] / ps
 
-
 def volumetricFractionSilt(int layer,
          floatarray bulkDensity,
          floatarray silt,
@@ -470,7 +468,6 @@ def volumetricFractionSilt(int layer,
          float pom,
          floatarray rocks):
     return (1 - volumetricFractionOrganicMatter(layer, carbon, bulkDensity, pom) - volumetricFractionRocks(layer, rocks)) * silt[layer] / 100.0 * bulkDensity[layer] / ps
-
 
 def volumetricFractionSand(int layer,
          floatarray bulkDensity,
@@ -481,12 +478,10 @@ def volumetricFractionSand(int layer,
          floatarray rocks):
     return (1 - volumetricFractionOrganicMatter(layer, carbon, bulkDensity, pom) - volumetricFractionRocks(layer, rocks)) * sand[layer] / 100.0 * bulkDensity[layer] / ps
 
-
 def kelvinT(float celciusT):
     cdef float celciusToKelvin 
     celciusToKelvin=273.18
     return celciusT + celciusToKelvin
-
 
 def Divide(float value1,
          float value2,
@@ -494,7 +489,6 @@ def Divide(float value1,
     if value2 != float(0):
         return value1 / value2
     return errVal
-
 
 def Sum(floatarray values,
          int startIndex,
@@ -512,7 +506,6 @@ def Sum(floatarray values,
         if index == endIndex:
             break
     return result
-
 
 def volumetricSpecificHeat(str name,
          int layer):
@@ -552,7 +545,6 @@ def volumetricSpecificHeat(str name,
         result=specificHeatAir
     return result
 
-
 def volumetricFractionAir(int layer,
          floatarray rocks,
          floatarray carbon,
@@ -565,7 +557,6 @@ def volumetricFractionAir(int layer,
          floatarray soilWater):
     return 1.0 - volumetricFractionRocks(layer, rocks) - volumetricFractionOrganicMatter(layer, carbon, bulkDensity, pom) - volumetricFractionSand(layer, bulkDensity, sand, ps, carbon, pom, rocks) - volumetricFractionSilt(layer, bulkDensity, silt, ps, carbon, pom, rocks) - volumetricFractionClay(layer, bulkDensity, ps, clay, carbon, pom, rocks) - volumetricFractionWater(layer, soilWater, carbon, bulkDensity, pom) - volumetricFractionIce(layer)
 
-
 def airDensity(float temperature,
          float AirPressure):
     cdef float MWair 
@@ -576,12 +567,10 @@ def airDensity(float temperature,
     HPA2PA=100.0
     return Divide(MWair * AirPressure * HPA2PA, kelvinT(temperature) * RGAS, 0.0)
 
-
 def longWaveRadn(float emissivity,
          float tDegC,
          float stefanBoltzmannConstant):
     return stefanBoltzmannConstant * emissivity * pow(kelvinT(tDegC), 4)
-
 
 def mapLayer2Node(floatarray layerArray,
          floatarray nodeArray,
@@ -604,7 +593,6 @@ def mapLayer2Node(floatarray layerArray,
         dSum=d1 + d2
         nodeArray[node]=Divide(layerArray[layer] * d1, dSum, float(0)) + Divide(layerArray[(layer + 1)] * d2, dSum, float(0))
     return nodeArray
-
 
 def ThermalConductance(str name,
          int layer,
@@ -655,7 +643,6 @@ def ThermalConductance(str name,
     result=volumetricSpecificHeat(name, layer)
     return result
 
-
 def shapeFactor(str name,
          int layer,
          floatarray soilWater,
@@ -704,7 +691,6 @@ def shapeFactor(str name,
     result=volumetricSpecificHeat(name, layer)
     return result
 
-
 def doUpdate(int numInterationsPerDay,
          float timeOfDaySecs,
          float boundaryLayerConductance,
@@ -732,7 +718,6 @@ def doUpdate(int numInterationsPerDay,
         aveSoilTemp[node]+=Divide(soilTemp[node], float(numInterationsPerDay), float(0))
     boundaryLayerConductance+=Divide(thermalConductivity[airNode], float(numInterationsPerDay), float(0))
     return (minSoilTemp, soilTemp, maxSoilTemp, aveSoilTemp, boundaryLayerConductance)
-
 
 def doThomas(floatarray newTemps,
          float netRadiation,
@@ -797,7 +782,6 @@ def doThomas(floatarray newTemps,
         newTemps[node]=d[node] - (c[node] * newTemps[(node + 1)])
     return (newTemps, heatStorage, thermalConductance)
 
-
 def getBoundaryLayerConductance(floatarray TNew_zb,
          float weather_AirPressure,
          float stefanBoltzmannConstant,
@@ -857,7 +841,6 @@ def getBoundaryLayerConductance(floatarray TNew_zb,
             stabilityCorrectionMomentum=0.6 * stabilityCorrectionHeat
     return (boundaryLayerCond, TNew_zb)
 
-
 def interpolateNetRadiation(float solarRadn,
          float cloudFr,
          float cva,
@@ -891,7 +874,6 @@ def interpolateNetRadiation(float solarRadn,
     swRnetSoil=(swRin - swRout) * PenetrationConstant
     return swRnetSoil + lwRnetSoil
 
-
 def interpolateTemperature(float timeHours,
          float minTempYesterday,
          float maxTempYesterday,
@@ -920,7 +902,6 @@ def interpolateTemperature(float timeHours,
     else:
         currentTemperature=sin((time + 0.25 - maxT_time) * 2.0 * pi) * (weather_MaxT - weather_MinT) / 2.0 + weather_MeanT
         return currentTemperature
-
 
 def doThermalConductivity(strarray soilConstituentNames,
          int numNodes,
@@ -961,7 +942,6 @@ def doThermalConductivity(strarray soilConstituentNames,
     thermalConductivity=mapLayer2Node(thermCondLayers, thermalConductivity, nodeDepth, numNodes, thickness, surfaceNode, MissingValue)
     return thermalConductivity
 
-
 def doVolumetricSpecificHeat(strarray soilConstituentNames,
          int numNodes,
          floatarray volSpecHeatSoil,
@@ -981,14 +961,12 @@ def doVolumetricSpecificHeat(strarray soilConstituentNames,
     volSpecHeatSoil=mapLayer2Node(volspecHeatSoil_, volSpecHeatSoil, nodeDepth, numNodes, thickness, surfaceNode, MissingValue)
     return volSpecHeatSoil
 
-
 def Zero(floatarray arr):
     cdef int i 
     if arr is not None:
         for i in range(0 , len(arr) , 1):
             arr[i]=float(0)
     return arr
-
 
 def doNetRadiation(floatarray solarRadn,
          float cloudFr,
@@ -1026,7 +1004,6 @@ def doNetRadiation(floatarray solarRadn,
         solarRadn[timestepNumber]=max(weather_Radn, 0.1) * Divide(m1[timestepNumber], m1Tot, float(0))
     cva=exp((31.3716 - (6014.79 / kelvinT(weather_MinT)) - (0.00792495 * kelvinT(weather_MinT)))) / kelvinT(weather_MinT)
     return (solarRadn, cloudFr, cva)
-
 
 def doProcess(float timeOfDaySecs,
          float netRadiation,
@@ -1124,6 +1101,7 @@ def doProcess(float timeOfDaySecs,
     maxTempYesterday=weather_MaxT
     return (minSoilTemp, maxSoilTemp, soilTemp, newTemperature, thermalConductivity, aveSoilTemp, morningSoilTemp, volSpecHeatSoil, heatStorage, thermalConductance, timeOfDaySecs, netRadiation, airTemperature, internalTimeStep, minTempYesterday, boundaryLayerConductance, maxTempYesterday)
 
+
 def ToCumThickness(floatarray Thickness):
     cdef int Layer 
     cdef float CumThickness[len(Thickness)]
@@ -1132,7 +1110,6 @@ def ToCumThickness(floatarray Thickness):
         for Layer in range(1 , len(Thickness) , 1):
             CumThickness[Layer]=Thickness[Layer] + CumThickness[Layer - 1]
     return CumThickness
-
 
 def calcSoilTemperature(floatarray soilTempIO,
          float weather_Tav,
@@ -1161,6 +1138,7 @@ def calcSoilTemperature(floatarray soilTempIO,
     soilTempIO[surfaceNode:surfaceNode + numNodes]=soilTemp[0:0 + numNodes]
     return soilTempIO
 
+
 def calcSurfaceTemperature(float weather_MeanT,
          float weather_MaxT,
          float waterBalance_Salb,
@@ -1168,6 +1146,7 @@ def calcSurfaceTemperature(float weather_MeanT,
     cdef float surfaceT 
     surfaceT=(1.0 - waterBalance_Salb) * (weather_MeanT + ((weather_MaxT - weather_MeanT) * sqrt(max(weather_Radn, 0.1) * 23.8846 / 800.0))) + (waterBalance_Salb * weather_MeanT)
     return surfaceT
+
 
 def ValuesInArray(floatarray Values,
          float MissingValue):
@@ -1177,4 +1156,5 @@ def ValuesInArray(floatarray Values,
             if Value != MissingValue and not isnan(Value):
                 return True
     return False
+
 
