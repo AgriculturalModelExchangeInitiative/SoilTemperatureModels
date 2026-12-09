@@ -12,7 +12,7 @@
 #include "WithSnowSoilSurfaceTemperature.h"
 using namespace Monica_SoilTemp;
 WithSnowSoilSurfaceTemperature::WithSnowSoilSurfaceTemperature() {}
-void WithSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureCompState &s, SoilTemperatureCompState &s1, SoilTemperatureCompRate &r, SoilTemperatureCompAuxiliary &a, SoilTemperatureCompExogenous &ex)
+void WithSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureState &s, SoilTemperatureState &s1, SoilTemperatureRate &r, SoilTemperatureAuxiliary &a, SoilTemperatureExogenous &ex)
 {
     //- Name: WithSnowSoilSurfaceTemperature -Version: 1, -Time step: 1
     //- Description:

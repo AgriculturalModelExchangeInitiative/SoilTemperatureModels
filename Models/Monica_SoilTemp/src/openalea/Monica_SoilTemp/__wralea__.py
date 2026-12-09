@@ -1,11 +1,11 @@
 
 # -*- coding: latin-1 -*-
-# This file has been generated at Fri Oct 23 16:07:09 2026
+# This file has been generated at Wed Dec  9 15:14:34 2026
 
 from openalea.core import *
 
 
-__name__ = 'amei.monica_soiltemp.soiltemperaturecomp'
+__name__ = 'amei.monica_soiltemp.soiltemperature'
 
 __editable__ = True
 __version__ = '0.0.1'
@@ -15,10 +15,10 @@ __institutes__ = ''
 __description__ = 'CropML Model library.'
 __url__ = 'http://crop2ml.org'
 __icon__ = ''
-__alias__ = ['SoilTemperatureComp']
+__alias__ = ['SoilTemperature']
 
 
-__all__ = ['nosnowsoilsurfacetemperature_model_nosnowsoilsurfacetemperature', 'withsnowsoilsurfacetemperature_model_withsnowsoilsurfacetemperature', 'soiltemperature_model_soiltemperature', 'SoilTemperatureComp']
+__all__ = ['nosnowsoilsurfacetemperature_model_nosnowsoilsurfacetemperature', 'withsnowsoilsurfacetemperature_model_withsnowsoilsurfacetemperature', 'soillayertemperature_model_soillayertemperature', 'SoilTemperature']
 
 
 
@@ -52,12 +52,12 @@ withsnowsoilsurfacetemperature_model_withsnowsoilsurfacetemperature = Factory(na
 
 
 
-soiltemperature_model_soiltemperature = Factory(name='SoilTemperature',
+soillayertemperature_model_soillayertemperature = Factory(name='SoilLayerTemperature',
                 authors='AMEI Consortium (wralea authors)',
                 description=None,
                 category='Unclassified',
-                nodemodule='soiltemperature',
-                nodeclass='model_soiltemperature',
+                nodemodule='soillayertemperature',
+                nodeclass='model_soillayertemperature',
                 inputs=[{'name': 'noOfSoilLayers', 'interface': IInt(min=20, max=20, step=1), 'value': 20}, {'name': 'noOfTempLayers', 'interface': IInt(min=22, max=22, step=1), 'value': 22}, {'name': 'noOfTempLayersPlus1', 'interface': IInt(min=23, max=23, step=1), 'value': 23}, {'name': 'soilSurfaceTemperature', 'interface': IFloat(min=-50, max=80, step=1.000000), 'value': 0.0}, {'name': 'timeStep', 'interface': IFloat(min=1, max=1, step=1.000000), 'value': 1.0}, {'name': 'soilMoistureConst', 'interface': ISequence, 'value': 0}, {'name': 'baseTemp', 'interface': IFloat(min=9, max=9, step=1.000000), 'value': 9.5}, {'name': 'initialSurfaceTemp', 'interface': IFloat(min=10, max=10, step=1.000000), 'value': 10.0}, {'name': 'densityAir', 'interface': IFloat(min=1, max=1, step=1.000000), 'value': 1.25}, {'name': 'specificHeatCapacityAir', 'interface': IFloat(min=1005, max=1005, step=1.000000), 'value': 1005.0}, {'name': 'densityHumus', 'interface': IFloat(min=1300, max=1300, step=1.000000), 'value': 1300.0}, {'name': 'specificHeatCapacityHumus', 'interface': IFloat(min=1920, max=1920, step=1.000000), 'value': 1920.0}, {'name': 'densityWater', 'interface': IFloat(min=1000, max=1000, step=1.000000), 'value': 1000.0}, {'name': 'specificHeatCapacityWater', 'interface': IFloat(min=4192, max=4192, step=1.000000), 'value': 4192.0}, {'name': 'quartzRawDensity', 'interface': IFloat(min=2650, max=2650, step=1.000000), 'value': 2650.0}, {'name': 'specificHeatCapacityQuartz', 'interface': IFloat(min=750, max=750, step=1.000000), 'value': 750.0}, {'name': 'nTau', 'interface': IFloat(min=0, max=0, step=1.000000), 'value': 0.65}, {'name': 'layerThickness', 'interface': ISequence, 'value': 0}, {'name': 'soilBulkDensity', 'interface': ISequence, 'value': 0}, {'name': 'saturation', 'interface': ISequence, 'value': 0}, {'name': 'soilOrganicMatter', 'interface': ISequence, 'value': 0}, {'name': 'soilTemperature', 'interface': ISequence, 'value': 0}, {'name': 'V', 'interface': ISequence, 'value': 0}, {'name': 'B', 'interface': ISequence, 'value': 0}, {'name': 'volumeMatrix', 'interface': ISequence, 'value': 0}, {'name': 'volumeMatrixOld', 'interface': ISequence, 'value': 0}, {'name': 'matrixPrimaryDiagonal', 'interface': ISequence, 'value': 0}, {'name': 'matrixSecondaryDiagonal', 'interface': ISequence, 'value': 0}, {'name': 'heatConductivity', 'interface': ISequence, 'value': 0}, {'name': 'heatConductivityMean', 'interface': ISequence, 'value': 0}, {'name': 'heatCapacity', 'interface': ISequence, 'value': 0}, {'name': 'solution', 'interface': ISequence, 'value': 0}, {'name': 'matrixDiagonal', 'interface': ISequence, 'value': 0}, {'name': 'matrixLowerTriangle', 'interface': ISequence, 'value': 0}, {'name': 'heatFlow', 'interface': ISequence, 'value': 0}],
                 outputs=[{'name': 'soilTemperature', 'interface': ISequence}],
                 widgetmodule=None,
@@ -67,10 +67,10 @@ soiltemperature_model_soiltemperature = Factory(name='SoilTemperature',
 
 
 
-SoilTemperatureComp = CompositeNodeFactory(name='SoilTemperatureComp',
+SoilTemperature = CompositeNodeFactory(name='SoilTemperature',
                              description=('\n'
  '\n'
- '    SoilTemperature model\n'
+ '    MONICA soil temperature model\n'
  '    -Version: 1  -Time step: 1\n'
  '    Authors: Michael Berg-Mohnicke\n'
  '    Reference: None\n'
@@ -156,55 +156,54 @@ SoilTemperatureComp = CompositeNodeFactory(name='SoilTemperatureComp',
    {'interface': ISequence, 'name': 'heatFlow'}],
                              outputs=[  {'interface': IFloat, 'name': 'soilSurfaceTemperature'},
    {'interface': ISequence, 'name': 'soilTemperature'}],
-                             elt_factory={  2: (  'amei.monica_soiltemp.soiltemperaturecomp',
-         'NoSnowSoilSurfaceTemperature'),
-   3: (  'amei.monica_soiltemp.soiltemperaturecomp',
+                             elt_factory={  2: ('amei.monica_soiltemp.soiltemperature', 'NoSnowSoilSurfaceTemperature'),
+   3: (  'amei.monica_soiltemp.soiltemperature',
          'WithSnowSoilSurfaceTemperature'),
-   4: ('amei.monica_soiltemp.soiltemperaturecomp', 'SoilTemperature')},
-                             elt_connections={  96078457385384: (3, 0, '__out__', 0),
-   96078457385416: (4, 0, '__out__', 1),
-   96078457385448: ('__in__', 0, 2, 0),
-   96078457385480: ('__in__', 1, 2, 1),
-   96078457385512: ('__in__', 2, 2, 2),
-   96078457385544: ('__in__', 3, 2, 4),
-   96078457385576: ('__in__', 4, 2, 3),
-   96078457385608: ('__in__', 5, 3, 1),
-   96078457385640: ('__in__', 6, 3, 2),
-   96078457385672: ('__in__', 7, 4, 4),
-   96078457385704: ('__in__', 8, 4, 5),
-   96078457385736: ('__in__', 9, 4, 6),
-   96078457385768: ('__in__', 10, 4, 7),
-   96078457385800: ('__in__', 11, 4, 8),
-   96078457385832: ('__in__', 12, 4, 9),
-   96078457385864: ('__in__', 13, 4, 10),
-   96078457385896: ('__in__', 14, 4, 11),
-   96078457385928: ('__in__', 15, 4, 12),
-   96078457385960: ('__in__', 16, 4, 13),
-   96078457385992: ('__in__', 17, 4, 14),
-   96078457386024: ('__in__', 18, 4, 15),
-   96078457386056: ('__in__', 19, 4, 16),
-   96078457386088: ('__in__', 20, 4, 1),
-   96078457386120: ('__in__', 21, 4, 2),
-   96078457386152: ('__in__', 22, 4, 0),
-   96078457386184: ('__in__', 23, 4, 17),
-   96078457386216: ('__in__', 24, 4, 18),
-   96078457386248: ('__in__', 25, 4, 19),
-   96078457386280: ('__in__', 26, 4, 20),
-   96078457386312: ('__in__', 27, 4, 22),
-   96078457386344: ('__in__', 28, 4, 23),
-   96078457386376: ('__in__', 29, 4, 24),
-   96078457386408: ('__in__', 30, 4, 25),
-   96078457386440: ('__in__', 31, 4, 26),
-   96078457386472: ('__in__', 32, 4, 27),
-   96078457386504: ('__in__', 33, 4, 28),
-   96078457386536: ('__in__', 34, 4, 29),
-   96078457386568: ('__in__', 35, 4, 30),
-   96078457386600: ('__in__', 36, 4, 31),
-   96078457386632: ('__in__', 37, 4, 32),
-   96078457386664: ('__in__', 38, 4, 33),
-   96078457386696: ('__in__', 39, 4, 34),
-   96078457386728: (2, 0, 3, 0),
-   96078457386760: (3, 0, 4, 3)},
+   4: ('amei.monica_soiltemp.soiltemperature', 'SoilLayerTemperature')},
+                             elt_connections={  101595083194792: (3, 0, '__out__', 0),
+   101595083194824: (4, 0, '__out__', 1),
+   101595083194856: ('__in__', 0, 2, 0),
+   101595083194888: ('__in__', 1, 2, 1),
+   101595083194920: ('__in__', 2, 2, 2),
+   101595083194952: ('__in__', 3, 2, 4),
+   101595083194984: ('__in__', 4, 2, 3),
+   101595083195016: ('__in__', 5, 3, 1),
+   101595083195048: ('__in__', 6, 3, 2),
+   101595083195080: ('__in__', 7, 4, 4),
+   101595083195112: ('__in__', 8, 4, 5),
+   101595083195144: ('__in__', 9, 4, 6),
+   101595083195176: ('__in__', 10, 4, 7),
+   101595083195208: ('__in__', 11, 4, 8),
+   101595083195240: ('__in__', 12, 4, 9),
+   101595083195272: ('__in__', 13, 4, 10),
+   101595083195304: ('__in__', 14, 4, 11),
+   101595083195336: ('__in__', 15, 4, 12),
+   101595083195368: ('__in__', 16, 4, 13),
+   101595083195400: ('__in__', 17, 4, 14),
+   101595083195432: ('__in__', 18, 4, 15),
+   101595083195464: ('__in__', 19, 4, 16),
+   101595083195496: ('__in__', 20, 4, 1),
+   101595083195528: ('__in__', 21, 4, 2),
+   101595083195560: ('__in__', 22, 4, 0),
+   101595083195592: ('__in__', 23, 4, 17),
+   101595083195624: ('__in__', 24, 4, 18),
+   101595083195656: ('__in__', 25, 4, 19),
+   101595083195688: ('__in__', 26, 4, 20),
+   101595083195720: ('__in__', 27, 4, 22),
+   101595083195752: ('__in__', 28, 4, 23),
+   101595083195784: ('__in__', 29, 4, 24),
+   101595083195816: ('__in__', 30, 4, 25),
+   101595083195848: ('__in__', 31, 4, 26),
+   101595083195880: ('__in__', 32, 4, 27),
+   101595083195912: ('__in__', 33, 4, 28),
+   101595083195944: ('__in__', 34, 4, 29),
+   101595083195976: ('__in__', 35, 4, 30),
+   101595083196008: ('__in__', 36, 4, 31),
+   101595083196040: ('__in__', 37, 4, 32),
+   101595083196072: ('__in__', 38, 4, 33),
+   101595083196104: ('__in__', 39, 4, 34),
+   101595083196136: (2, 0, 3, 0),
+   101595083196168: (3, 0, 4, 3)},
                              elt_data={  2: {  'block': False,
          'caption': 'NoSnowSoilSurfaceTemperature',
          'delay': 0,
@@ -232,7 +231,7 @@ SoilTemperatureComp = CompositeNodeFactory(name='SoilTemperatureComp',
          'user_application': None,
          'user_color': None},
    4: {  'block': False,
-         'caption': 'SoilTemperature',
+         'caption': 'SoilLayerTemperature',
          'delay': 0,
          'hide': True,
          'id': 4,

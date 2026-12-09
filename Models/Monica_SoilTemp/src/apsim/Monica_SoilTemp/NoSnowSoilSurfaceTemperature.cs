@@ -102,7 +102,7 @@ public class NoSnowSoilSurfaceTemperature
     /// <summary>
     /// Algorithm of the NoSnowSoilSurfaceTemperature component
     /// </summary>
-    public void  CalculateModel(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
+    public void  CalculateModel(SoilTemperatureState s, SoilTemperatureState s1, SoilTemperatureRate r, SoilTemperatureAuxiliary a, SoilTemperatureExogenous ex)
     {
         double tmin = ex.tmin;
         double tmax = ex.tmax;

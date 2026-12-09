@@ -13,7 +13,7 @@ public class NoSnowSoilSurfaceTemperature
     { this.dampingFactor= _dampingFactor; } 
     
     public NoSnowSoilSurfaceTemperature() { }
-    public void  Calculate_Model(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a,  SoilTemperatureCompExogenous ex)
+    public void  Calculate_Model(SoilTemperatureState s, SoilTemperatureState s1, SoilTemperatureRate r, SoilTemperatureAuxiliary a,  SoilTemperatureExogenous ex)
     {
         //- Name: NoSnowSoilSurfaceTemperature -Version: 1, -Time step: 1
         //- Description:

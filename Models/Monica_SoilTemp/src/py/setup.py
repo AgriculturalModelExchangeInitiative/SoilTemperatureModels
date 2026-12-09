@@ -1,5 +1,5 @@
 import setuptools
-setuptools.setup(name='SoilTemperatureComp',
+setuptools.setup(name='SoilTemperature',
 version='0.1',
 description='',
 url='#',

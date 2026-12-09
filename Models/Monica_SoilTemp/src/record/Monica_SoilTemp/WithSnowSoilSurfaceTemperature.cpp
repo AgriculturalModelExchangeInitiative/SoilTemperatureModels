@@ -7,7 +7,7 @@ namespace vv = vle::value;
 // Definition du namespace de la classe du modele
 namespace record {
 using namespace std;
-namespace Soiltemperaturecomp {
+namespace Soiltemperature {
 using namespace vle::discrete_time;
 class Withsnowsoilsurfacetemperature: public DiscreteTimeDyn {
 public:
@@ -63,4 +63,4 @@ private:
 };
 }
 }
-DECLARE_DYNAMICS(record::Soiltemperaturecomp::Withsnowsoilsurfacetemperature); // balise specifique VLE
+DECLARE_DYNAMICS(record::Soiltemperature::Withsnowsoilsurfacetemperature); // balise specifique VLE

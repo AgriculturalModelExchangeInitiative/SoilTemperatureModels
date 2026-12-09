@@ -63,7 +63,7 @@ public class WithSnowSoilSurfaceTemperature
     /// <summary>
     /// Algorithm of the WithSnowSoilSurfaceTemperature component
     /// </summary>
-    public void  CalculateModel(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
+    public void  CalculateModel(SoilTemperatureState s, SoilTemperatureState s1, SoilTemperatureRate r, SoilTemperatureAuxiliary a, SoilTemperatureExogenous ex)
     {
         double noSnowSoilSurfaceTemperature = a.noSnowSoilSurfaceTemperature;
         double soilSurfaceTemperatureBelowSnow = ex.soilSurfaceTemperatureBelowSnow;

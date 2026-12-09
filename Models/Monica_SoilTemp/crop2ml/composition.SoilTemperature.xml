@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE ModelComposition PUBLIC " "
         "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/ModelComposition.dtd">
-<ModelComposition name="SoilTemperatureComp" id="Monica_SoilTemp.SoilTemperatureComp" version="1" timestep="1">
+<ModelComposition name="SoilTemperature" id="Monica_SoilTemp.SoilTemperature" version="1" timestep="1">
     <Description>
-        <Title>SoilTemperature model</Title>
+        <Title>MONICA soil temperature model</Title>
         <Authors>Michael Berg-Mohnicke</Authors>
         <Institution>ZALF e.V.</Institution>
         <Reference></Reference>
@@ -15,7 +15,7 @@
                filename="unit.NoSnowSoilSurfaceTemperature.xml"/>
         <Model name="WithSnowSoilSurfaceTemperature" id="Monica_SoilTemp.WithSnowSoilSurfaceTemperature"
                filename="unit.WithSnowSoilSurfaceTemperature.xml"/>
-        <Model name="SoilTemperature" id="Monica_SoilTemp.SoilTemperature" filename="unit.SoilTemperature.xml"/>
+        <Model name="SoilLayerTemperature" id="Monica_SoilTemp.SoilLayerTemperature" filename="unit.SoilLayerTemperature.xml"/>
         <Links>
             <InputLink source="tmin" target="NoSnowSoilSurfaceTemperature.tmin"/>
             <InputLink source="tmax" target="NoSnowSoilSurfaceTemperature.tmax"/>
@@ -29,51 +29,51 @@
                        target="WithSnowSoilSurfaceTemperature.soilSurfaceTemperatureBelowSnow"/>
             <InputLink source="hasSnowCover" target="WithSnowSoilSurfaceTemperature.hasSnowCover"/>
 
-            <InputLink source="timeStep" target="SoilTemperature.timeStep"/>
-            <InputLink source="soilMoistureConst" target="SoilTemperature.soilMoistureConst"/>
-            <InputLink source="baseTemp" target="SoilTemperature.baseTemp"/>
-            <InputLink source="initialSurfaceTemp" target="SoilTemperature.initialSurfaceTemp"/>
-            <InputLink source="densityAir" target="SoilTemperature.densityAir"/>
-            <InputLink source="specificHeatCapacityAir" target="SoilTemperature.specificHeatCapacityAir"/>
-            <InputLink source="densityHumus" target="SoilTemperature.densityHumus"/>
-            <InputLink source="specificHeatCapacityHumus" target="SoilTemperature.specificHeatCapacityHumus"/>
-            <InputLink source="densityWater" target="SoilTemperature.densityWater"/>
-            <InputLink source="specificHeatCapacityWater" target="SoilTemperature.specificHeatCapacityWater"/>
-            <InputLink source="quartzRawDensity" target="SoilTemperature.quartzRawDensity"/>
-            <InputLink source="specificHeatCapacityQuartz" target="SoilTemperature.specificHeatCapacityQuartz"/>
-            <InputLink source="nTau" target="SoilTemperature.nTau"/>
-            <!--<InputLink source="soilAlbedo" target="SoilTemperature.soilAlbedo"/>-->
-            <InputLink source="noOfTempLayers" target="SoilTemperature.noOfTempLayers"/>
-            <InputLink source="noOfTempLayersPlus1" target="SoilTemperature.noOfTempLayersPlus1"/>
-            <InputLink source="noOfSoilLayers" target="SoilTemperature.noOfSoilLayers"/>
+            <InputLink source="timeStep" target="SoilLayerTemperature.timeStep"/>
+            <InputLink source="soilMoistureConst" target="SoilLayerTemperature.soilMoistureConst"/>
+            <InputLink source="baseTemp" target="SoilLayerTemperature.baseTemp"/>
+            <InputLink source="initialSurfaceTemp" target="SoilLayerTemperature.initialSurfaceTemp"/>
+            <InputLink source="densityAir" target="SoilLayerTemperature.densityAir"/>
+            <InputLink source="specificHeatCapacityAir" target="SoilLayerTemperature.specificHeatCapacityAir"/>
+            <InputLink source="densityHumus" target="SoilLayerTemperature.densityHumus"/>
+            <InputLink source="specificHeatCapacityHumus" target="SoilLayerTemperature.specificHeatCapacityHumus"/>
+            <InputLink source="densityWater" target="SoilLayerTemperature.densityWater"/>
+            <InputLink source="specificHeatCapacityWater" target="SoilLayerTemperature.specificHeatCapacityWater"/>
+            <InputLink source="quartzRawDensity" target="SoilLayerTemperature.quartzRawDensity"/>
+            <InputLink source="specificHeatCapacityQuartz" target="SoilLayerTemperature.specificHeatCapacityQuartz"/>
+            <InputLink source="nTau" target="SoilLayerTemperature.nTau"/>
+            <!--<InputLink source="soilAlbedo" target="SoilLayerTemperature.soilAlbedo"/>-->
+            <InputLink source="noOfTempLayers" target="SoilLayerTemperature.noOfTempLayers"/>
+            <InputLink source="noOfTempLayersPlus1" target="SoilLayerTemperature.noOfTempLayersPlus1"/>
+            <InputLink source="noOfSoilLayers" target="SoilLayerTemperature.noOfSoilLayers"/>
 
-            <InputLink source="layerThickness" target="SoilTemperature.layerThickness"/>
-            <InputLink source="soilBulkDensity" target="SoilTemperature.soilBulkDensity"/>
-            <InputLink source="saturation" target="SoilTemperature.saturation"/>
-            <InputLink source="soilOrganicMatter" target="SoilTemperature.soilOrganicMatter"/>
-            <!--<InputLink source="prevDaySoilTemperature" target="SoilTemperature.soilTemperature"/>-->
-            <InputLink source="V" target="SoilTemperature.V"/>
-            <InputLink source="B" target="SoilTemperature.B"/>
-            <InputLink source="volumeMatrix" target="SoilTemperature.volumeMatrix"/>
-            <InputLink source="volumeMatrixOld" target="SoilTemperature.volumeMatrixOld"/>
-            <InputLink source="matrixPrimaryDiagonal" target="SoilTemperature.matrixPrimaryDiagonal"/>
-            <InputLink source="matrixSecondaryDiagonal" target="SoilTemperature.matrixSecondaryDiagonal"/>
-            <InputLink source="heatConductivity" target="SoilTemperature.heatConductivity"/>
-            <InputLink source="heatConductivityMean" target="SoilTemperature.heatConductivityMean"/>
-            <InputLink source="heatCapacity" target="SoilTemperature.heatCapacity"/>
+            <InputLink source="layerThickness" target="SoilLayerTemperature.layerThickness"/>
+            <InputLink source="soilBulkDensity" target="SoilLayerTemperature.soilBulkDensity"/>
+            <InputLink source="saturation" target="SoilLayerTemperature.saturation"/>
+            <InputLink source="soilOrganicMatter" target="SoilLayerTemperature.soilOrganicMatter"/>
+            <!--<InputLink source="prevDaySoilTemperature" target="SoilLayerTemperature.soilTemperature"/>-->
+            <InputLink source="V" target="SoilLayerTemperature.V"/>
+            <InputLink source="B" target="SoilLayerTemperature.B"/>
+            <InputLink source="volumeMatrix" target="SoilLayerTemperature.volumeMatrix"/>
+            <InputLink source="volumeMatrixOld" target="SoilLayerTemperature.volumeMatrixOld"/>
+            <InputLink source="matrixPrimaryDiagonal" target="SoilLayerTemperature.matrixPrimaryDiagonal"/>
+            <InputLink source="matrixSecondaryDiagonal" target="SoilLayerTemperature.matrixSecondaryDiagonal"/>
+            <InputLink source="heatConductivity" target="SoilLayerTemperature.heatConductivity"/>
+            <InputLink source="heatConductivityMean" target="SoilLayerTemperature.heatConductivityMean"/>
+            <InputLink source="heatCapacity" target="SoilLayerTemperature.heatCapacity"/>
 
-            <InputLink source="solution" target="SoilTemperature.solution"/>
-            <InputLink source="matrixDiagonal" target="SoilTemperature.matrixDiagonal"/>
-            <InputLink source="matrixLowerTriangle" target="SoilTemperature.matrixLowerTriangle"/>
-            <InputLink source="heatFlow" target="SoilTemperature.heatFlow"/>
+            <InputLink source="solution" target="SoilLayerTemperature.solution"/>
+            <InputLink source="matrixDiagonal" target="SoilLayerTemperature.matrixDiagonal"/>
+            <InputLink source="matrixLowerTriangle" target="SoilLayerTemperature.matrixLowerTriangle"/>
+            <InputLink source="heatFlow" target="SoilLayerTemperature.heatFlow"/>
 
             <InternalLink source="NoSnowSoilSurfaceTemperature.soilSurfaceTemperature"
                           target="WithSnowSoilSurfaceTemperature.noSnowSoilSurfaceTemperature"/>
             <InternalLink source="WithSnowSoilSurfaceTemperature.soilSurfaceTemperature"
-                          target="SoilTemperature.soilSurfaceTemperature"/>
+                          target="SoilLayerTemperature.soilSurfaceTemperature"/>
 
             <OutputLink source="WithSnowSoilSurfaceTemperature.soilSurfaceTemperature" target="soilSurfaceTemperature"/>
-            <OutputLink source="SoilTemperature.soilTemperature" target="soilTemperature"/>
+            <OutputLink source="SoilLayerTemperature.soilTemperature" target="soilTemperature"/>
         </Links>
     </Composition>
 </ModelComposition>

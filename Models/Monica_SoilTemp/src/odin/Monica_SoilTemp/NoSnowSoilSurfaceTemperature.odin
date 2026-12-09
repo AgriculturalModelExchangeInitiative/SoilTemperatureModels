@@ -11,7 +11,7 @@ import "core:math"
 //             * ExtendedDescription: None
 //             * ShortDescription: It calculates the soil surface temperature without snow cover
 No_Snow_Soil_Surface_Temperature :: struct {
-	damping_factor: f64, // dampingFactor [dimensionless]
+	damping_factor: f64 `unit:"dimensionless"`, // dampingFactor
 }
 
 make_no_snow_soil_surface_temperature :: proc(allocator := context.allocator) -> (m: No_Snow_Soil_Surface_Temperature) {
@@ -86,7 +86,7 @@ destroy_no_snow_soil_surface_temperature :: proc(m: ^No_Snow_Soil_Surface_Temper
 //                           ** max :
 //                           ** min :
 //                           ** unit : °C
-no_snow_soil_surface_temperature_calculate_model :: proc(m: ^No_Snow_Soil_Surface_Temperature, s: ^Soil_Temperature_Comp_State, s1: ^Soil_Temperature_Comp_State, r: ^Soil_Temperature_Comp_Rate, a: ^Soil_Temperature_Comp_Auxiliary, ex: ^Soil_Temperature_Comp_Exogenous, allocator := context.allocator) {
+no_snow_soil_surface_temperature_calculate_model :: proc(m: ^No_Snow_Soil_Surface_Temperature, s: ^Soil_Temperature_State, s1: ^Soil_Temperature_State, r: ^Soil_Temperature_Rate, a: ^Soil_Temperature_Auxiliary, ex: ^Soil_Temperature_Exogenous, allocator := context.allocator) {
 	context.allocator = allocator
 	shading_coefficient: f64
 	ex.globrad = max(8.33, ex.globrad)

@@ -10,10 +10,10 @@ using System.Reflection;
 using VarInfo=CRA.ModelLayer.Core.VarInfo;
 using Preconditions=CRA.ModelLayer.Core.Preconditions;
 using CRA.AgroManagement;       
-using SoilTemperatureComp.DomainClass;
-namespace SoilTemperatureComp.Strategies
+using SoilTemperature.DomainClass;
+namespace SoilTemperature.Strategies
 {
-    public class WithSnowSoilSurfaceTemperature : IStrategySoilTemperatureComp
+    public class WithSnowSoilSurfaceTemperature : IStrategySoilTemperature
     {
         public WithSnowSoilSurfaceTemperature()
         {
@@ -25,32 +25,32 @@ namespace SoilTemperatureComp.Strategies
             //Inputs
             List<PropertyDescription> _inputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd1 = new PropertyDescription();
-            pd1.DomainClassType = typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary);
+            pd1.DomainClassType = typeof(SoilTemperature.DomainClass.SoilTemperatureAuxiliary);
             pd1.PropertyName = "noSnowSoilSurfaceTemperature";
-            pd1.PropertyType = (SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature).ValueType.TypeForCurrentValue;
-            pd1.PropertyVarInfo =(SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature);
+            pd1.PropertyType = (SoilTemperature.DomainClass.SoilTemperatureAuxiliaryVarInfo.noSnowSoilSurfaceTemperature).ValueType.TypeForCurrentValue;
+            pd1.PropertyVarInfo =(SoilTemperature.DomainClass.SoilTemperatureAuxiliaryVarInfo.noSnowSoilSurfaceTemperature);
             _inputs0_0.Add(pd1);
             PropertyDescription pd2 = new PropertyDescription();
-            pd2.DomainClassType = typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous);
+            pd2.DomainClassType = typeof(SoilTemperature.DomainClass.SoilTemperatureExogenous);
             pd2.PropertyName = "soilSurfaceTemperatureBelowSnow";
-            pd2.PropertyType = (SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow).ValueType.TypeForCurrentValue;
-            pd2.PropertyVarInfo =(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow);
+            pd2.PropertyType = (SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.soilSurfaceTemperatureBelowSnow).ValueType.TypeForCurrentValue;
+            pd2.PropertyVarInfo =(SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.soilSurfaceTemperatureBelowSnow);
             _inputs0_0.Add(pd2);
             PropertyDescription pd3 = new PropertyDescription();
-            pd3.DomainClassType = typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous);
+            pd3.DomainClassType = typeof(SoilTemperature.DomainClass.SoilTemperatureExogenous);
             pd3.PropertyName = "hasSnowCover";
-            pd3.PropertyType = (SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.hasSnowCover).ValueType.TypeForCurrentValue;
-            pd3.PropertyVarInfo =(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.hasSnowCover);
+            pd3.PropertyType = (SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.hasSnowCover).ValueType.TypeForCurrentValue;
+            pd3.PropertyVarInfo =(SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.hasSnowCover);
             _inputs0_0.Add(pd3);
             mo0_0.Inputs=_inputs0_0;
 
             //Outputs
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
             PropertyDescription pd4 = new PropertyDescription();
-            pd4.DomainClassType = typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompState);
+            pd4.DomainClassType = typeof(SoilTemperature.DomainClass.SoilTemperatureState);
             pd4.PropertyName = "soilSurfaceTemperature";
-            pd4.PropertyType = (SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.soilSurfaceTemperature).ValueType.TypeForCurrentValue;
-            pd4.PropertyVarInfo =(SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.soilSurfaceTemperature);
+            pd4.PropertyType = (SoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilSurfaceTemperature).ValueType.TypeForCurrentValue;
+            pd4.PropertyVarInfo =(SoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilSurfaceTemperature);
             _outputs0_0.Add(pd4);
             mo0_0.Outputs=_outputs0_0;
             //Associated strategies
@@ -119,7 +119,7 @@ namespace SoilTemperatureComp.Strategies
 
         public IEnumerable<Type> GetStrategyDomainClassesTypes()
         {
-            return new List<Type>() {  typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompState),  typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompState), typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompRate), typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary), typeof(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous)};
+            return new List<Type>() {  typeof(SoilTemperature.DomainClass.SoilTemperatureState),  typeof(SoilTemperature.DomainClass.SoilTemperatureState), typeof(SoilTemperature.DomainClass.SoilTemperatureRate), typeof(SoilTemperature.DomainClass.SoilTemperatureAuxiliary), typeof(SoilTemperature.DomainClass.SoilTemperatureExogenous)};
         }
 
         // Getter and setters for the value of the parameters of the strategy. The actual parameters are stored into the ModelingOptionsManager of the strategy.
@@ -134,51 +134,51 @@ namespace SoilTemperatureComp.Strategies
         {
         }
 
-        public string TestPostConditions(SoilTemperatureComp.DomainClass.SoilTemperatureCompState s,SoilTemperatureComp.DomainClass.SoilTemperatureCompState s1,SoilTemperatureComp.DomainClass.SoilTemperatureCompRate r,SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary a,SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous ex,string callID)
+        public string TestPostConditions(SoilTemperature.DomainClass.SoilTemperatureState s,SoilTemperature.DomainClass.SoilTemperatureState s1,SoilTemperature.DomainClass.SoilTemperatureRate r,SoilTemperature.DomainClass.SoilTemperatureAuxiliary a,SoilTemperature.DomainClass.SoilTemperatureExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
-                SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.soilSurfaceTemperature.CurrentValue=s.soilSurfaceTemperature;
+                SoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilSurfaceTemperature.CurrentValue=s.soilSurfaceTemperature;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r4 = new RangeBasedCondition(SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.soilSurfaceTemperature);
-                if(r4.ApplicableVarInfoValueTypes.Contains( SoilTemperatureComp.DomainClass.SoilTemperatureCompStateVarInfo.soilSurfaceTemperature.ValueType)){prc.AddCondition(r4);}
+                RangeBasedCondition r4 = new RangeBasedCondition(SoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilSurfaceTemperature);
+                if(r4.ApplicableVarInfoValueTypes.Contains( SoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilSurfaceTemperature.ValueType)){prc.AddCondition(r4);}
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".SoilTemperatureComp, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
+                string msg = ".SoilTemperature, " + this.GetType().Name + ": Unhandled exception running post-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public string TestPreConditions(SoilTemperatureComp.DomainClass.SoilTemperatureCompState s,SoilTemperatureComp.DomainClass.SoilTemperatureCompState s1,SoilTemperatureComp.DomainClass.SoilTemperatureCompRate r,SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary a,SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous ex,string callID)
+        public string TestPreConditions(SoilTemperature.DomainClass.SoilTemperatureState s,SoilTemperature.DomainClass.SoilTemperatureState s1,SoilTemperature.DomainClass.SoilTemperatureRate r,SoilTemperature.DomainClass.SoilTemperatureAuxiliary a,SoilTemperature.DomainClass.SoilTemperatureExogenous ex,string callID)
         {
             try
             {
                 //Set current values of the inputs to the static VarInfo representing the inputs properties of the domain classes
-                SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature.CurrentValue=a.noSnowSoilSurfaceTemperature;
-                SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow.CurrentValue=ex.soilSurfaceTemperatureBelowSnow;
-                SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.hasSnowCover.CurrentValue=ex.hasSnowCover;
+                SoilTemperature.DomainClass.SoilTemperatureAuxiliaryVarInfo.noSnowSoilSurfaceTemperature.CurrentValue=a.noSnowSoilSurfaceTemperature;
+                SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.soilSurfaceTemperatureBelowSnow.CurrentValue=ex.soilSurfaceTemperatureBelowSnow;
+                SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.hasSnowCover.CurrentValue=ex.hasSnowCover;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r1 = new RangeBasedCondition(SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature);
-                if(r1.ApplicableVarInfoValueTypes.Contains( SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliaryVarInfo.noSnowSoilSurfaceTemperature.ValueType)){prc.AddCondition(r1);}
-                RangeBasedCondition r2 = new RangeBasedCondition(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow);
-                if(r2.ApplicableVarInfoValueTypes.Contains( SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.soilSurfaceTemperatureBelowSnow.ValueType)){prc.AddCondition(r2);}
-                RangeBasedCondition r3 = new RangeBasedCondition(SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.hasSnowCover);
-                if(r3.ApplicableVarInfoValueTypes.Contains( SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenousVarInfo.hasSnowCover.ValueType)){prc.AddCondition(r3);}
+                RangeBasedCondition r1 = new RangeBasedCondition(SoilTemperature.DomainClass.SoilTemperatureAuxiliaryVarInfo.noSnowSoilSurfaceTemperature);
+                if(r1.ApplicableVarInfoValueTypes.Contains( SoilTemperature.DomainClass.SoilTemperatureAuxiliaryVarInfo.noSnowSoilSurfaceTemperature.ValueType)){prc.AddCondition(r1);}
+                RangeBasedCondition r2 = new RangeBasedCondition(SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.soilSurfaceTemperatureBelowSnow);
+                if(r2.ApplicableVarInfoValueTypes.Contains( SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.soilSurfaceTemperatureBelowSnow.ValueType)){prc.AddCondition(r2);}
+                RangeBasedCondition r3 = new RangeBasedCondition(SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.hasSnowCover);
+                if(r3.ApplicableVarInfoValueTypes.Contains( SoilTemperature.DomainClass.SoilTemperatureExogenousVarInfo.hasSnowCover.ValueType)){prc.AddCondition(r3);}
                 string preConditionsResult = pre.VerifyPreconditions(prc, callID); if (!string.IsNullOrEmpty(preConditionsResult)) { pre.TestsOut(preConditionsResult, true, "PreConditions errors in strategy " + this.GetType().Name); } return preConditionsResult;
             }
             catch (Exception exception)
             {
-                string msg = ".SoilTemperatureComp, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
+                string msg = ".SoilTemperature, " + this.GetType().Name + ": Unhandled exception running pre-condition test. ";
                 throw new Exception(msg, exception);
             }
         }
 
-        public void Estimate(SoilTemperatureComp.DomainClass.SoilTemperatureCompState s,SoilTemperatureComp.DomainClass.SoilTemperatureCompState s1,SoilTemperatureComp.DomainClass.SoilTemperatureCompRate r,SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary a,SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous ex)
+        public void Estimate(SoilTemperature.DomainClass.SoilTemperatureState s,SoilTemperature.DomainClass.SoilTemperatureState s1,SoilTemperature.DomainClass.SoilTemperatureRate r,SoilTemperature.DomainClass.SoilTemperatureAuxiliary a,SoilTemperature.DomainClass.SoilTemperatureExogenous ex)
         {
             try
             {
@@ -186,12 +186,12 @@ namespace SoilTemperatureComp.Strategies
             }
             catch (Exception exception)
             {
-                string msg = "Error in component SoilTemperatureComp, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
+                string msg = "Error in component SoilTemperature, strategy: " + this.GetType().Name + ": Unhandled exception running model. "+exception.GetType().FullName+" - "+exception.Message;
                 throw new Exception(msg, exception);
             }
         }
 
-        private void CalculateModel(SoilTemperatureComp.DomainClass.SoilTemperatureCompState s, SoilTemperatureComp.DomainClass.SoilTemperatureCompState s1, SoilTemperatureComp.DomainClass.SoilTemperatureCompRate r, SoilTemperatureComp.DomainClass.SoilTemperatureCompAuxiliary a, SoilTemperatureComp.DomainClass.SoilTemperatureCompExogenous ex)
+        private void CalculateModel(SoilTemperature.DomainClass.SoilTemperatureState s, SoilTemperature.DomainClass.SoilTemperatureState s1, SoilTemperature.DomainClass.SoilTemperatureRate r, SoilTemperature.DomainClass.SoilTemperatureAuxiliary a, SoilTemperature.DomainClass.SoilTemperatureExogenous ex)
         {
             double noSnowSoilSurfaceTemperature = a.noSnowSoilSurfaceTemperature;
             double soilSurfaceTemperatureBelowSnow = ex.soilSurfaceTemperatureBelowSnow;

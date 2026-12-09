@@ -7,7 +7,7 @@ public class WithSnowSoilSurfaceTemperature
 {
     
     public WithSnowSoilSurfaceTemperature() { }
-    public void  Calculate_Model(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a,  SoilTemperatureCompExogenous ex)
+    public void  Calculate_Model(SoilTemperatureState s, SoilTemperatureState s1, SoilTemperatureRate r, SoilTemperatureAuxiliary a,  SoilTemperatureExogenous ex)
     {
         //- Name: WithSnowSoilSurfaceTemperature -Version: 1, -Time step: 1
         //- Description:

@@ -13,7 +13,7 @@ using namespace Monica_SoilTemp;
 NoSnowSoilSurfaceTemperature::NoSnowSoilSurfaceTemperature() {}
 double NoSnowSoilSurfaceTemperature::getdampingFactor() { return this->dampingFactor; }
 void NoSnowSoilSurfaceTemperature::setdampingFactor(double _dampingFactor) { this->dampingFactor = _dampingFactor; }
-void NoSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureCompState &s, SoilTemperatureCompState &s1, SoilTemperatureCompRate &r, SoilTemperatureCompAuxiliary &a, SoilTemperatureCompExogenous &ex)
+void NoSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureState &s, SoilTemperatureState &s1, SoilTemperatureRate &r, SoilTemperatureAuxiliary &a, SoilTemperatureExogenous &ex)
 {
     //- Name: NoSnowSoilSurfaceTemperature -Version: 1, -Time step: 1
     //- Description:

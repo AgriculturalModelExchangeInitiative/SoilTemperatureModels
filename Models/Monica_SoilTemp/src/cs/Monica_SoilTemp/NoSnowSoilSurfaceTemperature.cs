@@ -14,7 +14,7 @@ public class NoSnowSoilSurfaceTemperature
     /// </summary>  
     public NoSnowSoilSurfaceTemperature() { }
     
-    public void  CalculateModel(SoilTemperatureCompState s, SoilTemperatureCompState s1, SoilTemperatureCompRate r, SoilTemperatureCompAuxiliary a, SoilTemperatureCompExogenous ex)
+    public void  CalculateModel(SoilTemperatureState s, SoilTemperatureState s1, SoilTemperatureRate r, SoilTemperatureAuxiliary a, SoilTemperatureExogenous ex)
     {
         //- Name: NoSnowSoilSurfaceTemperature -Version: 1, -Time step: 1
         //- Description:

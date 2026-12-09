@@ -74,18 +74,18 @@ find_package(Threads REQUIRED)
 add_library(Monica_SoilTemp_lib
     NoSnowSoilSurfaceTemperature.h
 	NoSnowSoilSurfaceTemperature.cpp
-	SoilTemperature.h
-	SoilTemperature.cpp
-	SoilTemperatureCompAuxiliary.h
-	SoilTemperatureCompAuxiliary.cpp
-	SoilTemperatureCompComponent.h
-	SoilTemperatureCompComponent.cpp
-	SoilTemperatureCompExogenous.h
-	SoilTemperatureCompExogenous.cpp
-	SoilTemperatureCompRate.h
-	SoilTemperatureCompRate.cpp
-	SoilTemperatureCompState.h
-	SoilTemperatureCompState.cpp
+	SoilLayerTemperature.h
+	SoilLayerTemperature.cpp
+	SoilTemperatureAuxiliary.h
+	SoilTemperatureAuxiliary.cpp
+	SoilTemperatureComponent.h
+	SoilTemperatureComponent.cpp
+	SoilTemperatureExogenous.h
+	SoilTemperatureExogenous.cpp
+	SoilTemperatureRate.h
+	SoilTemperatureRate.cpp
+	SoilTemperatureState.h
+	SoilTemperatureState.cpp
 	WithSnowSoilSurfaceTemperature.h
 	WithSnowSoilSurfaceTemperature.cpp
 )
@@ -96,7 +96,7 @@ target_link_libraries(Monica_SoilTemp_lib
 )
 target_include_directories(Monica_SoilTemp_lib
 	PUBLIC
-	${CMAKE_CURRENT_SOURCE_DIR}     # for #include "SoilTemperatureCompComponent.h"
+	${CMAKE_CURRENT_SOURCE_DIR}     # for #include "SoilTemperatureComponent.h"
 	${CMAKE_CURRENT_SOURCE_DIR}/..  # for #include "common/common.h"
 )
 if (MSVC)
