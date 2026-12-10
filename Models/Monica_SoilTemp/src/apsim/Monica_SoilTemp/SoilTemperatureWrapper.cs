@@ -43,19 +43,91 @@ class SoilTemperatureWrapper :  Model
     }
 
     /// <summary>
-    ///  The get method of the soilSurfaceTemperature output variable
+    ///  The get method of the soilSurfaceTemperature of previous day output variable
     /// </summary>
-    [Description("soilSurfaceTemperature")]
+    [Description("soilSurfaceTemperature of previous day")]
     [Units("°C")]
     public double soilSurfaceTemperature{ get { return s.soilSurfaceTemperature;}} 
      
 
     /// <summary>
-    ///  The get method of the soilTemperature next day output variable
+    ///  The get method of the soilTemperature output variable
     /// </summary>
-    [Description("soilTemperature next day")]
+    [Description("soilTemperature")]
     [Units("°C")]
     public double[] soilTemperature{ get { return s.soilTemperature;}} 
+     
+
+    /// <summary>
+    ///  The get method of the V output variable
+    /// </summary>
+    [Description("V")]
+    [Units("°C")]
+    public double[] V{ get { return s.V;}} 
+     
+
+    /// <summary>
+    ///  The get method of the B output variable
+    /// </summary>
+    [Description("B")]
+    [Units("°C")]
+    public double[] B{ get { return s.B;}} 
+     
+
+    /// <summary>
+    ///  The get method of the volumeMatrix output variable
+    /// </summary>
+    [Description("volumeMatrix")]
+    [Units("°C")]
+    public double[] volumeMatrix{ get { return s.volumeMatrix;}} 
+     
+
+    /// <summary>
+    ///  The get method of the volumeMatrixOld output variable
+    /// </summary>
+    [Description("volumeMatrixOld")]
+    [Units("°C")]
+    public double[] volumeMatrixOld{ get { return s.volumeMatrixOld;}} 
+     
+
+    /// <summary>
+    ///  The get method of the matrixPrimaryDiagonal output variable
+    /// </summary>
+    [Description("matrixPrimaryDiagonal")]
+    [Units("°C")]
+    public double[] matrixPrimaryDiagonal{ get { return s.matrixPrimaryDiagonal;}} 
+     
+
+    /// <summary>
+    ///  The get method of the matrixSecondaryDiagonal output variable
+    /// </summary>
+    [Description("matrixSecondaryDiagonal")]
+    [Units("°C")]
+    public double[] matrixSecondaryDiagonal{ get { return s.matrixSecondaryDiagonal;}} 
+     
+
+    /// <summary>
+    ///  The get method of the heatConductivity output variable
+    /// </summary>
+    [Description("heatConductivity")]
+    [Units("°C")]
+    public double[] heatConductivity{ get { return s.heatConductivity;}} 
+     
+
+    /// <summary>
+    ///  The get method of the heatConductivityMean output variable
+    /// </summary>
+    [Description("heatConductivityMean")]
+    [Units("°C")]
+    public double[] heatConductivityMean{ get { return s.heatConductivityMean;}} 
+     
+
+    /// <summary>
+    ///  The get method of the heatCapacity output variable
+    /// </summary>
+    [Description("heatCapacity")]
+    [Units("°C")]
+    public double[] heatCapacity{ get { return s.heatCapacity;}} 
      
 
     /// <summary>

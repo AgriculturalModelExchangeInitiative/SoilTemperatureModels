@@ -29,6 +29,24 @@ namespace SiriusModel.Model.SoilTemperature
      
         public double[] soilTemperature{ get { return s.soilTemperature;}} 
      
+        public double[] V{ get { return s.V;}} 
+     
+        public double[] B{ get { return s.B;}} 
+     
+        public double[] volumeMatrix{ get { return s.volumeMatrix;}} 
+     
+        public double[] volumeMatrixOld{ get { return s.volumeMatrixOld;}} 
+     
+        public double[] matrixPrimaryDiagonal{ get { return s.matrixPrimaryDiagonal;}} 
+     
+        public double[] matrixSecondaryDiagonal{ get { return s.matrixSecondaryDiagonal;}} 
+     
+        public double[] heatConductivity{ get { return s.heatConductivity;}} 
+     
+        public double[] heatConductivityMean{ get { return s.heatConductivityMean;}} 
+     
+        public double[] heatCapacity{ get { return s.heatCapacity;}} 
+     
 
         public SoilTemperatureWrapper(Universe universe, SoilTemperatureWrapper toCopy, bool copyAll) : base(universe)
         {

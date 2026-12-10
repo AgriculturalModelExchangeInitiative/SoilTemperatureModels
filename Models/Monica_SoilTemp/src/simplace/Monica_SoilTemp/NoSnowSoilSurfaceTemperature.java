@@ -52,9 +52,10 @@ public class NoSnowSoilSurfaceTemperature extends FWSimComponent
         double t_dampingFactor = dampingFactor.getValue();
         double t_soilSurfaceTemperature = soilSurfaceTemperature.getValue();
         double shadingCoefficient;
-        t_globrad = Math.max(8.33d, t_globrad);
+        double rad;
+        rad = Math.max(8.33d, t_globrad);
         shadingCoefficient = 0.1d + (t_soilCoverage * t_dampingFactor + ((1 - t_soilCoverage) * (1 - t_dampingFactor)));
-        t_soilSurfaceTemperature = (1.0d - shadingCoefficient) * (t_tmin + ((t_tmax - t_tmin) * Math.pow(0.03d * t_globrad, 0.5d))) + (shadingCoefficient * t_soilSurfaceTemperature);
+        t_soilSurfaceTemperature = (1.0d - shadingCoefficient) * (t_tmin + ((t_tmax - t_tmin) * Math.pow(0.03d * rad, 0.5d))) + (shadingCoefficient * t_soilSurfaceTemperature);
         if (t_soilSurfaceTemperature < 0.0d)
         {
             t_soilSurfaceTemperature = t_soilSurfaceTemperature * 0.5d;

@@ -8,6 +8,7 @@ def model_soiltemperature(float tmin,
       float globrad,
       float dampingFactor,
       float soilCoverage,
+      float soilSurfaceTemperature,
       float soilSurfaceTemperatureBelowSnow,
       bool hasSnowCover,
       float timeStep,
@@ -30,6 +31,7 @@ def model_soiltemperature(float tmin,
       float soilBulkDensity[noOfSoilLayers],
       float saturation[noOfSoilLayers],
       float soilOrganicMatter[noOfSoilLayers],
+      float soilTemperature[noOfTempLayers],
       float V[noOfTempLayers],
       float B[noOfTempLayers],
       float volumeMatrix[noOfTempLayers],
@@ -38,20 +40,14 @@ def model_soiltemperature(float tmin,
       float matrixSecondaryDiagonal[noOfTempLayersPlus1],
       float heatConductivity[noOfTempLayers],
       float heatConductivityMean[noOfTempLayers],
-      float heatCapacity[noOfTempLayers],
-      float solution[noOfTempLayers],
-      float matrixDiagonal[noOfTempLayers],
-      float matrixLowerTriangle[noOfTempLayers],
-      float heatFlow[noOfTempLayers]):
-    cdef float soilSurfaceTemperature
+      float heatCapacity[noOfTempLayers]):
     cdef float noSnowSoilSurfaceTemperature
-    cdef float soilTemperature[noOfTempLayers]
     soilSurfaceTemperature = model_nosnowsoilsurfacetemperature(tmin,tmax,globrad,soilCoverage,dampingFactor,soilSurfaceTemperature)
     noSnowSoilSurfaceTemperature = soilSurfaceTemperature
     soilSurfaceTemperature = model_withsnowsoilsurfacetemperature(noSnowSoilSurfaceTemperature,soilSurfaceTemperatureBelowSnow,hasSnowCover)
-    soilTemperature = model_soillayertemperature(noOfSoilLayers,noOfTempLayers,noOfTempLayersPlus1,soilSurfaceTemperature,timeStep,soilMoistureConst,baseTemp,initialSurfaceTemp,densityAir,specificHeatCapacityAir,densityHumus,specificHeatCapacityHumus,densityWater,specificHeatCapacityWater,quartzRawDensity,specificHeatCapacityQuartz,nTau,layerThickness,soilBulkDensity,saturation,soilOrganicMatter,soilTemperature,V,B,volumeMatrix,volumeMatrixOld,matrixPrimaryDiagonal,matrixSecondaryDiagonal,heatConductivity,heatConductivityMean,heatCapacity,solution,matrixDiagonal,matrixLowerTriangle,heatFlow)
+    soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity = model_soillayertemperature(noOfSoilLayers,noOfTempLayers,noOfTempLayersPlus1,soilSurfaceTemperature,timeStep,soilMoistureConst,baseTemp,initialSurfaceTemp,densityAir,specificHeatCapacityAir,densityHumus,specificHeatCapacityHumus,densityWater,specificHeatCapacityWater,quartzRawDensity,specificHeatCapacityQuartz,nTau,layerThickness,soilBulkDensity,saturation,soilOrganicMatter,soilTemperature,V,B,volumeMatrix,volumeMatrixOld,matrixPrimaryDiagonal,matrixSecondaryDiagonal,heatConductivity,heatConductivityMean,heatCapacity)
 
-    return (soilSurfaceTemperature, soilTemperature)
+    return (soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity)
 
 def init_soiltemperature(float tmin,
                            float tmax,
@@ -81,6 +77,8 @@ def init_soiltemperature(float tmin,
                            float saturation[noOfSoilLayers],
                            float soilOrganicMatter[noOfSoilLayers]):
 
+    cdef float soilSurfaceTemperature
+    cdef float soilTemperature[noOfTempLayers]
     cdef float V[noOfTempLayers]
     cdef float B[noOfTempLayers]
     cdef float volumeMatrix[noOfTempLayers]
@@ -90,11 +88,5 @@ def init_soiltemperature(float tmin,
     cdef float heatConductivity[noOfTempLayers]
     cdef float heatConductivityMean[noOfTempLayers]
     cdef float heatCapacity[noOfTempLayers]
-    cdef float solution[noOfTempLayers]
-    cdef float matrixDiagonal[noOfTempLayers]
-    cdef float matrixLowerTriangle[noOfTempLayers]
-    cdef float heatFlow[noOfTempLayers]
-    cdef float soilSurfaceTemperature
-    cdef float soilTemperature[22]
-    soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow = init_soillayertemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter)
-    return (soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow)
+    soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity = init_soillayertemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter)
+    return (soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity)

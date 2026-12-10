@@ -58,7 +58,7 @@
         <!--<Input name="soilAlbedo" description="SoilAlbedo" inputtype="parameter" parametercategory="constant"
                datatype="DOUBLE" max="" min="" default="0.7" unit="?"/>-->
 
-       <Input name="layerThickness" description="layerThickness" inputtype="parameter" parametercategory="constant"
+       <Input name="layerThickness" description="layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m" inputtype="parameter" parametercategory="constant"
                  datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" default="" unit="m"/>
         <Input name="soilBulkDensity" description="bulkDensity" inputtype="parameter" parametercategory="constant"
                datatype="DOUBLEARRAY" len="noOfSoilLayers" max="" min="" default="" unit="kg/m**3"/>
@@ -87,19 +87,28 @@
                variablecategory="state" datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" default="" unit="°C"/>
         <Input name="heatCapacity" description="heatCapacity" inputtype="variable" variablecategory="state"
                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" default="" unit="°C"/>
-
-        <Input name="solution" description="solution" inputtype="variable" variablecategory="state"
-               datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" default="" unit="°C"/>
-        <Input name="matrixDiagonal" description="matrixDiagonal" inputtype="variable" variablecategory="state"
-               datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" default="" unit="°C"/>
-        <Input name="matrixLowerTriangle" description="matrixLowerTriangle" inputtype="variable"
-               variablecategory="state" datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" default="" unit="°C"/>
-        <Input name="heatFlow" description="heatFlow" inputtype="variable" variablecategory="state"
-               datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" default="" unit="°C"/>
     </Inputs>
     <Outputs>
         <Output name="soilTemperature" description="soilTemperature next day" variablecategory="state"
-                datatype="DOUBLEARRAY" len="22" max="" min="" unit="°C"/>
+                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" unit="°C"/>
+        <Output name="V" description="V" variablecategory="state"
+                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" unit="°C"/>
+        <Output name="B" description="B" variablecategory="state"
+                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" unit="°C"/>
+        <Output name="volumeMatrix" description="volumeMatrix" variablecategory="state"
+                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" unit="°C"/>
+        <Output name="volumeMatrixOld" description="volumeMatrixOld" variablecategory="state"
+                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" unit="°C"/>
+        <Output name="matrixPrimaryDiagonal" description="matrixPrimaryDiagonal" variablecategory="state"
+                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" unit="°C"/>
+        <Output name="matrixSecondaryDiagonal" description="matrixSecondaryDiagonal" variablecategory="state"
+                datatype="DOUBLEARRAY" len="noOfTempLayersPlus1" max="" min="" unit="°C"/>
+        <Output name="heatConductivity" description="heatConductivity" variablecategory="state"
+                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" unit="°C"/>
+        <Output name="heatConductivityMean" description="heatConductivityMean" variablecategory="state"
+                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" unit="°C"/>
+        <Output name="heatCapacity" description="heatCapacity" variablecategory="state"
+                datatype="DOUBLEARRAY" len="noOfTempLayers" max="" min="" unit="°C"/>
     </Outputs>
     <Initialization name="init.SoilLayerTemperature" language="cyml" filename="algo/pyx/init.SoilLayerTemperature.pyx"/>
     <Algorithm language="cyml" platform="" filename="algo/pyx/SoilLayerTemperature.pyx"/>

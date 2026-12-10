@@ -36,8 +36,6 @@ public:
         soilOrganicMatter = (events.exist("soilOrganicMatter")) ? vv::toMatrix(events.get("soilOrganicMatter")) : ;
         //  Variables gérées par ce composant
         soilTemperature.init(this,"soilTemperature", events);
-        //  Variables gérées par un autre composant
-        soilSurfaceTemperature.init(this,"soilSurfaceTemperature", events);
         V.init(this,"V", events);
         B.init(this,"B", events);
         volumeMatrix.init(this,"volumeMatrix", events);
@@ -47,10 +45,8 @@ public:
         heatConductivity.init(this,"heatConductivity", events);
         heatConductivityMean.init(this,"heatConductivityMean", events);
         heatCapacity.init(this,"heatCapacity", events);
-        solution.init(this,"solution", events);
-        matrixDiagonal.init(this,"matrixDiagonal", events);
-        matrixLowerTriangle.init(this,"matrixLowerTriangle", events);
-        heatFlow.init(this,"heatFlow", events);
+        //  Variables gérées par un autre composant
+        soilSurfaceTemperature.init(this,"soilSurfaceTemperature", events);
     }
     /**
     * @brief Destructeur de la classe du modèle.
@@ -72,10 +68,6 @@ public:
         heatConductivity = new double[0.0];
         heatConductivityMean = new double[0.0];
         heatCapacity = new double[0.0];
-        solution = new double[0.0];
-        matrixDiagonal = new double[0.0];
-        matrixLowerTriangle = new double[0.0];
-        heatFlow = new double[0.0];
         int groundLayer;
         int bottomLayer;
         double lti_1;
@@ -95,6 +87,7 @@ public:
         double somi;
         double hci_1;
         double hci;
+        std::vector<double>(noOfTempLayers) lt;
         int i;
         for (i=0 ; i!=noOfSoilLayers ; i+=1)
         {
@@ -102,16 +95,20 @@ public:
         }
         groundLayer = noOfTempLayers - 2;
         bottomLayer = noOfTempLayers - 1;
-        layerThickness[groundLayer] = 2.0 * layerThickness[(groundLayer - 1)];
-        layerThickness[bottomLayer] = 1.0;
+        for (i=0 ; i!=noOfTempLayers ; i+=1)
+        {
+            lt[i] = layerThickness[i];
+        }
+        lt[groundLayer] = 2.0 * lt[(groundLayer - 1)];
+        lt[bottomLayer] = 1.0;
         soilTemperature()[groundLayer] = (soilTemperature()[groundLayer - 1] + baseTemp) * 0.5;
         soilTemperature()[bottomLayer] = baseTemp;
-        V()[0] = layerThickness[0];
-        B()[0] = 2.0 / layerThickness[0];
+        V()[0] = lt[0];
+        B()[0] = 2.0 / lt[0];
         for (i=1 ; i!=noOfTempLayers ; i+=1)
         {
-            lti_1 = layerThickness[i - 1];
-            lti = layerThickness[i];
+            lti_1 = lt[i - 1];
+            lti = lt[i];
             B()[i] = 2.0 / (lti + lti_1);
             V()[i] = lti * nTau;
         }
@@ -141,8 +138,8 @@ public:
         heatConductivityMean()[0] = heatConductivity()[0];
         for (i=1 ; i!=noOfTempLayers ; i+=1)
         {
-            lti_1 = layerThickness[i - 1];
-            lti = layerThickness[i];
+            lti_1 = lt[i - 1];
+            lti = lt[i];
             hci_1 = heatConductivity()[i - 1];
             hci = heatConductivity()[i];
             heatConductivityMean()[i] = (lti_1 * hci_1 + (lti * hci)) / (lti + lti_1);
@@ -170,33 +167,42 @@ public:
         int i;
         int j;
         int j_1;
+        std::vector<double>(noOfTempLayers) solution;
+        std::vector<double>(noOfTempLayers) matrixDiagonal;
+        std::vector<double>(noOfTempLayers) matrixLowerTriangle;
+        std::vector<double>(noOfTempLayers) heatFlow;
         groundLayer = noOfTempLayers - 2;
         bottomLayer = noOfTempLayers - 1;
-        heatFlow()[0] = soilSurfaceTemperature() * B()[0] * heatConductivityMean()[0];
         for (i=0 ; i!=noOfTempLayers ; i+=1)
         {
-            solution()[i] = (volumeMatrixOld()[i] + ((volumeMatrix()[i] - volumeMatrixOld()[i]) / layerThickness[i])) * soilTemperature()[i] + heatFlow()[i];
+            heatFlow[i] = 0.0;
+            matrixLowerTriangle[i] = 0.0;
         }
-        matrixDiagonal()[0] = matrixPrimaryDiagonal()[0];
+        heatFlow[0] = soilSurfaceTemperature() * B()[0] * heatConductivityMean()[0];
+        for (i=0 ; i!=noOfTempLayers ; i+=1)
+        {
+            solution[i] = (volumeMatrixOld()[i] + ((volumeMatrix()[i] - volumeMatrixOld()[i]) / layerThickness[i])) * soilTemperature()[i] + heatFlow[i];
+        }
+        matrixDiagonal[0] = matrixPrimaryDiagonal()[0];
         for (i=1 ; i!=noOfTempLayers ; i+=1)
         {
-            matrixLowerTriangle()[i] = matrixSecondaryDiagonal()[i] / matrixDiagonal()[(i - 1)];
-            matrixDiagonal()[i] = matrixPrimaryDiagonal()[i] - (matrixLowerTriangle()[i] * matrixSecondaryDiagonal()[i]);
+            matrixLowerTriangle[i] = matrixSecondaryDiagonal()[i] / matrixDiagonal[(i - 1)];
+            matrixDiagonal[i] = matrixPrimaryDiagonal()[i] - (matrixLowerTriangle[i] * matrixSecondaryDiagonal()[i]);
         }
         for (i=1 ; i!=noOfTempLayers ; i+=1)
         {
-            solution()[i] = solution()[i] - (matrixLowerTriangle()[i] * solution()[(i - 1)]);
+            solution[i] = solution[i] - (matrixLowerTriangle[i] * solution[(i - 1)]);
         }
-        solution()[bottomLayer] = solution()[bottomLayer] / matrixDiagonal()[bottomLayer];
+        solution[bottomLayer] = solution[bottomLayer] / matrixDiagonal[bottomLayer];
         for (i=0 ; i!=bottomLayer ; i+=1)
         {
             j = bottomLayer - 1 - i;
             j_1 = j + 1;
-            solution()[j] = solution()[j] / matrixDiagonal()[j] - (matrixLowerTriangle()[j_1] * solution()[j_1]);
+            solution[j] = solution[j] / matrixDiagonal[j] - (matrixLowerTriangle[j_1] * solution[j_1]);
         }
         for (i=0 ; i!=noOfTempLayers ; i+=1)
         {
-            soilTemperature()[i] = solution()[i];
+            soilTemperature()[i] = solution[i];
         }
         for (i=0 ; i!=noOfSoilLayers ; i+=1)
         {
@@ -210,52 +216,40 @@ private:
     /**
     * @brief soilTemperature (°C)
     */
-    Var soilTemperature;
+    Var soilTemperature;/**
+    * @brief V (°C)
+    */
+    Var V;/**
+    * @brief B (°C)
+    */
+    Var B;/**
+    * @brief volumeMatrix (°C)
+    */
+    Var volumeMatrix;/**
+    * @brief volumeMatrixOld (°C)
+    */
+    Var volumeMatrixOld;/**
+    * @brief matrixPrimaryDiagonal (°C)
+    */
+    Var matrixPrimaryDiagonal;/**
+    * @brief matrixSecondaryDiagonal (°C)
+    */
+    Var matrixSecondaryDiagonal;/**
+    * @brief heatConductivity (°C)
+    */
+    Var heatConductivity;/**
+    * @brief heatConductivityMean (°C)
+    */
+    Var heatConductivityMean;/**
+    * @brief heatCapacity (°C)
+    */
+    Var heatCapacity;
 
     //Entrées
     /**
         * @brief current soilSurfaceTemperature (°C)
         */
-    Var soilSurfaceTemperature;/**
-        * @brief V (°C)
-        */
-    Var V;/**
-        * @brief B (°C)
-        */
-    Var B;/**
-        * @brief volumeMatrix (°C)
-        */
-    Var volumeMatrix;/**
-        * @brief volumeMatrixOld (°C)
-        */
-    Var volumeMatrixOld;/**
-        * @brief matrixPrimaryDiagonal (°C)
-        */
-    Var matrixPrimaryDiagonal;/**
-        * @brief matrixSecondaryDiagonal (°C)
-        */
-    Var matrixSecondaryDiagonal;/**
-        * @brief heatConductivity (°C)
-        */
-    Var heatConductivity;/**
-        * @brief heatConductivityMean (°C)
-        */
-    Var heatConductivityMean;/**
-        * @brief heatCapacity (°C)
-        */
-    Var heatCapacity;/**
-        * @brief solution (°C)
-        */
-    Var solution;/**
-        * @brief matrixDiagonal (°C)
-        */
-    Var matrixDiagonal;/**
-        * @brief matrixLowerTriangle (°C)
-        */
-    Var matrixLowerTriangle;/**
-        * @brief heatFlow (°C)
-        */
-    Var heatFlow;
+    Var soilSurfaceTemperature;
 
     //Paramètres du modele
     /**
@@ -323,7 +317,7 @@ private:
     */
     double nTau;
     /**
-    * @brief layerThickness (m)
+    * @brief layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m (m)
     */
     std::vector<double>  layerThickness;
     /**

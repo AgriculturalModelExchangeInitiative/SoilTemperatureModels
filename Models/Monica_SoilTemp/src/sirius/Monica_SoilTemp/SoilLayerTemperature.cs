@@ -230,7 +230,7 @@ namespace SiriusQualitySoilTemperature.Strategies
             _parameters0_0.Add(v16);
             VarInfo v17 = new VarInfo();
             v17.DefaultValue = -1D;
-            v17.Description = "layerThickness";
+            v17.Description = "layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m";
             v17.Id = 0;
             v17.MaxValue = -1D;
             v17.MinValue = -1D;
@@ -350,40 +350,70 @@ namespace SiriusQualitySoilTemperature.Strategies
             pd11.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity).ValueType.TypeForCurrentValue;
             pd11.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity);
             _inputs0_0.Add(pd11);
-            PropertyDescription pd12 = new PropertyDescription();
-            pd12.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
-            pd12.PropertyName = "solution";
-            pd12.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.solution).ValueType.TypeForCurrentValue;
-            pd12.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.solution);
-            _inputs0_0.Add(pd12);
-            PropertyDescription pd13 = new PropertyDescription();
-            pd13.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
-            pd13.PropertyName = "matrixDiagonal";
-            pd13.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixDiagonal).ValueType.TypeForCurrentValue;
-            pd13.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixDiagonal);
-            _inputs0_0.Add(pd13);
-            PropertyDescription pd14 = new PropertyDescription();
-            pd14.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
-            pd14.PropertyName = "matrixLowerTriangle";
-            pd14.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixLowerTriangle).ValueType.TypeForCurrentValue;
-            pd14.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixLowerTriangle);
-            _inputs0_0.Add(pd14);
-            PropertyDescription pd15 = new PropertyDescription();
-            pd15.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
-            pd15.PropertyName = "heatFlow";
-            pd15.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatFlow).ValueType.TypeForCurrentValue;
-            pd15.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatFlow);
-            _inputs0_0.Add(pd15);
             mo0_0.Inputs=_inputs0_0;
 
             //Outputs
             List<PropertyDescription> _outputs0_0 = new List<PropertyDescription>();
-            PropertyDescription pd16 = new PropertyDescription();
+            PropertyDescription pd12 = new PropertyDescription();
+            pd12.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
+            pd12.PropertyName = "soilTemperature";
+            pd12.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilTemperature).ValueType.TypeForCurrentValue;
+            pd12.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilTemperature);
+            _outputs0_0.Add(pd12);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd13 = new PropertyDescription();
+            pd13.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
+            pd13.PropertyName = "V";
+            pd13.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.V).ValueType.TypeForCurrentValue;
+            pd13.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.V);
+            _outputs0_0.Add(pd13);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd14 = new PropertyDescription();
+            pd14.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
+            pd14.PropertyName = "B";
+            pd14.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.B).ValueType.TypeForCurrentValue;
+            pd14.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.B);
+            _outputs0_0.Add(pd14);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd15 = new PropertyDescription();
+            pd15.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
+            pd15.PropertyName = "volumeMatrix";
+            pd15.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrix).ValueType.TypeForCurrentValue;
+            pd15.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrix);
+            _outputs0_0.Add(pd15);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd16 = new PropertyDescription();
             pd16.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
-            pd16.PropertyName = "soilTemperature";
-            pd16.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilTemperature).ValueType.TypeForCurrentValue;
-            pd16.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilTemperature);
+            pd16.PropertyName = "volumeMatrixOld";
+            pd16.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrixOld).ValueType.TypeForCurrentValue;
+            pd16.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrixOld);
             _outputs0_0.Add(pd16);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd17 = new PropertyDescription();
+            pd17.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
+            pd17.PropertyName = "matrixPrimaryDiagonal";
+            pd17.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixPrimaryDiagonal).ValueType.TypeForCurrentValue;
+            pd17.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixPrimaryDiagonal);
+            _outputs0_0.Add(pd17);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd18 = new PropertyDescription();
+            pd18.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
+            pd18.PropertyName = "matrixSecondaryDiagonal";
+            pd18.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixSecondaryDiagonal).ValueType.TypeForCurrentValue;
+            pd18.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixSecondaryDiagonal);
+            _outputs0_0.Add(pd18);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd19 = new PropertyDescription();
+            pd19.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
+            pd19.PropertyName = "heatConductivity";
+            pd19.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivity).ValueType.TypeForCurrentValue;
+            pd19.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivity);
+            _outputs0_0.Add(pd19);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd20 = new PropertyDescription();
+            pd20.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
+            pd20.PropertyName = "heatConductivityMean";
+            pd20.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivityMean).ValueType.TypeForCurrentValue;
+            pd20.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivityMean);
+            _outputs0_0.Add(pd20);
+            mo0_0.Outputs=_outputs0_0;PropertyDescription pd21 = new PropertyDescription();
+            pd21.DomainClassType = typeof(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureState);
+            pd21.PropertyName = "heatCapacity";
+            pd21.PropertyType = (SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity).ValueType.TypeForCurrentValue;
+            pd21.PropertyVarInfo =(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity);
+            _outputs0_0.Add(pd21);
             mo0_0.Outputs=_outputs0_0;
             //Associated strategies
             List<string> lAssStrat0_0 = new List<string>();
@@ -834,7 +864,7 @@ namespace SiriusQualitySoilTemperature.Strategies
             nTauVarInfo.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
 
             layerThicknessVarInfo.Name = "layerThickness";
-            layerThicknessVarInfo.Description = "layerThickness";
+            layerThicknessVarInfo.Description = "layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m";
             layerThicknessVarInfo.MaxValue = -1D;
             layerThicknessVarInfo.MinValue = -1D;
             layerThicknessVarInfo.DefaultValue = -1D;
@@ -992,10 +1022,37 @@ namespace SiriusQualitySoilTemperature.Strategies
             {
                 //Set current values of the outputs to the static VarInfo representing the output properties of the domain classes
                 SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilTemperature.CurrentValue=s.soilTemperature;
+                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.V.CurrentValue=s.V;
+                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.B.CurrentValue=s.B;
+                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrix.CurrentValue=s.volumeMatrix;
+                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrixOld.CurrentValue=s.volumeMatrixOld;
+                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixPrimaryDiagonal.CurrentValue=s.matrixPrimaryDiagonal;
+                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixSecondaryDiagonal.CurrentValue=s.matrixSecondaryDiagonal;
+                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivity.CurrentValue=s.heatConductivity;
+                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivityMean.CurrentValue=s.heatConductivityMean;
+                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity.CurrentValue=s.heatCapacity;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
-                RangeBasedCondition r36 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilTemperature);
-                if(r36.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilTemperature.ValueType)){prc.AddCondition(r36);}
+                RangeBasedCondition r32 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilTemperature);
+                if(r32.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilTemperature.ValueType)){prc.AddCondition(r32);}
+                RangeBasedCondition r33 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.V);
+                if(r33.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.V.ValueType)){prc.AddCondition(r33);}
+                RangeBasedCondition r34 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.B);
+                if(r34.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.B.ValueType)){prc.AddCondition(r34);}
+                RangeBasedCondition r35 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrix);
+                if(r35.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrix.ValueType)){prc.AddCondition(r35);}
+                RangeBasedCondition r36 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrixOld);
+                if(r36.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.volumeMatrixOld.ValueType)){prc.AddCondition(r36);}
+                RangeBasedCondition r37 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixPrimaryDiagonal);
+                if(r37.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixPrimaryDiagonal.ValueType)){prc.AddCondition(r37);}
+                RangeBasedCondition r38 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixSecondaryDiagonal);
+                if(r38.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixSecondaryDiagonal.ValueType)){prc.AddCondition(r38);}
+                RangeBasedCondition r39 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivity);
+                if(r39.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivity.ValueType)){prc.AddCondition(r39);}
+                RangeBasedCondition r40 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivityMean);
+                if(r40.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivityMean.ValueType)){prc.AddCondition(r40);}
+                RangeBasedCondition r41 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity);
+                if(r41.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity.ValueType)){prc.AddCondition(r41);}
                 string postConditionsResult = pre.VerifyPostconditions(prc, callID); if (!string.IsNullOrEmpty(postConditionsResult)) { pre.TestsOut(postConditionsResult, true, "PostConditions errors in strategy " + this.GetType().Name); } return postConditionsResult;
             }
             catch (Exception exception)
@@ -1021,10 +1078,6 @@ namespace SiriusQualitySoilTemperature.Strategies
                 SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivity.CurrentValue=s.heatConductivity;
                 SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivityMean.CurrentValue=s.heatConductivityMean;
                 SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity.CurrentValue=s.heatCapacity;
-                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.solution.CurrentValue=s.solution;
-                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixDiagonal.CurrentValue=s.matrixDiagonal;
-                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixLowerTriangle.CurrentValue=s.matrixLowerTriangle;
-                SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatFlow.CurrentValue=s.heatFlow;
                 ConditionsCollection prc = new ConditionsCollection();
                 Preconditions pre = new Preconditions(); 
                 RangeBasedCondition r1 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.soilSurfaceTemperature);
@@ -1049,14 +1102,6 @@ namespace SiriusQualitySoilTemperature.Strategies
                 if(r10.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatConductivityMean.ValueType)){prc.AddCondition(r10);}
                 RangeBasedCondition r11 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity);
                 if(r11.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatCapacity.ValueType)){prc.AddCondition(r11);}
-                RangeBasedCondition r12 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.solution);
-                if(r12.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.solution.ValueType)){prc.AddCondition(r12);}
-                RangeBasedCondition r13 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixDiagonal);
-                if(r13.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixDiagonal.ValueType)){prc.AddCondition(r13);}
-                RangeBasedCondition r14 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixLowerTriangle);
-                if(r14.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.matrixLowerTriangle.ValueType)){prc.AddCondition(r14);}
-                RangeBasedCondition r15 = new RangeBasedCondition(SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatFlow);
-                if(r15.ApplicableVarInfoValueTypes.Contains( SiriusQualitySoilTemperature.DomainClass.SoilTemperatureStateVarInfo.heatFlow.ValueType)){prc.AddCondition(r15);}
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("noOfSoilLayers")));
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("noOfTempLayers")));
                 prc.AddCondition(new RangeBasedCondition(_modellingOptionsManager.GetParameterByName("noOfTempLayersPlus1")));
@@ -1112,10 +1157,6 @@ namespace SiriusQualitySoilTemperature.Strategies
             double[] heatConductivity =  new double [noOfTempLayers];
             double[] heatConductivityMean =  new double [noOfTempLayers];
             double[] heatCapacity =  new double [noOfTempLayers];
-            double[] solution =  new double [noOfTempLayers];
-            double[] matrixDiagonal =  new double [noOfTempLayers];
-            double[] matrixLowerTriangle =  new double [noOfTempLayers];
-            double[] heatFlow =  new double [noOfTempLayers];
             soilTemperature = new double[noOfTempLayers];
             V = new double[noOfTempLayers];
             B = new double[noOfTempLayers];
@@ -1126,10 +1167,6 @@ namespace SiriusQualitySoilTemperature.Strategies
             heatConductivity = new double[noOfTempLayers];
             heatConductivityMean = new double[noOfTempLayers];
             heatCapacity = new double[noOfTempLayers];
-            solution = new double[noOfTempLayers];
-            matrixDiagonal = new double[noOfTempLayers];
-            matrixLowerTriangle = new double[noOfTempLayers];
-            heatFlow = new double[noOfTempLayers];
             int groundLayer;
             int bottomLayer;
             double lti_1;
@@ -1149,6 +1186,7 @@ namespace SiriusQualitySoilTemperature.Strategies
             double somi;
             double hci_1;
             double hci;
+            double[] lt =  new double [noOfTempLayers];
             int i;
             for (i=0 ; i!=noOfSoilLayers ; i+=1)
             {
@@ -1156,16 +1194,20 @@ namespace SiriusQualitySoilTemperature.Strategies
             }
             groundLayer = noOfTempLayers - 2;
             bottomLayer = noOfTempLayers - 1;
-            layerThickness[groundLayer] = 2.0 * layerThickness[(groundLayer - 1)];
-            layerThickness[bottomLayer] = 1.0;
+            for (i=0 ; i!=noOfTempLayers ; i+=1)
+            {
+                lt[i] = layerThickness[i];
+            }
+            lt[groundLayer] = 2.0 * lt[(groundLayer - 1)];
+            lt[bottomLayer] = 1.0;
             soilTemperature[groundLayer] = (soilTemperature[groundLayer - 1] + baseTemp) * 0.5;
             soilTemperature[bottomLayer] = baseTemp;
-            V[0] = layerThickness[0];
-            B[0] = 2.0 / layerThickness[0];
+            V[0] = lt[0];
+            B[0] = 2.0 / lt[0];
             for (i=1 ; i!=noOfTempLayers ; i+=1)
             {
-                lti_1 = layerThickness[i - 1];
-                lti = layerThickness[i];
+                lti_1 = lt[i - 1];
+                lti = lt[i];
                 B[i] = 2.0 / (lti + lti_1);
                 V[i] = lti * nTau;
             }
@@ -1195,8 +1237,8 @@ namespace SiriusQualitySoilTemperature.Strategies
             heatConductivityMean[0] = heatConductivity[0];
             for (i=1 ; i!=noOfTempLayers ; i+=1)
             {
-                lti_1 = layerThickness[i - 1];
-                lti = layerThickness[i];
+                lti_1 = lt[i - 1];
+                lti = lt[i];
                 hci_1 = heatConductivity[i - 1];
                 hci = heatConductivity[i];
                 heatConductivityMean[i] = (lti_1 * hci_1 + (lti * hci)) / (lti + lti_1);
@@ -1223,10 +1265,6 @@ namespace SiriusQualitySoilTemperature.Strategies
             s.heatConductivity= heatConductivity;
             s.heatConductivityMean= heatConductivityMean;
             s.heatCapacity= heatCapacity;
-            s.solution= solution;
-            s.matrixDiagonal= matrixDiagonal;
-            s.matrixLowerTriangle= matrixLowerTriangle;
-            s.heatFlow= heatFlow;
         }
         private int _noOfSoilLayers;
         public int noOfSoilLayers
@@ -1519,7 +1557,7 @@ namespace SiriusQualitySoilTemperature.Strategies
     //                          ** default : 0.65
     //                          ** unit : ?
     //            * name: layerThickness
-    //                          ** description : layerThickness
+    //                          ** description : layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m
     //                          ** inputtype : parameter
     //                          ** parametercategory : constant
     //                          ** datatype : DOUBLEARRAY
@@ -1658,52 +1696,84 @@ namespace SiriusQualitySoilTemperature.Strategies
     //                          ** min : 
     //                          ** default : 
     //                          ** unit : °C
-    //            * name: solution
-    //                          ** description : solution
-    //                          ** inputtype : variable
-    //                          ** variablecategory : state
-    //                          ** datatype : DOUBLEARRAY
-    //                          ** len : noOfTempLayers
-    //                          ** max : 
-    //                          ** min : 
-    //                          ** default : 
-    //                          ** unit : °C
-    //            * name: matrixDiagonal
-    //                          ** description : matrixDiagonal
-    //                          ** inputtype : variable
-    //                          ** variablecategory : state
-    //                          ** datatype : DOUBLEARRAY
-    //                          ** len : noOfTempLayers
-    //                          ** max : 
-    //                          ** min : 
-    //                          ** default : 
-    //                          ** unit : °C
-    //            * name: matrixLowerTriangle
-    //                          ** description : matrixLowerTriangle
-    //                          ** inputtype : variable
-    //                          ** variablecategory : state
-    //                          ** datatype : DOUBLEARRAY
-    //                          ** len : noOfTempLayers
-    //                          ** max : 
-    //                          ** min : 
-    //                          ** default : 
-    //                          ** unit : °C
-    //            * name: heatFlow
-    //                          ** description : heatFlow
-    //                          ** inputtype : variable
-    //                          ** variablecategory : state
-    //                          ** datatype : DOUBLEARRAY
-    //                          ** len : noOfTempLayers
-    //                          ** max : 
-    //                          ** min : 
-    //                          ** default : 
-    //                          ** unit : °C
             //- outputs:
     //            * name: soilTemperature
     //                          ** description : soilTemperature next day
     //                          ** variablecategory : state
     //                          ** datatype : DOUBLEARRAY
-    //                          ** len : 22
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: V
+    //                          ** description : V
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: B
+    //                          ** description : B
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: volumeMatrix
+    //                          ** description : volumeMatrix
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: volumeMatrixOld
+    //                          ** description : volumeMatrixOld
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: matrixPrimaryDiagonal
+    //                          ** description : matrixPrimaryDiagonal
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: matrixSecondaryDiagonal
+    //                          ** description : matrixSecondaryDiagonal
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayersPlus1
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: heatConductivity
+    //                          ** description : heatConductivity
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: heatConductivityMean
+    //                          ** description : heatConductivityMean
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: heatCapacity
+    //                          ** description : heatCapacity
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
     //                          ** max : 
     //                          ** min : 
     //                          ** unit : °C
@@ -1718,17 +1788,22 @@ namespace SiriusQualitySoilTemperature.Strategies
             double[] heatConductivity = s.heatConductivity;
             double[] heatConductivityMean = s.heatConductivityMean;
             double[] heatCapacity = s.heatCapacity;
-            double[] solution = s.solution;
-            double[] matrixDiagonal = s.matrixDiagonal;
-            double[] matrixLowerTriangle = s.matrixLowerTriangle;
-            double[] heatFlow = s.heatFlow;
             int groundLayer;
             int bottomLayer;
             int i;
             int j;
             int j_1;
+            double[] solution =  new double [noOfTempLayers];
+            double[] matrixDiagonal =  new double [noOfTempLayers];
+            double[] matrixLowerTriangle =  new double [noOfTempLayers];
+            double[] heatFlow =  new double [noOfTempLayers];
             groundLayer = noOfTempLayers - 2;
             bottomLayer = noOfTempLayers - 1;
+            for (i=0 ; i!=noOfTempLayers ; i+=1)
+            {
+                heatFlow[i] = 0.0;
+                matrixLowerTriangle[i] = 0.0;
+            }
             heatFlow[0] = soilSurfaceTemperature * B[0] * heatConductivityMean[0];
             for (i=0 ; i!=noOfTempLayers ; i+=1)
             {
@@ -1762,6 +1837,15 @@ namespace SiriusQualitySoilTemperature.Strategies
             volumeMatrixOld[groundLayer] = volumeMatrix[groundLayer];
             volumeMatrixOld[bottomLayer] = volumeMatrix[bottomLayer];
             s.soilTemperature= soilTemperature;
+            s.V= V;
+            s.B= B;
+            s.volumeMatrix= volumeMatrix;
+            s.volumeMatrixOld= volumeMatrixOld;
+            s.matrixPrimaryDiagonal= matrixPrimaryDiagonal;
+            s.matrixSecondaryDiagonal= matrixSecondaryDiagonal;
+            s.heatConductivity= heatConductivity;
+            s.heatConductivityMean= heatConductivityMean;
+            s.heatCapacity= heatCapacity;
         }
     }
 }

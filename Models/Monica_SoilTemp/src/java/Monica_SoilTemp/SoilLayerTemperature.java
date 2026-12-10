@@ -18,10 +18,6 @@ public class SoilLayerTemperature
         Double[] heatConductivity =  new Double [noOfTempLayers];
         Double[] heatConductivityMean =  new Double [noOfTempLayers];
         Double[] heatCapacity =  new Double [noOfTempLayers];
-        Double[] solution =  new Double [noOfTempLayers];
-        Double[] matrixDiagonal =  new Double [noOfTempLayers];
-        Double[] matrixLowerTriangle =  new Double [noOfTempLayers];
-        Double[] heatFlow =  new Double [noOfTempLayers];
         soilTemperature= new Double[noOfTempLayers];
         Arrays.fill(soilTemperature, 0.0d);
         V= new Double[noOfTempLayers];
@@ -42,14 +38,6 @@ public class SoilLayerTemperature
         Arrays.fill(heatConductivityMean, 0.0d);
         heatCapacity= new Double[noOfTempLayers];
         Arrays.fill(heatCapacity, 0.0d);
-        solution= new Double[noOfTempLayers];
-        Arrays.fill(solution, 0.0d);
-        matrixDiagonal= new Double[noOfTempLayers];
-        Arrays.fill(matrixDiagonal, 0.0d);
-        matrixLowerTriangle= new Double[noOfTempLayers];
-        Arrays.fill(matrixLowerTriangle, 0.0d);
-        heatFlow= new Double[noOfTempLayers];
-        Arrays.fill(heatFlow, 0.0d);
         Integer groundLayer;
         Integer bottomLayer;
         double lti_1;
@@ -69,6 +57,7 @@ public class SoilLayerTemperature
         double somi;
         double hci_1;
         double hci;
+        Double[] lt =  new Double [noOfTempLayers];
         Integer i;
         for (i=0 ; i!=noOfSoilLayers ; i+=1)
         {
@@ -76,16 +65,20 @@ public class SoilLayerTemperature
         }
         groundLayer = noOfTempLayers - 2;
         bottomLayer = noOfTempLayers - 1;
-        layerThickness[groundLayer] = 2.0d * layerThickness[(groundLayer - 1)];
-        layerThickness[bottomLayer] = 1.0d;
+        for (i=0 ; i!=noOfTempLayers ; i+=1)
+        {
+            lt[i] = layerThickness[i];
+        }
+        lt[groundLayer] = 2.0d * lt[(groundLayer - 1)];
+        lt[bottomLayer] = 1.0d;
         soilTemperature[groundLayer] = (soilTemperature[groundLayer - 1] + baseTemp) * 0.5d;
         soilTemperature[bottomLayer] = baseTemp;
-        V[0] = layerThickness[0];
-        B[0] = 2.0d / layerThickness[0];
+        V[0] = lt[0];
+        B[0] = 2.0d / lt[0];
         for (i=1 ; i!=noOfTempLayers ; i+=1)
         {
-            lti_1 = layerThickness[i - 1];
-            lti = layerThickness[i];
+            lti_1 = lt[i - 1];
+            lti = lt[i];
             B[i] = 2.0d / (lti + lti_1);
             V[i] = lti * nTau;
         }
@@ -115,8 +108,8 @@ public class SoilLayerTemperature
         heatConductivityMean[0] = heatConductivity[0];
         for (i=1 ; i!=noOfTempLayers ; i+=1)
         {
-            lti_1 = layerThickness[i - 1];
-            lti = layerThickness[i];
+            lti_1 = lt[i - 1];
+            lti = lt[i];
             hci_1 = heatConductivity[i - 1];
             hci = heatConductivity[i];
             heatConductivityMean[i] = (lti_1 * hci_1 + (lti * hci)) / (lti + lti_1);
@@ -143,10 +136,6 @@ public class SoilLayerTemperature
         s.setheatConductivity(heatConductivity);
         s.setheatConductivityMean(heatConductivityMean);
         s.setheatCapacity(heatCapacity);
-        s.setsolution(solution);
-        s.setmatrixDiagonal(matrixDiagonal);
-        s.setmatrixLowerTriangle(matrixLowerTriangle);
-        s.setheatFlow(heatFlow);
     }
     private Integer noOfSoilLayers;
     public Integer getnoOfSoilLayers()
@@ -455,7 +444,7 @@ public class SoilLayerTemperature
     //                          ** default : 0.65
     //                          ** unit : ?
     //            * name: layerThickness
-    //                          ** description : layerThickness
+    //                          ** description : layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m
     //                          ** inputtype : parameter
     //                          ** parametercategory : constant
     //                          ** datatype : DOUBLEARRAY
@@ -594,52 +583,84 @@ public class SoilLayerTemperature
     //                          ** min : 
     //                          ** default : 
     //                          ** unit : °C
-    //            * name: solution
-    //                          ** description : solution
-    //                          ** inputtype : variable
-    //                          ** variablecategory : state
-    //                          ** datatype : DOUBLEARRAY
-    //                          ** len : noOfTempLayers
-    //                          ** max : 
-    //                          ** min : 
-    //                          ** default : 
-    //                          ** unit : °C
-    //            * name: matrixDiagonal
-    //                          ** description : matrixDiagonal
-    //                          ** inputtype : variable
-    //                          ** variablecategory : state
-    //                          ** datatype : DOUBLEARRAY
-    //                          ** len : noOfTempLayers
-    //                          ** max : 
-    //                          ** min : 
-    //                          ** default : 
-    //                          ** unit : °C
-    //            * name: matrixLowerTriangle
-    //                          ** description : matrixLowerTriangle
-    //                          ** inputtype : variable
-    //                          ** variablecategory : state
-    //                          ** datatype : DOUBLEARRAY
-    //                          ** len : noOfTempLayers
-    //                          ** max : 
-    //                          ** min : 
-    //                          ** default : 
-    //                          ** unit : °C
-    //            * name: heatFlow
-    //                          ** description : heatFlow
-    //                          ** inputtype : variable
-    //                          ** variablecategory : state
-    //                          ** datatype : DOUBLEARRAY
-    //                          ** len : noOfTempLayers
-    //                          ** max : 
-    //                          ** min : 
-    //                          ** default : 
-    //                          ** unit : °C
         //- outputs:
     //            * name: soilTemperature
     //                          ** description : soilTemperature next day
     //                          ** variablecategory : state
     //                          ** datatype : DOUBLEARRAY
-    //                          ** len : 22
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: V
+    //                          ** description : V
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: B
+    //                          ** description : B
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: volumeMatrix
+    //                          ** description : volumeMatrix
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: volumeMatrixOld
+    //                          ** description : volumeMatrixOld
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: matrixPrimaryDiagonal
+    //                          ** description : matrixPrimaryDiagonal
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: matrixSecondaryDiagonal
+    //                          ** description : matrixSecondaryDiagonal
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayersPlus1
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: heatConductivity
+    //                          ** description : heatConductivity
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: heatConductivityMean
+    //                          ** description : heatConductivityMean
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
+    //                          ** max : 
+    //                          ** min : 
+    //                          ** unit : °C
+    //            * name: heatCapacity
+    //                          ** description : heatCapacity
+    //                          ** variablecategory : state
+    //                          ** datatype : DOUBLEARRAY
+    //                          ** len : noOfTempLayers
     //                          ** max : 
     //                          ** min : 
     //                          ** unit : °C
@@ -654,17 +675,22 @@ public class SoilLayerTemperature
         Double [] heatConductivity = s.getheatConductivity();
         Double [] heatConductivityMean = s.getheatConductivityMean();
         Double [] heatCapacity = s.getheatCapacity();
-        Double [] solution = s.getsolution();
-        Double [] matrixDiagonal = s.getmatrixDiagonal();
-        Double [] matrixLowerTriangle = s.getmatrixLowerTriangle();
-        Double [] heatFlow = s.getheatFlow();
         Integer groundLayer;
         Integer bottomLayer;
         Integer i;
         Integer j;
         Integer j_1;
+        Double[] solution =  new Double [noOfTempLayers];
+        Double[] matrixDiagonal =  new Double [noOfTempLayers];
+        Double[] matrixLowerTriangle =  new Double [noOfTempLayers];
+        Double[] heatFlow =  new Double [noOfTempLayers];
         groundLayer = noOfTempLayers - 2;
         bottomLayer = noOfTempLayers - 1;
+        for (i=0 ; i!=noOfTempLayers ; i+=1)
+        {
+            heatFlow[i] = 0.0d;
+            matrixLowerTriangle[i] = 0.0d;
+        }
         heatFlow[0] = soilSurfaceTemperature * B[0] * heatConductivityMean[0];
         for (i=0 ; i!=noOfTempLayers ; i+=1)
         {
@@ -698,5 +724,14 @@ public class SoilLayerTemperature
         volumeMatrixOld[groundLayer] = volumeMatrix[groundLayer];
         volumeMatrixOld[bottomLayer] = volumeMatrix[bottomLayer];
         s.setsoilTemperature(soilTemperature);
+        s.setV(V);
+        s.setB(B);
+        s.setvolumeMatrix(volumeMatrix);
+        s.setvolumeMatrixOld(volumeMatrixOld);
+        s.setmatrixPrimaryDiagonal(matrixPrimaryDiagonal);
+        s.setmatrixSecondaryDiagonal(matrixSecondaryDiagonal);
+        s.setheatConductivity(heatConductivity);
+        s.setheatConductivityMean(heatConductivityMean);
+        s.setheatCapacity(heatCapacity);
     }
 }

@@ -39,10 +39,6 @@ def init_soillayertemperature(noOfSoilLayers:int,
     heatConductivity:'array[float]' = array('f',[0.0]*(noOfTempLayers))
     heatConductivityMean:'array[float]' = array('f',[0.0]*(noOfTempLayers))
     heatCapacity:'array[float]' = array('f',[0.0]*(noOfTempLayers))
-    solution:'array[float]' = array('f',[0.0]*(noOfTempLayers))
-    matrixDiagonal:'array[float]' = array('f',[0.0]*(noOfTempLayers))
-    matrixLowerTriangle:'array[float]' = array('f',[0.0]*(noOfTempLayers))
-    heatFlow:'array[float]' = array('f',[0.0]*(noOfTempLayers))
     soilTemperature = array('f', [0.0]*(noOfTempLayers))
     V = array('f', [0.0]*(noOfTempLayers))
     B = array('f', [0.0]*(noOfTempLayers))
@@ -53,10 +49,6 @@ def init_soillayertemperature(noOfSoilLayers:int,
     heatConductivity = array('f', [0.0]*(noOfTempLayers))
     heatConductivityMean = array('f', [0.0]*(noOfTempLayers))
     heatCapacity = array('f', [0.0]*(noOfTempLayers))
-    solution = array('f', [0.0]*(noOfTempLayers))
-    matrixDiagonal = array('f', [0.0]*(noOfTempLayers))
-    matrixLowerTriangle = array('f', [0.0]*(noOfTempLayers))
-    heatFlow = array('f', [0.0]*(noOfTempLayers))
     groundLayer:int
     bottomLayer:int
     lti_1:float
@@ -76,20 +68,23 @@ def init_soillayertemperature(noOfSoilLayers:int,
     somi:float
     hci_1:float
     hci:float
+    lt:'array[float]' = array('f',[0.0]*(noOfTempLayers))
     i:int
     for i in range(0 , noOfSoilLayers , 1):
         soilTemperature[i] = (1.0 - (float(i) / noOfSoilLayers)) * initialSurfaceTemp + (float(i) / noOfSoilLayers * baseTemp)
     groundLayer = noOfTempLayers - 2
     bottomLayer = noOfTempLayers - 1
-    layerThickness[groundLayer] = 2.0 * layerThickness[(groundLayer - 1)]
-    layerThickness[bottomLayer] = 1.0
+    for i in range(0 , noOfTempLayers , 1):
+        lt[i] = layerThickness[i]
+    lt[groundLayer] = 2.0 * lt[(groundLayer - 1)]
+    lt[bottomLayer] = 1.0
     soilTemperature[groundLayer] = (soilTemperature[groundLayer - 1] + baseTemp) * 0.5
     soilTemperature[bottomLayer] = baseTemp
-    V[0] = layerThickness[0]
-    B[0] = 2.0 / layerThickness[0]
+    V[0] = lt[0]
+    B[0] = 2.0 / lt[0]
     for i in range(1 , noOfTempLayers , 1):
-        lti_1 = layerThickness[i - 1]
-        lti = layerThickness[i]
+        lti_1 = lt[i - 1]
+        lti = lt[i]
         B[i] = 2.0 / (lti + lti_1)
         V[i] = lti * nTau
     ts = timeStep
@@ -115,8 +110,8 @@ def init_soillayertemperature(noOfSoilLayers:int,
     soilSurfaceTemperature = initialSurfaceTemp
     heatConductivityMean[0] = heatConductivity[0]
     for i in range(1 , noOfTempLayers , 1):
-        lti_1 = layerThickness[i - 1]
-        lti = layerThickness[i]
+        lti_1 = lt[i - 1]
+        lti = lt[i]
         hci_1 = heatConductivity[i - 1]
         hci = heatConductivity[i]
         heatConductivityMean[i] = (lti_1 * hci_1 + (lti * hci)) / (lti + lti_1)
@@ -127,7 +122,7 @@ def init_soillayertemperature(noOfSoilLayers:int,
     matrixSecondaryDiagonal[bottomLayer + 1] = 0.0
     for i in range(0 , noOfTempLayers , 1):
         matrixPrimaryDiagonal[i] = volumeMatrix[i] - matrixSecondaryDiagonal[i] - matrixSecondaryDiagonal[i + 1]
-    return (soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow)
+    return (soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity)
 #%%CyML Init End%%
 
 #%%CyML Model Begin%%
@@ -161,11 +156,7 @@ def model_soillayertemperature(noOfSoilLayers:int,
          matrixSecondaryDiagonal:'Array[float]',
          heatConductivity:'Array[float]',
          heatConductivityMean:'Array[float]',
-         heatCapacity:'Array[float]',
-         solution:'Array[float]',
-         matrixDiagonal:'Array[float]',
-         matrixLowerTriangle:'Array[float]',
-         heatFlow:'Array[float]'):
+         heatCapacity:'Array[float]'):
     """
      - Name: SoilLayerTemperature -Version: 1, -Time step: 1
      - Description:
@@ -331,7 +322,7 @@ def model_soillayertemperature(noOfSoilLayers:int,
                                ** default : 0.65
                                ** unit : ?
                  * name: layerThickness
-                               ** description : layerThickness
+                               ** description : layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m
                                ** inputtype : parameter
                                ** parametercategory : constant
                                ** datatype : DOUBLEARRAY
@@ -470,52 +461,84 @@ def model_soillayertemperature(noOfSoilLayers:int,
                                ** min : 
                                ** default : 
                                ** unit : °C
-                 * name: solution
-                               ** description : solution
-                               ** inputtype : variable
-                               ** variablecategory : state
-                               ** datatype : DOUBLEARRAY
-                               ** len : noOfTempLayers
-                               ** max : 
-                               ** min : 
-                               ** default : 
-                               ** unit : °C
-                 * name: matrixDiagonal
-                               ** description : matrixDiagonal
-                               ** inputtype : variable
-                               ** variablecategory : state
-                               ** datatype : DOUBLEARRAY
-                               ** len : noOfTempLayers
-                               ** max : 
-                               ** min : 
-                               ** default : 
-                               ** unit : °C
-                 * name: matrixLowerTriangle
-                               ** description : matrixLowerTriangle
-                               ** inputtype : variable
-                               ** variablecategory : state
-                               ** datatype : DOUBLEARRAY
-                               ** len : noOfTempLayers
-                               ** max : 
-                               ** min : 
-                               ** default : 
-                               ** unit : °C
-                 * name: heatFlow
-                               ** description : heatFlow
-                               ** inputtype : variable
-                               ** variablecategory : state
-                               ** datatype : DOUBLEARRAY
-                               ** len : noOfTempLayers
-                               ** max : 
-                               ** min : 
-                               ** default : 
-                               ** unit : °C
      - outputs:
                  * name: soilTemperature
                                ** description : soilTemperature next day
                                ** variablecategory : state
                                ** datatype : DOUBLEARRAY
-                               ** len : 22
+                               ** len : noOfTempLayers
+                               ** max : 
+                               ** min : 
+                               ** unit : °C
+                 * name: V
+                               ** description : V
+                               ** variablecategory : state
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfTempLayers
+                               ** max : 
+                               ** min : 
+                               ** unit : °C
+                 * name: B
+                               ** description : B
+                               ** variablecategory : state
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfTempLayers
+                               ** max : 
+                               ** min : 
+                               ** unit : °C
+                 * name: volumeMatrix
+                               ** description : volumeMatrix
+                               ** variablecategory : state
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfTempLayers
+                               ** max : 
+                               ** min : 
+                               ** unit : °C
+                 * name: volumeMatrixOld
+                               ** description : volumeMatrixOld
+                               ** variablecategory : state
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfTempLayers
+                               ** max : 
+                               ** min : 
+                               ** unit : °C
+                 * name: matrixPrimaryDiagonal
+                               ** description : matrixPrimaryDiagonal
+                               ** variablecategory : state
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfTempLayers
+                               ** max : 
+                               ** min : 
+                               ** unit : °C
+                 * name: matrixSecondaryDiagonal
+                               ** description : matrixSecondaryDiagonal
+                               ** variablecategory : state
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfTempLayersPlus1
+                               ** max : 
+                               ** min : 
+                               ** unit : °C
+                 * name: heatConductivity
+                               ** description : heatConductivity
+                               ** variablecategory : state
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfTempLayers
+                               ** max : 
+                               ** min : 
+                               ** unit : °C
+                 * name: heatConductivityMean
+                               ** description : heatConductivityMean
+                               ** variablecategory : state
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfTempLayers
+                               ** max : 
+                               ** min : 
+                               ** unit : °C
+                 * name: heatCapacity
+                               ** description : heatCapacity
+                               ** variablecategory : state
+                               ** datatype : DOUBLEARRAY
+                               ** len : noOfTempLayers
                                ** max : 
                                ** min : 
                                ** unit : °C
@@ -526,8 +549,15 @@ def model_soillayertemperature(noOfSoilLayers:int,
     i:int
     j:int
     j_1:int
+    solution:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    matrixDiagonal:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    matrixLowerTriangle:'array[float]' = array('f',[0.0]*(noOfTempLayers))
+    heatFlow:'array[float]' = array('f',[0.0]*(noOfTempLayers))
     groundLayer = noOfTempLayers - 2
     bottomLayer = noOfTempLayers - 1
+    for i in range(0 , noOfTempLayers , 1):
+        heatFlow[i] = 0.0
+        matrixLowerTriangle[i] = 0.0
     heatFlow[0] = soilSurfaceTemperature * B[0] * heatConductivityMean[0]
     for i in range(0 , noOfTempLayers , 1):
         solution[i] = (volumeMatrixOld[i] + ((volumeMatrix[i] - volumeMatrixOld[i]) / layerThickness[i])) * soilTemperature[i] + heatFlow[i]
@@ -548,5 +578,5 @@ def model_soillayertemperature(noOfSoilLayers:int,
         volumeMatrixOld[i] = volumeMatrix[i]
     volumeMatrixOld[groundLayer] = volumeMatrix[groundLayer]
     volumeMatrixOld[bottomLayer] = volumeMatrix[bottomLayer]
-    return soilTemperature
+    return (soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity)
 #%%CyML Model End%%

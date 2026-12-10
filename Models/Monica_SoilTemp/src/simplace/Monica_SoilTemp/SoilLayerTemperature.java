@@ -45,10 +45,6 @@ public class SoilLayerTemperature extends FWSimComponent
     private FWSimVariable<Double[]> heatConductivity;
     private FWSimVariable<Double[]> heatConductivityMean;
     private FWSimVariable<Double[]> heatCapacity;
-    private FWSimVariable<Double[]> solution;
-    private FWSimVariable<Double[]> matrixDiagonal;
-    private FWSimVariable<Double[]> matrixLowerTriangle;
-    private FWSimVariable<Double[]> heatFlow;
 
     public SoilLayerTemperature(String aName, HashMap<String, FWSimVariable<?>> aFieldMap, HashMap<String, String> aInputMap, Element aSimComponentElement, FWSimVarMap aVarMap, int aOrderNumber)
     {
@@ -79,7 +75,7 @@ public class SoilLayerTemperature extends FWSimComponent
         addVariable(FWSimVariable.createSimVariable("quartzRawDensity", "QuartzRawDensity", DATA_TYPE.DOUBLE, CONTENT_TYPE.constant,"kg/m**3", 0.0, 0.0, 2650.0, this));
         addVariable(FWSimVariable.createSimVariable("specificHeatCapacityQuartz", "SpecificHeatCapacityQuartz", DATA_TYPE.DOUBLE, CONTENT_TYPE.constant,"J/kg/K", 0.0, 0.0, 750.0, this));
         addVariable(FWSimVariable.createSimVariable("nTau", "NTau", DATA_TYPE.DOUBLE, CONTENT_TYPE.constant,"?", 0.0, 0.0, 0.65, this));
-        addVariable(FWSimVariable.createSimVariable("layerThickness", "layerThickness", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.constant,"m", null, null, null, this));
+        addVariable(FWSimVariable.createSimVariable("layerThickness", "layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.constant,"m", null, null, null, this));
         addVariable(FWSimVariable.createSimVariable("soilBulkDensity", "bulkDensity", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.constant,"kg/m**3", null, null, null, this));
         addVariable(FWSimVariable.createSimVariable("saturation", "saturation", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.constant,"m**3/m**3", null, null, null, this));
         addVariable(FWSimVariable.createSimVariable("soilOrganicMatter", "soilOrganicMatter", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.constant,"m**3/m**3", null, null, null, this));
@@ -93,10 +89,6 @@ public class SoilLayerTemperature extends FWSimComponent
         addVariable(FWSimVariable.createSimVariable("heatConductivity", "heatConductivity", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.state,"°C", null, null, null, this));
         addVariable(FWSimVariable.createSimVariable("heatConductivityMean", "heatConductivityMean", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.state,"°C", null, null, null, this));
         addVariable(FWSimVariable.createSimVariable("heatCapacity", "heatCapacity", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.state,"°C", null, null, null, this));
-        addVariable(FWSimVariable.createSimVariable("solution", "solution", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.state,"°C", null, null, null, this));
-        addVariable(FWSimVariable.createSimVariable("matrixDiagonal", "matrixDiagonal", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.state,"°C", null, null, null, this));
-        addVariable(FWSimVariable.createSimVariable("matrixLowerTriangle", "matrixLowerTriangle", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.state,"°C", null, null, null, this));
-        addVariable(FWSimVariable.createSimVariable("heatFlow", "heatFlow", DATA_TYPE.DOUBLEARRAY, CONTENT_TYPE.state,"°C", null, null, null, this));
 
         return iFieldMap;
     }
@@ -134,10 +126,6 @@ public class SoilLayerTemperature extends FWSimComponent
         Double [] t_heatConductivity = heatConductivity.getDefault();
         Double [] t_heatConductivityMean = heatConductivityMean.getDefault();
         Double [] t_heatCapacity = heatCapacity.getDefault();
-        Double [] t_solution = solution.getDefault();
-        Double [] t_matrixDiagonal = matrixDiagonal.getDefault();
-        Double [] t_matrixLowerTriangle = matrixLowerTriangle.getDefault();
-        Double [] t_heatFlow = heatFlow.getDefault();
         Arrays.fill(t_soilTemperature, 0.0d);
         Arrays.fill(t_V, 0.0d);
         Arrays.fill(t_B, 0.0d);
@@ -148,10 +136,6 @@ public class SoilLayerTemperature extends FWSimComponent
         Arrays.fill(t_heatConductivity, 0.0d);
         Arrays.fill(t_heatConductivityMean, 0.0d);
         Arrays.fill(t_heatCapacity, 0.0d);
-        Arrays.fill(t_solution, 0.0d);
-        Arrays.fill(t_matrixDiagonal, 0.0d);
-        Arrays.fill(t_matrixLowerTriangle, 0.0d);
-        Arrays.fill(t_heatFlow, 0.0d);
         Integer groundLayer;
         Integer bottomLayer;
         double lti_1;
@@ -171,6 +155,7 @@ public class SoilLayerTemperature extends FWSimComponent
         double somi;
         double hci_1;
         double hci;
+        Double[] lt = new Double[t_noOfTempLayers];
         Integer i;
         for (i=0 ; i!=t_noOfSoilLayers ; i+=1)
         {
@@ -178,16 +163,20 @@ public class SoilLayerTemperature extends FWSimComponent
         }
         groundLayer = t_noOfTempLayers - 2;
         bottomLayer = t_noOfTempLayers - 1;
-        t_layerThickness[groundLayer] = 2.0d * t_layerThickness[(groundLayer - 1)];
-        t_layerThickness[bottomLayer] = 1.0d;
+        for (i=0 ; i!=t_noOfTempLayers ; i+=1)
+        {
+            lt[i] = t_layerThickness[i];
+        }
+        lt[groundLayer] = 2.0d * lt[(groundLayer - 1)];
+        lt[bottomLayer] = 1.0d;
         t_soilTemperature[groundLayer] = (t_soilTemperature[groundLayer - 1] + t_baseTemp) * 0.5d;
         t_soilTemperature[bottomLayer] = t_baseTemp;
-        t_V[0] = t_layerThickness[0];
-        t_B[0] = 2.0d / t_layerThickness[0];
+        t_V[0] = lt[0];
+        t_B[0] = 2.0d / lt[0];
         for (i=1 ; i!=t_noOfTempLayers ; i+=1)
         {
-            lti_1 = t_layerThickness[i - 1];
-            lti = t_layerThickness[i];
+            lti_1 = lt[i - 1];
+            lti = lt[i];
             t_B[i] = 2.0d / (lti + lti_1);
             t_V[i] = lti * t_nTau;
         }
@@ -217,8 +206,8 @@ public class SoilLayerTemperature extends FWSimComponent
         t_heatConductivityMean[0] = t_heatConductivity[0];
         for (i=1 ; i!=t_noOfTempLayers ; i+=1)
         {
-            lti_1 = t_layerThickness[i - 1];
-            lti = t_layerThickness[i];
+            lti_1 = lt[i - 1];
+            lti = lt[i];
             hci_1 = t_heatConductivity[i - 1];
             hci = t_heatConductivity[i];
             t_heatConductivityMean[i] = (lti_1 * hci_1 + (lti * hci)) / (lti + lti_1);
@@ -245,10 +234,6 @@ public class SoilLayerTemperature extends FWSimComponent
         heatConductivity.setValue(t_heatConductivity, this);
         heatConductivityMean.setValue(t_heatConductivityMean, this);
         heatCapacity.setValue(t_heatCapacity, this);
-        solution.setValue(t_solution, this);
-        matrixDiagonal.setValue(t_matrixDiagonal, this);
-        matrixLowerTriangle.setValue(t_matrixLowerTriangle, this);
-        heatFlow.setValue(t_heatFlow, this);
     }
     @Override
     protected void process()
@@ -284,42 +269,47 @@ public class SoilLayerTemperature extends FWSimComponent
         Double [] t_heatConductivity = heatConductivity.getValue();
         Double [] t_heatConductivityMean = heatConductivityMean.getValue();
         Double [] t_heatCapacity = heatCapacity.getValue();
-        Double [] t_solution = solution.getValue();
-        Double [] t_matrixDiagonal = matrixDiagonal.getValue();
-        Double [] t_matrixLowerTriangle = matrixLowerTriangle.getValue();
-        Double [] t_heatFlow = heatFlow.getValue();
         Integer groundLayer;
         Integer bottomLayer;
         Integer i;
         Integer j;
         Integer j_1;
+        Double[] solution = new Double[t_noOfTempLayers];
+        Double[] matrixDiagonal = new Double[t_noOfTempLayers];
+        Double[] matrixLowerTriangle = new Double[t_noOfTempLayers];
+        Double[] heatFlow = new Double[t_noOfTempLayers];
         groundLayer = t_noOfTempLayers - 2;
         bottomLayer = t_noOfTempLayers - 1;
-        t_heatFlow[0] = t_soilSurfaceTemperature * t_B[0] * t_heatConductivityMean[0];
         for (i=0 ; i!=t_noOfTempLayers ; i+=1)
         {
-            t_solution[i] = (t_volumeMatrixOld[i] + ((t_volumeMatrix[i] - t_volumeMatrixOld[i]) / t_layerThickness[i])) * t_soilTemperature[i] + t_heatFlow[i];
+            heatFlow[i] = 0.0d;
+            matrixLowerTriangle[i] = 0.0d;
         }
-        t_matrixDiagonal[0] = t_matrixPrimaryDiagonal[0];
+        heatFlow[0] = t_soilSurfaceTemperature * t_B[0] * t_heatConductivityMean[0];
+        for (i=0 ; i!=t_noOfTempLayers ; i+=1)
+        {
+            solution[i] = (t_volumeMatrixOld[i] + ((t_volumeMatrix[i] - t_volumeMatrixOld[i]) / t_layerThickness[i])) * t_soilTemperature[i] + heatFlow[i];
+        }
+        matrixDiagonal[0] = t_matrixPrimaryDiagonal[0];
         for (i=1 ; i!=t_noOfTempLayers ; i+=1)
         {
-            t_matrixLowerTriangle[i] = t_matrixSecondaryDiagonal[i] / t_matrixDiagonal[(i - 1)];
-            t_matrixDiagonal[i] = t_matrixPrimaryDiagonal[i] - (t_matrixLowerTriangle[i] * t_matrixSecondaryDiagonal[i]);
+            matrixLowerTriangle[i] = t_matrixSecondaryDiagonal[i] / matrixDiagonal[(i - 1)];
+            matrixDiagonal[i] = t_matrixPrimaryDiagonal[i] - (matrixLowerTriangle[i] * t_matrixSecondaryDiagonal[i]);
         }
         for (i=1 ; i!=t_noOfTempLayers ; i+=1)
         {
-            t_solution[i] = t_solution[i] - (t_matrixLowerTriangle[i] * t_solution[(i - 1)]);
+            solution[i] = solution[i] - (matrixLowerTriangle[i] * solution[(i - 1)]);
         }
-        t_solution[bottomLayer] = t_solution[bottomLayer] / t_matrixDiagonal[bottomLayer];
+        solution[bottomLayer] = solution[bottomLayer] / matrixDiagonal[bottomLayer];
         for (i=0 ; i!=bottomLayer ; i+=1)
         {
             j = bottomLayer - 1 - i;
             j_1 = j + 1;
-            t_solution[j] = t_solution[j] / t_matrixDiagonal[j] - (t_matrixLowerTriangle[j_1] * t_solution[j_1]);
+            solution[j] = solution[j] / matrixDiagonal[j] - (matrixLowerTriangle[j_1] * solution[j_1]);
         }
         for (i=0 ; i!=t_noOfTempLayers ; i+=1)
         {
-            t_soilTemperature[i] = t_solution[i];
+            t_soilTemperature[i] = solution[i];
         }
         for (i=0 ; i!=t_noOfSoilLayers ; i+=1)
         {
@@ -328,6 +318,15 @@ public class SoilLayerTemperature extends FWSimComponent
         t_volumeMatrixOld[groundLayer] = t_volumeMatrix[groundLayer];
         t_volumeMatrixOld[bottomLayer] = t_volumeMatrix[bottomLayer];
         soilTemperature.setValue(t_soilTemperature, this);
+        V.setValue(t_V, this);
+        B.setValue(t_B, this);
+        volumeMatrix.setValue(t_volumeMatrix, this);
+        volumeMatrixOld.setValue(t_volumeMatrixOld, this);
+        matrixPrimaryDiagonal.setValue(t_matrixPrimaryDiagonal, this);
+        matrixSecondaryDiagonal.setValue(t_matrixSecondaryDiagonal, this);
+        heatConductivity.setValue(t_heatConductivity, this);
+        heatConductivityMean.setValue(t_heatConductivityMean, this);
+        heatCapacity.setValue(t_heatCapacity, this);
     }
 
     public HashMap<String, FWSimVariable<?>> fillTestVariables(int aParamIndex, TEST_STATE aDefineOrCheck)

@@ -87,9 +87,10 @@ void NoSnowSoilSurfaceTemperature::Calculate_Model(SoilTemperatureState &s, Soil
     //                          ** min : 
     //                          ** unit : °C
     double shadingCoefficient;
-    ex.globrad = std::max(8.33, ex.globrad);
+    double rad;
+    rad = std::max(8.33, ex.globrad);
     shadingCoefficient = 0.1 + (ex.soilCoverage * dampingFactor + ((1 - ex.soilCoverage) * (1 - dampingFactor)));
-    s.soilSurfaceTemperature = (1.0 - shadingCoefficient) * (ex.tmin + ((ex.tmax - ex.tmin) * std::pow(0.03 * ex.globrad, 0.5))) + (shadingCoefficient * s.soilSurfaceTemperature);
+    s.soilSurfaceTemperature = (1.0 - shadingCoefficient) * (ex.tmin + ((ex.tmax - ex.tmin) * std::pow(0.03 * rad, 0.5))) + (shadingCoefficient * s.soilSurfaceTemperature);
     if (s.soilSurfaceTemperature < 0.0) {
         s.soilSurfaceTemperature = s.soilSurfaceTemperature * 0.5;
     }

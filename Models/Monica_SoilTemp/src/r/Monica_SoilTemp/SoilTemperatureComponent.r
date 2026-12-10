@@ -8,6 +8,7 @@ library(gsubfn)
 #' @param globrad (MJ/m**2/d) the days global radiation exogenous (0.0, 0.0-30.0) 
 #' @param dampingFactor (dimensionless) dampingFactor constant (0.8, -) 
 #' @param soilCoverage (dimensionless) soilCoverage exogenous (0.0, 0.0-) 
+#' @param soilSurfaceTemperature (°C) soilSurfaceTemperature of previous day state (0.0, -) 
 #' @param soilSurfaceTemperatureBelowSnow (°C) soilSurfaceTemperature below snow cover exogenous (0.0, -) 
 #' @param hasSnowCover (dimensionless) is soil covered by snow exogenous (false, -) 
 #' @param timeStep (dimensionless) timeStep constant (1.0, -) 
@@ -26,10 +27,11 @@ library(gsubfn)
 #' @param noOfTempLayers (dimensionless) noOfTempLayers=noOfSoilLayers+2 constant (22, -) 
 #' @param noOfTempLayersPlus1 (dimensionless) for matrixSecondaryDiagonal constant (23, -) 
 #' @param noOfSoilLayers (dimensionless) noOfSoilLayers constant (20, -) 
-#' @param layerThickness (m) layerThickness constant (, -) 
+#' @param layerThickness (m) layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m constant (, -) 
 #' @param soilBulkDensity (kg/m**3) bulkDensity constant (, -) 
 #' @param saturation (m**3/m**3) saturation constant (, -) 
 #' @param soilOrganicMatter (m**3/m**3) soilOrganicMatter constant (, -) 
+#' @param soilTemperature (°C) soilTemperature state (, -) 
 #' @param V (°C) V state (, -) 
 #' @param B (°C) B state (, -) 
 #' @param volumeMatrix (°C) volumeMatrix state (, -) 
@@ -39,15 +41,20 @@ library(gsubfn)
 #' @param heatConductivity (°C) heatConductivity state (, -) 
 #' @param heatConductivityMean (°C) heatConductivityMean state (, -) 
 #' @param heatCapacity (°C) heatCapacity state (, -) 
-#' @param solution (°C) solution state (, -) 
-#' @param matrixDiagonal (°C) matrixDiagonal state (, -) 
-#' @param matrixLowerTriangle (°C) matrixLowerTriangle state (, -) 
-#' @param heatFlow (°C) heatFlow state (, -) 
 #'
 #' @return
 #' \describe{
 #'   \item{soilSurfaceTemperature (°C)}{soilSurfaceTemperature state (-)} 
 #'   \item{soilTemperature (°C)}{soilTemperature next day state (-)} 
+#'   \item{V (°C)}{V state (-)} 
+#'   \item{B (°C)}{B state (-)} 
+#'   \item{volumeMatrix (°C)}{volumeMatrix state (-)} 
+#'   \item{volumeMatrixOld (°C)}{volumeMatrixOld state (-)} 
+#'   \item{matrixPrimaryDiagonal (°C)}{matrixPrimaryDiagonal state (-)} 
+#'   \item{matrixSecondaryDiagonal (°C)}{matrixSecondaryDiagonal state (-)} 
+#'   \item{heatConductivity (°C)}{heatConductivity state (-)} 
+#'   \item{heatConductivityMean (°C)}{heatConductivityMean state (-)} 
+#'   \item{heatCapacity (°C)}{heatCapacity state (-)} 
 #' }
 #' @export
 model_soiltemperature <- function (tmin,
@@ -55,6 +62,7 @@ model_soiltemperature <- function (tmin,
          globrad,
          dampingFactor,
          soilCoverage,
+         soilSurfaceTemperature,
          soilSurfaceTemperatureBelowSnow,
          hasSnowCover,
          timeStep,
@@ -77,6 +85,7 @@ model_soiltemperature <- function (tmin,
          soilBulkDensity,
          saturation,
          soilOrganicMatter,
+         soilTemperature,
          V,
          B,
          volumeMatrix,
@@ -85,19 +94,23 @@ model_soiltemperature <- function (tmin,
          matrixSecondaryDiagonal,
          heatConductivity,
          heatConductivityMean,
-         heatCapacity,
-         solution,
-         matrixDiagonal,
-         matrixLowerTriangle,
-         heatFlow){
-    soilSurfaceTemperature <- 0.0
+         heatCapacity){
     noSnowSoilSurfaceTemperature <- 0.0
-    soilTemperature <- vector(,noOfTempLayers)
     soilSurfaceTemperature <- model_nosnowsoilsurfacetemperature(tmin, tmax, globrad, soilCoverage, dampingFactor, soilSurfaceTemperature)
     noSnowSoilSurfaceTemperature <- soilSurfaceTemperature
     soilSurfaceTemperature <- model_withsnowsoilsurfacetemperature(noSnowSoilSurfaceTemperature, soilSurfaceTemperatureBelowSnow, hasSnowCover)
-    soilTemperature <- model_soillayertemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, soilSurfaceTemperature, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow)
-    return (list ("soilSurfaceTemperature" = soilSurfaceTemperature,"soilTemperature" = soilTemperature))
+    result <-  model_soillayertemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, soilSurfaceTemperature, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity)
+    soilTemperature <- result[[1]]
+    V <- result[[2]]
+    B <- result[[3]]
+    volumeMatrix <- result[[4]]
+    volumeMatrixOld <- result[[5]]
+    matrixPrimaryDiagonal <- result[[6]]
+    matrixSecondaryDiagonal <- result[[7]]
+    heatConductivity <- result[[8]]
+    heatConductivityMean <- result[[9]]
+    heatCapacity <- result[[10]]
+    return (list ("soilSurfaceTemperature" = soilSurfaceTemperature,"soilTemperature" = soilTemperature,"V" = V,"B" = B,"volumeMatrix" = volumeMatrix,"volumeMatrixOld" = volumeMatrixOld,"matrixPrimaryDiagonal" = matrixPrimaryDiagonal,"matrixSecondaryDiagonal" = matrixSecondaryDiagonal,"heatConductivity" = heatConductivity,"heatConductivityMean" = heatConductivityMean,"heatCapacity" = heatCapacity))
 }
 
 #' Initialization of the MONICA soil temperature model
@@ -126,7 +139,7 @@ model_soiltemperature <- function (tmin,
 #' @param quartzRawDensity (kg/m**3) QuartzRawDensity constant (2650.0, -) 
 #' @param specificHeatCapacityQuartz (J/kg/K) SpecificHeatCapacityQuartz constant (750.0, -) 
 #' @param nTau (?) NTau constant (0.65, -) 
-#' @param layerThickness (m) layerThickness constant (, -) 
+#' @param layerThickness (m) layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m constant (, -) 
 #' @param soilBulkDensity (kg/m**3) bulkDensity constant (, -) 
 #' @param saturation (m**3/m**3) saturation constant (, -) 
 #' @param soilOrganicMatter (m**3/m**3) soilOrganicMatter constant (, -) 
@@ -135,6 +148,15 @@ model_soiltemperature <- function (tmin,
 #' \describe{
 #'   \item{soilSurfaceTemperature (°C)}{soilSurfaceTemperature state (-)}
 #'   \item{soilTemperature (°C)}{soilTemperature next day state (-)}
+#'   \item{V (°C)}{V state (-)}
+#'   \item{B (°C)}{B state (-)}
+#'   \item{volumeMatrix (°C)}{volumeMatrix state (-)}
+#'   \item{volumeMatrixOld (°C)}{volumeMatrixOld state (-)}
+#'   \item{matrixPrimaryDiagonal (°C)}{matrixPrimaryDiagonal state (-)}
+#'   \item{matrixSecondaryDiagonal (°C)}{matrixSecondaryDiagonal state (-)}
+#'   \item{heatConductivity (°C)}{heatConductivity state (-)}
+#'   \item{heatConductivityMean (°C)}{heatConductivityMean state (-)}
+#'   \item{heatCapacity (°C)}{heatCapacity state (-)}
 #' }
 #' @export
 init_soiltemperature <- function (tmin,
@@ -164,6 +186,8 @@ init_soiltemperature <- function (tmin,
          soilBulkDensity,
          saturation,
          soilOrganicMatter){
+    soilSurfaceTemperature <- 0.0
+    soilTemperature <- vector(,noOfTempLayers)
     V <- vector(,noOfTempLayers)
     B <- vector(,noOfTempLayers)
     volumeMatrix <- vector(,noOfTempLayers)
@@ -173,12 +197,6 @@ init_soiltemperature <- function (tmin,
     heatConductivity <- vector(,noOfTempLayers)
     heatConductivityMean <- vector(,noOfTempLayers)
     heatCapacity <- vector(,noOfTempLayers)
-    solution <- vector(,noOfTempLayers)
-    matrixDiagonal <- vector(,noOfTempLayers)
-    matrixLowerTriangle <- vector(,noOfTempLayers)
-    heatFlow <- vector(,noOfTempLayers)
-    soilSurfaceTemperature <- 0.0
-    soilTemperature <- vector(,22)
     result <-  init_soillayertemperature(noOfSoilLayers, noOfTempLayers, noOfTempLayersPlus1, timeStep, soilMoistureConst, baseTemp, initialSurfaceTemp, densityAir, specificHeatCapacityAir, densityHumus, specificHeatCapacityHumus, densityWater, specificHeatCapacityWater, quartzRawDensity, specificHeatCapacityQuartz, nTau, layerThickness, soilBulkDensity, saturation, soilOrganicMatter)
     soilSurfaceTemperature <- result[[1]]
     soilTemperature <- result[[2]]
@@ -191,9 +209,5 @@ init_soiltemperature <- function (tmin,
     heatConductivity <- result[[9]]
     heatConductivityMean <- result[[10]]
     heatCapacity <- result[[11]]
-    solution <- result[[12]]
-    matrixDiagonal <- result[[13]]
-    matrixLowerTriangle <- result[[14]]
-    heatFlow <- result[[15]]
-    return (list ("soilSurfaceTemperature" = soilSurfaceTemperature,"soilTemperature" = soilTemperature,"V" = V,"B" = B,"volumeMatrix" = volumeMatrix,"volumeMatrixOld" = volumeMatrixOld,"matrixPrimaryDiagonal" = matrixPrimaryDiagonal,"matrixSecondaryDiagonal" = matrixSecondaryDiagonal,"heatConductivity" = heatConductivity,"heatConductivityMean" = heatConductivityMean,"heatCapacity" = heatCapacity,"solution" = solution,"matrixDiagonal" = matrixDiagonal,"matrixLowerTriangle" = matrixLowerTriangle,"heatFlow" = heatFlow))
+    return (list ("soilSurfaceTemperature" = soilSurfaceTemperature,"soilTemperature" = soilTemperature,"V" = V,"B" = B,"volumeMatrix" = volumeMatrix,"volumeMatrixOld" = volumeMatrixOld,"matrixPrimaryDiagonal" = matrixPrimaryDiagonal,"matrixSecondaryDiagonal" = matrixSecondaryDiagonal,"heatConductivity" = heatConductivity,"heatConductivityMean" = heatConductivityMean,"heatCapacity" = heatCapacity))
 }

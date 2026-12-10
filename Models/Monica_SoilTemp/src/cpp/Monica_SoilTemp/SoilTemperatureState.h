@@ -8,6 +8,8 @@ namespace Monica_SoilTemp {
 class SoilTemperatureState
 {
     private:
+        double soilSurfaceTemperature ;
+        std::vector<double> soilTemperature ;
         std::vector<double> V ;
         std::vector<double> B ;
         std::vector<double> volumeMatrix ;
@@ -17,14 +19,12 @@ class SoilTemperatureState
         std::vector<double> heatConductivity ;
         std::vector<double> heatConductivityMean ;
         std::vector<double> heatCapacity ;
-        std::vector<double> solution ;
-        std::vector<double> matrixDiagonal ;
-        std::vector<double> matrixLowerTriangle ;
-        std::vector<double> heatFlow ;
-        double soilSurfaceTemperature ;
-        std::vector<double> soilTemperature ;
     public:
         SoilTemperatureState();
+        double getsoilSurfaceTemperature();
+        void setsoilSurfaceTemperature(double _soilSurfaceTemperature);
+        std::vector<double> & getsoilTemperature();
+        void setsoilTemperature(const std::vector<double> &  _soilTemperature);
         std::vector<double> & getV();
         void setV(const std::vector<double> &  _V);
         std::vector<double> & getB();
@@ -43,18 +43,6 @@ class SoilTemperatureState
         void setheatConductivityMean(const std::vector<double> &  _heatConductivityMean);
         std::vector<double> & getheatCapacity();
         void setheatCapacity(const std::vector<double> &  _heatCapacity);
-        std::vector<double> & getsolution();
-        void setsolution(const std::vector<double> &  _solution);
-        std::vector<double> & getmatrixDiagonal();
-        void setmatrixDiagonal(const std::vector<double> &  _matrixDiagonal);
-        std::vector<double> & getmatrixLowerTriangle();
-        void setmatrixLowerTriangle(const std::vector<double> &  _matrixLowerTriangle);
-        std::vector<double> & getheatFlow();
-        void setheatFlow(const std::vector<double> &  _heatFlow);
-        double getsoilSurfaceTemperature();
-        void setsoilSurfaceTemperature(double _soilSurfaceTemperature);
-        std::vector<double> & getsoilTemperature();
-        void setsoilTemperature(const std::vector<double> &  _soilTemperature);
 
 };
 }

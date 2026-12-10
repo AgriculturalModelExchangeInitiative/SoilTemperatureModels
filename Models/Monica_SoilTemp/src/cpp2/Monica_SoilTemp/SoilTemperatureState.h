@@ -7,6 +7,8 @@
 namespace Monica_SoilTemp {
 struct SoilTemperatureState
 {
+    double soilSurfaceTemperature{0.0};
+    std::vector<double> soilTemperature;
     std::vector<double> V;
     std::vector<double> B;
     std::vector<double> volumeMatrix;
@@ -16,11 +18,5 @@ struct SoilTemperatureState
     std::vector<double> heatConductivity;
     std::vector<double> heatConductivityMean;
     std::vector<double> heatCapacity;
-    std::vector<double> solution;
-    std::vector<double> matrixDiagonal;
-    std::vector<double> matrixLowerTriangle;
-    std::vector<double> heatFlow;
-    double soilSurfaceTemperature{0.0};
-    std::vector<double> soilTemperature;
 };
 }

@@ -8,8 +8,10 @@
                 <port name="tmax"/>
                 <port name="globrad"/>
                 <port name="soilCoverage"/>
+                <port name="soilSurfaceTemperature"/>
                 <port name="soilSurfaceTemperatureBelowSnow"/>
                 <port name="hasSnowCover"/>
+                <port name="soilTemperature"/>
                 <port name="V"/>
                 <port name="B"/>
                 <port name="volumeMatrix"/>
@@ -18,14 +20,19 @@
                 <port name="matrixSecondaryDiagonal"/>
                 <port name="heatConductivity"/>
                 <port name="heatConductivityMean"/>
-                <port name="heatCapacity"/>
-                <port name="solution"/>
-                <port name="matrixDiagonal"/>
-                <port name="matrixLowerTriangle"/>
-                <port name="heatFlow"/></in>
+                <port name="heatCapacity"/></in>
             <out>
                 <port name="soilSurfaceTemperature"/>
-                <port name="soilTemperature"/></out>
+                <port name="soilTemperature"/>
+                <port name="V"/>
+                <port name="B"/>
+                <port name="volumeMatrix"/>
+                <port name="volumeMatrixOld"/>
+                <port name="matrixPrimaryDiagonal"/>
+                <port name="matrixSecondaryDiagonal"/>
+                <port name="heatConductivity"/>
+                <port name="heatConductivityMean"/>
+                <port name="heatCapacity"/></out>
             <submodels>
                 <model width=" " height=" " x=" " y=" " dynamics="Nosnowsoilsurfacetemperature" name="NoSnowSoilSurfaceTemperature" type="atomic">
                     <in>
@@ -55,13 +62,18 @@
                         <port name="matrixSecondaryDiagonal"/>
                         <port name="heatConductivity"/>
                         <port name="heatConductivityMean"/>
-                        <port name="heatCapacity"/>
-                        <port name="solution"/>
-                        <port name="matrixDiagonal"/>
-                        <port name="matrixLowerTriangle"/>
-                        <port name="heatFlow"/></in>
+                        <port name="heatCapacity"/></in>
                     <out>
-                        <port name="soilTemperature"/></out></model></submodels>
+                        <port name="soilTemperature"/>
+                        <port name="V"/>
+                        <port name="B"/>
+                        <port name="volumeMatrix"/>
+                        <port name="volumeMatrixOld"/>
+                        <port name="matrixPrimaryDiagonal"/>
+                        <port name="matrixSecondaryDiagonal"/>
+                        <port name="heatConductivity"/>
+                        <port name="heatConductivityMean"/>
+                        <port name="heatCapacity"/></out></model></submodels>
             <connections>
                 <connection type="input">
                     <origin model="SoilTemperature" port="tmin"/>
@@ -76,11 +88,17 @@
                     <origin model="SoilTemperature" port="soilCoverage"/>
                     <destination model="NoSnowSoilSurfaceTemperature" port="soilCoverage"/></connection>
                 <connection type="input">
+                    <origin model="SoilTemperature" port="soilSurfaceTemperature"/>
+                    <destination model="NoSnowSoilSurfaceTemperature" port="soilSurfaceTemperature"/></connection>
+                <connection type="input">
                     <origin model="SoilTemperature" port="soilSurfaceTemperatureBelowSnow"/>
                     <destination model="WithSnowSoilSurfaceTemperature" port="soilSurfaceTemperatureBelowSnow"/></connection>
                 <connection type="input">
                     <origin model="SoilTemperature" port="hasSnowCover"/>
                     <destination model="WithSnowSoilSurfaceTemperature" port="hasSnowCover"/></connection>
+                <connection type="input">
+                    <origin model="SoilTemperature" port="soilTemperature"/>
+                    <destination model="SoilLayerTemperature" port="soilTemperature"/></connection>
                 <connection type="input">
                     <origin model="SoilTemperature" port="V"/>
                     <destination model="SoilLayerTemperature" port="V"/></connection>
@@ -108,18 +126,6 @@
                 <connection type="input">
                     <origin model="SoilTemperature" port="heatCapacity"/>
                     <destination model="SoilLayerTemperature" port="heatCapacity"/></connection>
-                <connection type="input">
-                    <origin model="SoilTemperature" port="solution"/>
-                    <destination model="SoilLayerTemperature" port="solution"/></connection>
-                <connection type="input">
-                    <origin model="SoilTemperature" port="matrixDiagonal"/>
-                    <destination model="SoilLayerTemperature" port="matrixDiagonal"/></connection>
-                <connection type="input">
-                    <origin model="SoilTemperature" port="matrixLowerTriangle"/>
-                    <destination model="SoilLayerTemperature" port="matrixLowerTriangle"/></connection>
-                <connection type="input">
-                    <origin model="SoilTemperature" port="heatFlow"/>
-                    <destination model="SoilLayerTemperature" port="heatFlow"/></connection>
                 <connection type="internal">
                     <origin model="SoilTemperature" port="NoSnowSoilSurfaceTemperature.soilSurfaceTemperature"/>
                     <destination model="WithSnowSoilSurfaceTemperature" port="noSnowSoilSurfaceTemperature"/></connection>

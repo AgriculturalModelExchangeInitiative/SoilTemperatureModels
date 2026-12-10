@@ -33,11 +33,7 @@ CONTAINS
         matrixSecondaryDiagonal, &
         heatConductivity, &
         heatConductivityMean, &
-        heatCapacity, &
-        solution, &
-        matrixDiagonal, &
-        matrixLowerTriangle, &
-        heatFlow)
+        heatCapacity)
         IMPLICIT NONE
         INTEGER:: i_cyml_r
         INTEGER, INTENT(IN) :: noOfSoilLayers
@@ -74,10 +70,6 @@ CONTAINS
         REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) ::  &
                 heatConductivityMean
         REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: heatCapacity
-        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: solution
-        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: matrixDiagonal
-        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: matrixLowerTriangle
-        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(OUT) :: heatFlow
         INTEGER:: groundLayer
         INTEGER:: bottomLayer
         REAL:: lti_1
@@ -97,6 +89,7 @@ CONTAINS
         REAL:: somi
         REAL:: hci_1
         REAL:: hci
+        REAL , DIMENSION(: ), ALLOCATABLE :: lt
         INTEGER:: i
         soilSurfaceTemperature = 0.0
         ALLOCATE(soilTemperature(noOfTempLayers))
@@ -109,10 +102,7 @@ CONTAINS
         ALLOCATE(heatConductivity(noOfTempLayers))
         ALLOCATE(heatConductivityMean(noOfTempLayers))
         ALLOCATE(heatCapacity(noOfTempLayers))
-        ALLOCATE(solution(noOfTempLayers))
-        ALLOCATE(matrixDiagonal(noOfTempLayers))
-        ALLOCATE(matrixLowerTriangle(noOfTempLayers))
-        ALLOCATE(heatFlow(noOfTempLayers))
+        ALLOCATE(lt(noOfTempLayers))
         ALLOCATE(soilTemperature(noOfTempLayers))
         soilTemperature = 0.0
         ALLOCATE(V(noOfTempLayers))
@@ -133,31 +123,25 @@ CONTAINS
         heatConductivityMean = 0.0
         ALLOCATE(heatCapacity(noOfTempLayers))
         heatCapacity = 0.0
-        ALLOCATE(solution(noOfTempLayers))
-        solution = 0.0
-        ALLOCATE(matrixDiagonal(noOfTempLayers))
-        matrixDiagonal = 0.0
-        ALLOCATE(matrixLowerTriangle(noOfTempLayers))
-        matrixLowerTriangle = 0.0
-        ALLOCATE(heatFlow(noOfTempLayers))
-        heatFlow = 0.0
         DO i = 0 , noOfSoilLayers-1, 1
             soilTemperature(i+1) = (1.0 - (REAL(i) / noOfSoilLayers)) *  &
                     initialSurfaceTemp + (REAL(i) / noOfSoilLayers * baseTemp)
         END DO
         groundLayer = noOfTempLayers - 2
         bottomLayer = noOfTempLayers - 1
-        layerThickness(groundLayer+1) = 2.0 * layerThickness((groundLayer -  &
-                1)+1)
-        layerThickness(bottomLayer+1) = 1.0
+        DO i = 0 , noOfTempLayers-1, 1
+            lt(i+1) = layerThickness(i+1)
+        END DO
+        lt(groundLayer+1) = 2.0 * lt((groundLayer - 1)+1)
+        lt(bottomLayer+1) = 1.0
         soilTemperature(groundLayer+1) = (soilTemperature(groundLayer - 1+1)  &
                 + baseTemp) * 0.5
         soilTemperature(bottomLayer+1) = baseTemp
-        V(1) = layerThickness(1)
-        B(1) = 2.0 / layerThickness(1)
+        V(1) = lt(1)
+        B(1) = 2.0 / lt(1)
         DO i = 1 , noOfTempLayers-1, 1
-            lti_1 = layerThickness(i - 1+1)
-            lti = layerThickness(i+1)
+            lti_1 = lt(i - 1+1)
+            lti = lt(i+1)
             B(i+1) = 2.0 / (lti + lti_1)
             V(i+1) = lti * nTau
         END DO
@@ -188,8 +172,8 @@ CONTAINS
         soilSurfaceTemperature = initialSurfaceTemp
         heatConductivityMean(1) = heatConductivity(1)
         DO i = 1 , noOfTempLayers-1, 1
-            lti_1 = layerThickness(i - 1+1)
-            lti = layerThickness(i+1)
+            lti_1 = lt(i - 1+1)
+            lti = lt(i+1)
             hci_1 = heatConductivity(i - 1+1)
             hci = heatConductivity(i+1)
             heatConductivityMean(i+1) = (lti_1 * hci_1 + (lti * hci)) / (lti +  &
@@ -237,11 +221,7 @@ CONTAINS
         matrixSecondaryDiagonal, &
         heatConductivity, &
         heatConductivityMean, &
-        heatCapacity, &
-        solution, &
-        matrixDiagonal, &
-        matrixLowerTriangle, &
-        heatFlow)
+        heatCapacity)
         IMPLICIT NONE
         INTEGER:: i_cyml_r
         INTEGER, INTENT(IN) :: noOfSoilLayers
@@ -266,25 +246,31 @@ CONTAINS
         REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: saturation
         REAL , DIMENSION(noOfSoilLayers ), INTENT(IN) :: soilOrganicMatter
         REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) :: soilTemperature
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: V
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: B
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: volumeMatrix
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: volumeMatrixOld
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: matrixPrimaryDiagonal
-        REAL , DIMENSION(noOfTempLayersPlus1 ), INTENT(IN) ::  &
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) :: V
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) :: B
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) :: volumeMatrix
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) :: volumeMatrixOld
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) ::  &
+                matrixPrimaryDiagonal
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) ::  &
                 matrixSecondaryDiagonal
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: heatConductivity
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: heatConductivityMean
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: heatCapacity
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: solution
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: matrixDiagonal
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: matrixLowerTriangle
-        REAL , DIMENSION(noOfTempLayers ), INTENT(IN) :: heatFlow
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) :: heatConductivity
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) ::  &
+                heatConductivityMean
+        REAL , DIMENSION(: ), ALLOCATABLE , INTENT(INOUT) :: heatCapacity
         INTEGER:: groundLayer
         INTEGER:: bottomLayer
         INTEGER:: i
         INTEGER:: j
         INTEGER:: j_1
+        REAL , DIMENSION(: ), ALLOCATABLE :: solution
+        REAL , DIMENSION(: ), ALLOCATABLE :: matrixDiagonal
+        REAL , DIMENSION(: ), ALLOCATABLE :: matrixLowerTriangle
+        REAL , DIMENSION(: ), ALLOCATABLE :: heatFlow
+        ALLOCATE(solution(noOfTempLayers))
+        ALLOCATE(matrixDiagonal(noOfTempLayers))
+        ALLOCATE(matrixLowerTriangle(noOfTempLayers))
+        ALLOCATE(heatFlow(noOfTempLayers))
         !- Name: SoilLayerTemperature -Version: 1, -Time step: 1
         !- Description:
     !            * Title: Model of the soil layer temperatures
@@ -449,7 +435,7 @@ CONTAINS
     !                          ** default : 0.65
     !                          ** unit : ?
     !            * name: layerThickness
-    !                          ** description : layerThickness
+    !                          ** description : layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m
     !                          ** inputtype : parameter
     !                          ** parametercategory : constant
     !                          ** datatype : DOUBLEARRAY
@@ -588,57 +574,93 @@ CONTAINS
     !                          ** min : 
     !                          ** default : 
     !                          ** unit : °C
-    !            * name: solution
-    !                          ** description : solution
-    !                          ** inputtype : variable
-    !                          ** variablecategory : state
-    !                          ** datatype : DOUBLEARRAY
-    !                          ** len : noOfTempLayers
-    !                          ** max : 
-    !                          ** min : 
-    !                          ** default : 
-    !                          ** unit : °C
-    !            * name: matrixDiagonal
-    !                          ** description : matrixDiagonal
-    !                          ** inputtype : variable
-    !                          ** variablecategory : state
-    !                          ** datatype : DOUBLEARRAY
-    !                          ** len : noOfTempLayers
-    !                          ** max : 
-    !                          ** min : 
-    !                          ** default : 
-    !                          ** unit : °C
-    !            * name: matrixLowerTriangle
-    !                          ** description : matrixLowerTriangle
-    !                          ** inputtype : variable
-    !                          ** variablecategory : state
-    !                          ** datatype : DOUBLEARRAY
-    !                          ** len : noOfTempLayers
-    !                          ** max : 
-    !                          ** min : 
-    !                          ** default : 
-    !                          ** unit : °C
-    !            * name: heatFlow
-    !                          ** description : heatFlow
-    !                          ** inputtype : variable
-    !                          ** variablecategory : state
-    !                          ** datatype : DOUBLEARRAY
-    !                          ** len : noOfTempLayers
-    !                          ** max : 
-    !                          ** min : 
-    !                          ** default : 
-    !                          ** unit : °C
         !- outputs:
     !            * name: soilTemperature
     !                          ** description : soilTemperature next day
     !                          ** variablecategory : state
     !                          ** datatype : DOUBLEARRAY
-    !                          ** len : 22
+    !                          ** len : noOfTempLayers
+    !                          ** max : 
+    !                          ** min : 
+    !                          ** unit : °C
+    !            * name: V
+    !                          ** description : V
+    !                          ** variablecategory : state
+    !                          ** datatype : DOUBLEARRAY
+    !                          ** len : noOfTempLayers
+    !                          ** max : 
+    !                          ** min : 
+    !                          ** unit : °C
+    !            * name: B
+    !                          ** description : B
+    !                          ** variablecategory : state
+    !                          ** datatype : DOUBLEARRAY
+    !                          ** len : noOfTempLayers
+    !                          ** max : 
+    !                          ** min : 
+    !                          ** unit : °C
+    !            * name: volumeMatrix
+    !                          ** description : volumeMatrix
+    !                          ** variablecategory : state
+    !                          ** datatype : DOUBLEARRAY
+    !                          ** len : noOfTempLayers
+    !                          ** max : 
+    !                          ** min : 
+    !                          ** unit : °C
+    !            * name: volumeMatrixOld
+    !                          ** description : volumeMatrixOld
+    !                          ** variablecategory : state
+    !                          ** datatype : DOUBLEARRAY
+    !                          ** len : noOfTempLayers
+    !                          ** max : 
+    !                          ** min : 
+    !                          ** unit : °C
+    !            * name: matrixPrimaryDiagonal
+    !                          ** description : matrixPrimaryDiagonal
+    !                          ** variablecategory : state
+    !                          ** datatype : DOUBLEARRAY
+    !                          ** len : noOfTempLayers
+    !                          ** max : 
+    !                          ** min : 
+    !                          ** unit : °C
+    !            * name: matrixSecondaryDiagonal
+    !                          ** description : matrixSecondaryDiagonal
+    !                          ** variablecategory : state
+    !                          ** datatype : DOUBLEARRAY
+    !                          ** len : noOfTempLayersPlus1
+    !                          ** max : 
+    !                          ** min : 
+    !                          ** unit : °C
+    !            * name: heatConductivity
+    !                          ** description : heatConductivity
+    !                          ** variablecategory : state
+    !                          ** datatype : DOUBLEARRAY
+    !                          ** len : noOfTempLayers
+    !                          ** max : 
+    !                          ** min : 
+    !                          ** unit : °C
+    !            * name: heatConductivityMean
+    !                          ** description : heatConductivityMean
+    !                          ** variablecategory : state
+    !                          ** datatype : DOUBLEARRAY
+    !                          ** len : noOfTempLayers
+    !                          ** max : 
+    !                          ** min : 
+    !                          ** unit : °C
+    !            * name: heatCapacity
+    !                          ** description : heatCapacity
+    !                          ** variablecategory : state
+    !                          ** datatype : DOUBLEARRAY
+    !                          ** len : noOfTempLayers
     !                          ** max : 
     !                          ** min : 
     !                          ** unit : °C
         groundLayer = noOfTempLayers - 2
         bottomLayer = noOfTempLayers - 1
+        DO i = 0 , noOfTempLayers-1, 1
+            heatFlow(i+1) = 0.0
+            matrixLowerTriangle(i+1) = 0.0
+        END DO
         heatFlow(1) = soilSurfaceTemperature * B(1) * heatConductivityMean(1)
         DO i = 0 , noOfTempLayers-1, 1
             solution(i+1) = (volumeMatrixOld(i+1) + ((volumeMatrix(i+1) -  &

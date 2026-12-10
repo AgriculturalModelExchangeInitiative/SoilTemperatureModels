@@ -8,6 +8,8 @@ namespace Models.Crop2ML;
 /// </summary>
 public class SoilTemperatureState
 {
+    private double _soilSurfaceTemperature;
+    private double[] _soilTemperature;
     private double[] _V;
     private double[] _B;
     private double[] _volumeMatrix;
@@ -17,12 +19,6 @@ public class SoilTemperatureState
     private double[] _heatConductivity;
     private double[] _heatConductivityMean;
     private double[] _heatCapacity;
-    private double[] _solution;
-    private double[] _matrixDiagonal;
-    private double[] _matrixLowerTriangle;
-    private double[] _heatFlow;
-    private double _soilSurfaceTemperature;
-    private double[] _soilTemperature = new double[22];
 
     /// <summary>
     /// Constructor SoilTemperatureState domain class
@@ -38,6 +34,11 @@ public class SoilTemperatureState
     {
         if (copyAll)
         {
+            soilSurfaceTemperature = toCopy.soilSurfaceTemperature;
+            soilTemperature = new double[toCopy.soilTemperature.Length];
+        for (int i = 0; i < toCopy.soilTemperature.Length; i++)
+            { soilTemperature[i] = toCopy.soilTemperature[i]; }
+    
             V = new double[toCopy.V.Length];
         for (int i = 0; i < toCopy.V.Length; i++)
             { V[i] = toCopy.V[i]; }
@@ -74,28 +75,29 @@ public class SoilTemperatureState
         for (int i = 0; i < toCopy.heatCapacity.Length; i++)
             { heatCapacity[i] = toCopy.heatCapacity[i]; }
     
-            solution = new double[toCopy.solution.Length];
-        for (int i = 0; i < toCopy.solution.Length; i++)
-            { solution[i] = toCopy.solution[i]; }
-    
-            matrixDiagonal = new double[toCopy.matrixDiagonal.Length];
-        for (int i = 0; i < toCopy.matrixDiagonal.Length; i++)
-            { matrixDiagonal[i] = toCopy.matrixDiagonal[i]; }
-    
-            matrixLowerTriangle = new double[toCopy.matrixLowerTriangle.Length];
-        for (int i = 0; i < toCopy.matrixLowerTriangle.Length; i++)
-            { matrixLowerTriangle[i] = toCopy.matrixLowerTriangle[i]; }
-    
-            heatFlow = new double[toCopy.heatFlow.Length];
-        for (int i = 0; i < toCopy.heatFlow.Length; i++)
-            { heatFlow[i] = toCopy.heatFlow[i]; }
-    
-            soilSurfaceTemperature = toCopy.soilSurfaceTemperature;
-            soilTemperature = new double[22];
-        for (int i = 0; i < 22; i++)
-            { soilTemperature[i] = toCopy.soilTemperature[i]; }
-    
         }
+    }
+
+    /// <summary>
+    /// Gets and sets the soilSurfaceTemperature of previous day
+    /// </summary>
+    [Description("soilSurfaceTemperature of previous day")] 
+    [Units("°C")] 
+    public double soilSurfaceTemperature
+    {
+        get { return this._soilSurfaceTemperature; }
+        set { this._soilSurfaceTemperature= value; } 
+    }
+
+    /// <summary>
+    /// Gets and sets the soilTemperature
+    /// </summary>
+    [Description("soilTemperature")] 
+    [Units("°C")] 
+    public double[] soilTemperature
+    {
+        get { return this._soilTemperature; }
+        set { this._soilTemperature= value; } 
     }
 
     /// <summary>
@@ -195,72 +197,6 @@ public class SoilTemperatureState
     {
         get { return this._heatCapacity; }
         set { this._heatCapacity= value; } 
-    }
-
-    /// <summary>
-    /// Gets and sets the solution
-    /// </summary>
-    [Description("solution")] 
-    [Units("°C")] 
-    public double[] solution
-    {
-        get { return this._solution; }
-        set { this._solution= value; } 
-    }
-
-    /// <summary>
-    /// Gets and sets the matrixDiagonal
-    /// </summary>
-    [Description("matrixDiagonal")] 
-    [Units("°C")] 
-    public double[] matrixDiagonal
-    {
-        get { return this._matrixDiagonal; }
-        set { this._matrixDiagonal= value; } 
-    }
-
-    /// <summary>
-    /// Gets and sets the matrixLowerTriangle
-    /// </summary>
-    [Description("matrixLowerTriangle")] 
-    [Units("°C")] 
-    public double[] matrixLowerTriangle
-    {
-        get { return this._matrixLowerTriangle; }
-        set { this._matrixLowerTriangle= value; } 
-    }
-
-    /// <summary>
-    /// Gets and sets the heatFlow
-    /// </summary>
-    [Description("heatFlow")] 
-    [Units("°C")] 
-    public double[] heatFlow
-    {
-        get { return this._heatFlow; }
-        set { this._heatFlow= value; } 
-    }
-
-    /// <summary>
-    /// Gets and sets the soilSurfaceTemperature
-    /// </summary>
-    [Description("soilSurfaceTemperature")] 
-    [Units("°C")] 
-    public double soilSurfaceTemperature
-    {
-        get { return this._soilSurfaceTemperature; }
-        set { this._soilSurfaceTemperature= value; } 
-    }
-
-    /// <summary>
-    /// Gets and sets the soilTemperature next day
-    /// </summary>
-    [Description("soilTemperature next day")] 
-    [Units("°C")] 
-    public double[] soilTemperature
-    {
-        get { return this._soilTemperature; }
-        set { this._soilTemperature= value; } 
     }
 
 }

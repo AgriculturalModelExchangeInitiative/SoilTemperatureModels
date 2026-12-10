@@ -110,9 +110,10 @@ public class NoSnowSoilSurfaceTemperature
         double soilCoverage = ex.soilCoverage;
         double soilSurfaceTemperature = s.soilSurfaceTemperature;
         double shadingCoefficient;
-        globrad = Math.Max(8.33, globrad);
+        double rad;
+        rad = Math.Max(8.33, globrad);
         shadingCoefficient = 0.1 + (soilCoverage * dampingFactor + ((1 - soilCoverage) * (1 - dampingFactor)));
-        soilSurfaceTemperature = (1.0 - shadingCoefficient) * (tmin + ((tmax - tmin) * Math.Pow(0.03 * globrad, 0.5))) + (shadingCoefficient * soilSurfaceTemperature);
+        soilSurfaceTemperature = (1.0 - shadingCoefficient) * (tmin + ((tmax - tmin) * Math.Pow(0.03 * rad, 0.5))) + (shadingCoefficient * soilSurfaceTemperature);
         if (soilSurfaceTemperature < 0.0)
         {
             soilSurfaceTemperature = soilSurfaceTemperature * 0.5;

@@ -28,7 +28,7 @@ Soil_Layer_Temperature :: struct {
 	quartz_raw_density: f64 `unit:"kg/m**3"`, // QuartzRawDensity
 	specific_heat_capacity_quartz: f64 `unit:"J/kg/K"`, // SpecificHeatCapacityQuartz
 	n_tau: f64 `unit:"?"`, // NTau
-	layer_thickness: [dynamic]f64 `unit:"m"`, // layerThickness
+	layer_thickness: [dynamic]f64 `unit:"m"`, // layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m
 	soil_bulk_density: [dynamic]f64 `unit:"kg/m**3"`, // bulkDensity
 	saturation: [dynamic]f64 `unit:"m**3/m**3"`, // saturation
 	soil_organic_matter: [dynamic]f64 `unit:"m**3/m**3"`, // soilOrganicMatter
@@ -75,10 +75,6 @@ soil_layer_temperature_init :: proc(m: ^Soil_Layer_Temperature, s: ^Soil_Tempera
 	resize(&s.heat_conductivity, m.no_of_temp_layers)
 	resize(&s.heat_conductivity_mean, m.no_of_temp_layers)
 	resize(&s.heat_capacity, m.no_of_temp_layers)
-	resize(&s.solution, m.no_of_temp_layers)
-	resize(&s.matrix_diagonal, m.no_of_temp_layers)
-	resize(&s.matrix_lower_triangle, m.no_of_temp_layers)
-	resize(&s.heat_flow, m.no_of_temp_layers)
 	resize(&s.soil_temperature, m.no_of_temp_layers)
 	slice.fill(s.soil_temperature[:], 0.0)
 	resize(&s.v, m.no_of_temp_layers)
@@ -99,14 +95,6 @@ soil_layer_temperature_init :: proc(m: ^Soil_Layer_Temperature, s: ^Soil_Tempera
 	slice.fill(s.heat_conductivity_mean[:], 0.0)
 	resize(&s.heat_capacity, m.no_of_temp_layers)
 	slice.fill(s.heat_capacity[:], 0.0)
-	resize(&s.solution, m.no_of_temp_layers)
-	slice.fill(s.solution[:], 0.0)
-	resize(&s.matrix_diagonal, m.no_of_temp_layers)
-	slice.fill(s.matrix_diagonal[:], 0.0)
-	resize(&s.matrix_lower_triangle, m.no_of_temp_layers)
-	slice.fill(s.matrix_lower_triangle[:], 0.0)
-	resize(&s.heat_flow, m.no_of_temp_layers)
-	slice.fill(s.heat_flow[:], 0.0)
 	ground_layer: int
 	bottom_layer: int
 	lti_1: f64
@@ -126,21 +114,26 @@ soil_layer_temperature_init :: proc(m: ^Soil_Layer_Temperature, s: ^Soil_Tempera
 	somi: f64
 	hci_1: f64
 	hci: f64
+	lt := make([dynamic]f64, m.no_of_temp_layers)
+	defer delete(lt)
 	i: int
 	for i = 0; i < m.no_of_soil_layers; i += 1 {
 		s.soil_temperature[i] = (1.0 - f64(i) / f64(m.no_of_soil_layers)) * m.initial_surface_temp + f64(i) / f64(m.no_of_soil_layers) * m.base_temp
 	}
 	ground_layer = m.no_of_temp_layers - 2
 	bottom_layer = m.no_of_temp_layers - 1
-	m.layer_thickness[ground_layer] = 2.0 * m.layer_thickness[ground_layer - 1]
-	m.layer_thickness[bottom_layer] = 1.0
+	for i = 0; i < m.no_of_temp_layers; i += 1 {
+		lt[i] = m.layer_thickness[i]
+	}
+	lt[ground_layer] = 2.0 * lt[ground_layer - 1]
+	lt[bottom_layer] = 1.0
 	s.soil_temperature[ground_layer] = (s.soil_temperature[ground_layer - 1] + m.base_temp) * 0.5
 	s.soil_temperature[bottom_layer] = m.base_temp
-	s.v[0] = m.layer_thickness[0]
-	s.b[0] = 2.0 / m.layer_thickness[0]
+	s.v[0] = lt[0]
+	s.b[0] = 2.0 / lt[0]
 	for i = 1; i < m.no_of_temp_layers; i += 1 {
-		lti_1 = m.layer_thickness[i - 1]
-		lti = m.layer_thickness[i]
+		lti_1 = lt[i - 1]
+		lti = lt[i]
 		s.b[i] = 2.0 / (lti + lti_1)
 		s.v[i] = lti * m.n_tau
 	}
@@ -168,8 +161,8 @@ soil_layer_temperature_init :: proc(m: ^Soil_Layer_Temperature, s: ^Soil_Tempera
 	s.soil_surface_temperature = m.initial_surface_temp
 	s.heat_conductivity_mean[0] = s.heat_conductivity[0]
 	for i = 1; i < m.no_of_temp_layers; i += 1 {
-		lti_1 = m.layer_thickness[i - 1]
-		lti = m.layer_thickness[i]
+		lti_1 = lt[i - 1]
+		lti = lt[i]
 		hci_1 = s.heat_conductivity[i - 1]
 		hci = s.heat_conductivity[i]
 		s.heat_conductivity_mean[i] = (lti_1 * hci_1 + lti * hci) / (lti + lti_1)
@@ -341,7 +334,7 @@ soil_layer_temperature_init :: proc(m: ^Soil_Layer_Temperature, s: ^Soil_Tempera
 //                           ** default : 0.65
 //                           ** unit : ?
 //             * name: layerThickness
-//                           ** description : layerThickness
+//                           ** description : layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m
 //                           ** inputtype : parameter
 //                           ** parametercategory : constant
 //                           ** datatype : DOUBLEARRAY
@@ -480,52 +473,84 @@ soil_layer_temperature_init :: proc(m: ^Soil_Layer_Temperature, s: ^Soil_Tempera
 //                           ** min :
 //                           ** default :
 //                           ** unit : °C
-//             * name: solution
-//                           ** description : solution
-//                           ** inputtype : variable
-//                           ** variablecategory : state
-//                           ** datatype : DOUBLEARRAY
-//                           ** len : noOfTempLayers
-//                           ** max :
-//                           ** min :
-//                           ** default :
-//                           ** unit : °C
-//             * name: matrixDiagonal
-//                           ** description : matrixDiagonal
-//                           ** inputtype : variable
-//                           ** variablecategory : state
-//                           ** datatype : DOUBLEARRAY
-//                           ** len : noOfTempLayers
-//                           ** max :
-//                           ** min :
-//                           ** default :
-//                           ** unit : °C
-//             * name: matrixLowerTriangle
-//                           ** description : matrixLowerTriangle
-//                           ** inputtype : variable
-//                           ** variablecategory : state
-//                           ** datatype : DOUBLEARRAY
-//                           ** len : noOfTempLayers
-//                           ** max :
-//                           ** min :
-//                           ** default :
-//                           ** unit : °C
-//             * name: heatFlow
-//                           ** description : heatFlow
-//                           ** inputtype : variable
-//                           ** variablecategory : state
-//                           ** datatype : DOUBLEARRAY
-//                           ** len : noOfTempLayers
-//                           ** max :
-//                           ** min :
-//                           ** default :
-//                           ** unit : °C
 // - outputs:
 //             * name: soilTemperature
 //                           ** description : soilTemperature next day
 //                           ** variablecategory : state
 //                           ** datatype : DOUBLEARRAY
-//                           ** len : 22
+//                           ** len : noOfTempLayers
+//                           ** max :
+//                           ** min :
+//                           ** unit : °C
+//             * name: V
+//                           ** description : V
+//                           ** variablecategory : state
+//                           ** datatype : DOUBLEARRAY
+//                           ** len : noOfTempLayers
+//                           ** max :
+//                           ** min :
+//                           ** unit : °C
+//             * name: B
+//                           ** description : B
+//                           ** variablecategory : state
+//                           ** datatype : DOUBLEARRAY
+//                           ** len : noOfTempLayers
+//                           ** max :
+//                           ** min :
+//                           ** unit : °C
+//             * name: volumeMatrix
+//                           ** description : volumeMatrix
+//                           ** variablecategory : state
+//                           ** datatype : DOUBLEARRAY
+//                           ** len : noOfTempLayers
+//                           ** max :
+//                           ** min :
+//                           ** unit : °C
+//             * name: volumeMatrixOld
+//                           ** description : volumeMatrixOld
+//                           ** variablecategory : state
+//                           ** datatype : DOUBLEARRAY
+//                           ** len : noOfTempLayers
+//                           ** max :
+//                           ** min :
+//                           ** unit : °C
+//             * name: matrixPrimaryDiagonal
+//                           ** description : matrixPrimaryDiagonal
+//                           ** variablecategory : state
+//                           ** datatype : DOUBLEARRAY
+//                           ** len : noOfTempLayers
+//                           ** max :
+//                           ** min :
+//                           ** unit : °C
+//             * name: matrixSecondaryDiagonal
+//                           ** description : matrixSecondaryDiagonal
+//                           ** variablecategory : state
+//                           ** datatype : DOUBLEARRAY
+//                           ** len : noOfTempLayersPlus1
+//                           ** max :
+//                           ** min :
+//                           ** unit : °C
+//             * name: heatConductivity
+//                           ** description : heatConductivity
+//                           ** variablecategory : state
+//                           ** datatype : DOUBLEARRAY
+//                           ** len : noOfTempLayers
+//                           ** max :
+//                           ** min :
+//                           ** unit : °C
+//             * name: heatConductivityMean
+//                           ** description : heatConductivityMean
+//                           ** variablecategory : state
+//                           ** datatype : DOUBLEARRAY
+//                           ** len : noOfTempLayers
+//                           ** max :
+//                           ** min :
+//                           ** unit : °C
+//             * name: heatCapacity
+//                           ** description : heatCapacity
+//                           ** variablecategory : state
+//                           ** datatype : DOUBLEARRAY
+//                           ** len : noOfTempLayers
 //                           ** max :
 //                           ** min :
 //                           ** unit : °C
@@ -536,28 +561,40 @@ soil_layer_temperature_calculate_model :: proc(m: ^Soil_Layer_Temperature, s: ^S
 	i: int
 	j: int
 	j_1: int
+	solution := make([dynamic]f64, m.no_of_temp_layers)
+	defer delete(solution)
+	matrix_diagonal := make([dynamic]f64, m.no_of_temp_layers)
+	defer delete(matrix_diagonal)
+	matrix_lower_triangle := make([dynamic]f64, m.no_of_temp_layers)
+	defer delete(matrix_lower_triangle)
+	heat_flow := make([dynamic]f64, m.no_of_temp_layers)
+	defer delete(heat_flow)
 	ground_layer = m.no_of_temp_layers - 2
 	bottom_layer = m.no_of_temp_layers - 1
-	s.heat_flow[0] = s.soil_surface_temperature * s.b[0] * s.heat_conductivity_mean[0]
 	for i = 0; i < m.no_of_temp_layers; i += 1 {
-		s.solution[i] = (s.volume_matrix_old[i] + (s.volume_matrix[i] - s.volume_matrix_old[i]) / m.layer_thickness[i]) * s.soil_temperature[i] + s.heat_flow[i]
+		heat_flow[i] = 0.0
+		matrix_lower_triangle[i] = 0.0
 	}
-	s.matrix_diagonal[0] = s.matrix_primary_diagonal[0]
+	heat_flow[0] = s.soil_surface_temperature * s.b[0] * s.heat_conductivity_mean[0]
+	for i = 0; i < m.no_of_temp_layers; i += 1 {
+		solution[i] = (s.volume_matrix_old[i] + (s.volume_matrix[i] - s.volume_matrix_old[i]) / m.layer_thickness[i]) * s.soil_temperature[i] + heat_flow[i]
+	}
+	matrix_diagonal[0] = s.matrix_primary_diagonal[0]
 	for i = 1; i < m.no_of_temp_layers; i += 1 {
-		s.matrix_lower_triangle[i] = s.matrix_secondary_diagonal[i] / s.matrix_diagonal[i - 1]
-		s.matrix_diagonal[i] = s.matrix_primary_diagonal[i] - s.matrix_lower_triangle[i] * s.matrix_secondary_diagonal[i]
+		matrix_lower_triangle[i] = s.matrix_secondary_diagonal[i] / matrix_diagonal[i - 1]
+		matrix_diagonal[i] = s.matrix_primary_diagonal[i] - matrix_lower_triangle[i] * s.matrix_secondary_diagonal[i]
 	}
 	for i = 1; i < m.no_of_temp_layers; i += 1 {
-		s.solution[i] = s.solution[i] - s.matrix_lower_triangle[i] * s.solution[i - 1]
+		solution[i] = solution[i] - matrix_lower_triangle[i] * solution[i - 1]
 	}
-	s.solution[bottom_layer] = s.solution[bottom_layer] / s.matrix_diagonal[bottom_layer]
+	solution[bottom_layer] = solution[bottom_layer] / matrix_diagonal[bottom_layer]
 	for i = 0; i < bottom_layer; i += 1 {
 		j = bottom_layer - 1 - i
 		j_1 = j + 1
-		s.solution[j] = s.solution[j] / s.matrix_diagonal[j] - s.matrix_lower_triangle[j_1] * s.solution[j_1]
+		solution[j] = solution[j] / matrix_diagonal[j] - matrix_lower_triangle[j_1] * solution[j_1]
 	}
 	for i = 0; i < m.no_of_temp_layers; i += 1 {
-		s.soil_temperature[i] = s.solution[i]
+		s.soil_temperature[i] = solution[i]
 	}
 	for i = 0; i < m.no_of_soil_layers; i += 1 {
 		s.volume_matrix_old[i] = s.volume_matrix[i]

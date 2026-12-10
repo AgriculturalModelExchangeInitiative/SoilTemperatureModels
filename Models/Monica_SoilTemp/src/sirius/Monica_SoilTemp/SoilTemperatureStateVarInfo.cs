@@ -9,6 +9,8 @@ namespace SiriusQualitySoilTemperature.DomainClass
                                 {
                                     public class SoilTemperatureStateVarInfo : IVarInfoClass
                                     {
+                                        static VarInfo _soilSurfaceTemperature = new VarInfo();
+                                        static VarInfo _soilTemperature = new VarInfo();
                                         static VarInfo _V = new VarInfo();
                                         static VarInfo _B = new VarInfo();
                                         static VarInfo _volumeMatrix = new VarInfo();
@@ -18,12 +20,6 @@ namespace SiriusQualitySoilTemperature.DomainClass
                                         static VarInfo _heatConductivity = new VarInfo();
                                         static VarInfo _heatConductivityMean = new VarInfo();
                                         static VarInfo _heatCapacity = new VarInfo();
-                                        static VarInfo _solution = new VarInfo();
-                                        static VarInfo _matrixDiagonal = new VarInfo();
-                                        static VarInfo _matrixLowerTriangle = new VarInfo();
-                                        static VarInfo _heatFlow = new VarInfo();
-                                        static VarInfo _soilSurfaceTemperature = new VarInfo();
-                                        static VarInfo _soilTemperature = new VarInfo();
 
                                         static SoilTemperatureStateVarInfo()
                                         {
@@ -43,6 +39,16 @@ namespace SiriusQualitySoilTemperature.DomainClass
                                         public string DomainClassOfReference
                                         {
                                             get { return "SoilTemperatureState";}
+                                        }
+
+                                        public static  VarInfo soilSurfaceTemperature
+                                        {
+                                            get { return _soilSurfaceTemperature;}
+                                        }
+
+                                        public static  VarInfo soilTemperature
+                                        {
+                                            get { return _soilTemperature;}
                                         }
 
                                         public static  VarInfo V
@@ -90,38 +96,24 @@ namespace SiriusQualitySoilTemperature.DomainClass
                                             get { return _heatCapacity;}
                                         }
 
-                                        public static  VarInfo solution
-                                        {
-                                            get { return _solution;}
-                                        }
-
-                                        public static  VarInfo matrixDiagonal
-                                        {
-                                            get { return _matrixDiagonal;}
-                                        }
-
-                                        public static  VarInfo matrixLowerTriangle
-                                        {
-                                            get { return _matrixLowerTriangle;}
-                                        }
-
-                                        public static  VarInfo heatFlow
-                                        {
-                                            get { return _heatFlow;}
-                                        }
-
-                                        public static  VarInfo soilSurfaceTemperature
-                                        {
-                                            get { return _soilSurfaceTemperature;}
-                                        }
-
-                                        public static  VarInfo soilTemperature
-                                        {
-                                            get { return _soilTemperature;}
-                                        }
-
                                         static void DescribeVariables()
                                         {
+                                            _soilSurfaceTemperature.Name = "soilSurfaceTemperature";
+                                            _soilSurfaceTemperature.Description = "soilSurfaceTemperature of previous day";
+                                            _soilSurfaceTemperature.MaxValue = -1D;
+                                            _soilSurfaceTemperature.MinValue = -1D;
+                                            _soilSurfaceTemperature.DefaultValue = 0.0;
+                                            _soilSurfaceTemperature.Units = "°C";
+                                            _soilSurfaceTemperature.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
+
+                                            _soilTemperature.Name = "soilTemperature";
+                                            _soilTemperature.Description = "soilTemperature";
+                                            _soilTemperature.MaxValue = -1D;
+                                            _soilTemperature.MinValue = -1D;
+                                            _soilTemperature.DefaultValue = -1D;
+                                            _soilTemperature.Units = "°C";
+                                            _soilTemperature.ValueType = VarInfoValueTypes.GetInstanceForName("ArrayDouble");
+
                                             _V.Name = "V";
                                             _V.Description = "V";
                                             _V.MaxValue = -1D;
@@ -193,54 +185,6 @@ namespace SiriusQualitySoilTemperature.DomainClass
                                             _heatCapacity.DefaultValue = -1D;
                                             _heatCapacity.Units = "°C";
                                             _heatCapacity.ValueType = VarInfoValueTypes.GetInstanceForName("ArrayDouble");
-
-                                            _solution.Name = "solution";
-                                            _solution.Description = "solution";
-                                            _solution.MaxValue = -1D;
-                                            _solution.MinValue = -1D;
-                                            _solution.DefaultValue = -1D;
-                                            _solution.Units = "°C";
-                                            _solution.ValueType = VarInfoValueTypes.GetInstanceForName("ArrayDouble");
-
-                                            _matrixDiagonal.Name = "matrixDiagonal";
-                                            _matrixDiagonal.Description = "matrixDiagonal";
-                                            _matrixDiagonal.MaxValue = -1D;
-                                            _matrixDiagonal.MinValue = -1D;
-                                            _matrixDiagonal.DefaultValue = -1D;
-                                            _matrixDiagonal.Units = "°C";
-                                            _matrixDiagonal.ValueType = VarInfoValueTypes.GetInstanceForName("ArrayDouble");
-
-                                            _matrixLowerTriangle.Name = "matrixLowerTriangle";
-                                            _matrixLowerTriangle.Description = "matrixLowerTriangle";
-                                            _matrixLowerTriangle.MaxValue = -1D;
-                                            _matrixLowerTriangle.MinValue = -1D;
-                                            _matrixLowerTriangle.DefaultValue = -1D;
-                                            _matrixLowerTriangle.Units = "°C";
-                                            _matrixLowerTriangle.ValueType = VarInfoValueTypes.GetInstanceForName("ArrayDouble");
-
-                                            _heatFlow.Name = "heatFlow";
-                                            _heatFlow.Description = "heatFlow";
-                                            _heatFlow.MaxValue = -1D;
-                                            _heatFlow.MinValue = -1D;
-                                            _heatFlow.DefaultValue = -1D;
-                                            _heatFlow.Units = "°C";
-                                            _heatFlow.ValueType = VarInfoValueTypes.GetInstanceForName("ArrayDouble");
-
-                                            _soilSurfaceTemperature.Name = "soilSurfaceTemperature";
-                                            _soilSurfaceTemperature.Description = "soilSurfaceTemperature";
-                                            _soilSurfaceTemperature.MaxValue = -1D;
-                                            _soilSurfaceTemperature.MinValue = -1D;
-                                            _soilSurfaceTemperature.DefaultValue = -1D;
-                                            _soilSurfaceTemperature.Units = "°C";
-                                            _soilSurfaceTemperature.ValueType = VarInfoValueTypes.GetInstanceForName("Double");
-
-                                            _soilTemperature.Name = "soilTemperature";
-                                            _soilTemperature.Description = "soilTemperature next day";
-                                            _soilTemperature.MaxValue = -1D;
-                                            _soilTemperature.MinValue = -1D;
-                                            _soilTemperature.DefaultValue = -1D;
-                                            _soilTemperature.Units = "°C";
-                                            _soilTemperature.ValueType = VarInfoValueTypes.GetInstanceForName("ArrayDouble");
 
                                         }
 

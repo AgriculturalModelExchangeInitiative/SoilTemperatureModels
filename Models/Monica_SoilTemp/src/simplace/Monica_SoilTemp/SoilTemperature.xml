@@ -7,7 +7,8 @@
             <input id="tmax" source="SoilTemperature.tmax"/>
             <input id="globrad" source="SoilTemperature.globrad"/>
             <input id="dampingFactor" source="SoilTemperature.dampingFactor"/>
-            <input id="soilCoverage" source="SoilTemperature.soilCoverage"/></simcomponent>
+            <input id="soilCoverage" source="SoilTemperature.soilCoverage"/>
+            <input id="soilSurfaceTemperature" source="WithSnowSoilSurfaceTemperature.soilSurfaceTemperature"/></simcomponent>
         <simcomponent id="WithSnowSoilSurfaceTemperature" class="net.simplace.sim.components.Monica_SoilTemp.WithSnowSoilSurfaceTemperature">
             <input id="soilSurfaceTemperatureBelowSnow" source="SoilTemperature.soilSurfaceTemperatureBelowSnow"/>
             <input id="hasSnowCover" source="SoilTemperature.hasSnowCover"/>
@@ -34,6 +35,7 @@
             <input id="soilBulkDensity" source="SoilTemperature.soilBulkDensity"/>
             <input id="saturation" source="SoilTemperature.saturation"/>
             <input id="soilOrganicMatter" source="SoilTemperature.soilOrganicMatter"/>
+            <input id="soilTemperature" source="SoilTemperature.soilTemperature"/>
             <input id="V" source="SoilTemperature.V"/>
             <input id="B" source="SoilTemperature.B"/>
             <input id="volumeMatrix" source="SoilTemperature.volumeMatrix"/>
@@ -43,9 +45,14 @@
             <input id="heatConductivity" source="SoilTemperature.heatConductivity"/>
             <input id="heatConductivityMean" source="SoilTemperature.heatConductivityMean"/>
             <input id="heatCapacity" source="SoilTemperature.heatCapacity"/>
-            <input id="solution" source="SoilTemperature.solution"/>
-            <input id="matrixDiagonal" source="SoilTemperature.matrixDiagonal"/>
-            <input id="matrixLowerTriangle" source="SoilTemperature.matrixLowerTriangle"/>
-            <input id="heatFlow" source="SoilTemperature.heatFlow"/>
             <input id="soilSurfaceTemperature" source="WithSnowSoilSurfaceTemperature.soilSurfaceTemperature"/>
-            <output id="soilTemperature" destination="SoilTemperature.soilTemperature"/></simcomponent></simgroup></configuration>
+            <output id="soilTemperature" destination="SoilTemperature.soilTemperature"/>
+            <output id="V" destination="SoilTemperature.V"/>
+            <output id="B" destination="SoilTemperature.B"/>
+            <output id="volumeMatrix" destination="SoilTemperature.volumeMatrix"/>
+            <output id="volumeMatrixOld" destination="SoilTemperature.volumeMatrixOld"/>
+            <output id="matrixPrimaryDiagonal" destination="SoilTemperature.matrixPrimaryDiagonal"/>
+            <output id="matrixSecondaryDiagonal" destination="SoilTemperature.matrixSecondaryDiagonal"/>
+            <output id="heatConductivity" destination="SoilTemperature.heatConductivity"/>
+            <output id="heatConductivityMean" destination="SoilTemperature.heatConductivityMean"/>
+            <output id="heatCapacity" destination="SoilTemperature.heatCapacity"/></simcomponent></simgroup></configuration>

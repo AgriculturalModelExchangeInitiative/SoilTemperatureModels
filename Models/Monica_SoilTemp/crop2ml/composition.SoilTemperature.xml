@@ -22,8 +22,8 @@
             <InputLink source="globrad" target="NoSnowSoilSurfaceTemperature.globrad"/>
             <InputLink source="dampingFactor" target="NoSnowSoilSurfaceTemperature.dampingFactor"/>
             <InputLink source="soilCoverage" target="NoSnowSoilSurfaceTemperature.soilCoverage"/>
-            <!--<InputLink source="soilSurfaceTemperature"
-                       target="NoSnowSoilSurfaceTemperature.soilSurfaceTemperature"/>-->
+            <InputLink source="soilSurfaceTemperature"
+                       target="NoSnowSoilSurfaceTemperature.soilSurfaceTemperature"/>
 
             <InputLink source="soilSurfaceTemperatureBelowSnow"
                        target="WithSnowSoilSurfaceTemperature.soilSurfaceTemperatureBelowSnow"/>
@@ -51,7 +51,7 @@
             <InputLink source="soilBulkDensity" target="SoilLayerTemperature.soilBulkDensity"/>
             <InputLink source="saturation" target="SoilLayerTemperature.saturation"/>
             <InputLink source="soilOrganicMatter" target="SoilLayerTemperature.soilOrganicMatter"/>
-            <!--<InputLink source="prevDaySoilTemperature" target="SoilLayerTemperature.soilTemperature"/>-->
+            <InputLink source="soilTemperature" target="SoilLayerTemperature.soilTemperature"/>
             <InputLink source="V" target="SoilLayerTemperature.V"/>
             <InputLink source="B" target="SoilLayerTemperature.B"/>
             <InputLink source="volumeMatrix" target="SoilLayerTemperature.volumeMatrix"/>
@@ -62,10 +62,6 @@
             <InputLink source="heatConductivityMean" target="SoilLayerTemperature.heatConductivityMean"/>
             <InputLink source="heatCapacity" target="SoilLayerTemperature.heatCapacity"/>
 
-            <InputLink source="solution" target="SoilLayerTemperature.solution"/>
-            <InputLink source="matrixDiagonal" target="SoilLayerTemperature.matrixDiagonal"/>
-            <InputLink source="matrixLowerTriangle" target="SoilLayerTemperature.matrixLowerTriangle"/>
-            <InputLink source="heatFlow" target="SoilLayerTemperature.heatFlow"/>
 
             <InternalLink source="NoSnowSoilSurfaceTemperature.soilSurfaceTemperature"
                           target="WithSnowSoilSurfaceTemperature.noSnowSoilSurfaceTemperature"/>
@@ -74,6 +70,15 @@
 
             <OutputLink source="WithSnowSoilSurfaceTemperature.soilSurfaceTemperature" target="soilSurfaceTemperature"/>
             <OutputLink source="SoilLayerTemperature.soilTemperature" target="soilTemperature"/>
+            <OutputLink source="SoilLayerTemperature.V" target="V"/>
+            <OutputLink source="SoilLayerTemperature.B" target="B"/>
+            <OutputLink source="SoilLayerTemperature.volumeMatrix" target="volumeMatrix"/>
+            <OutputLink source="SoilLayerTemperature.volumeMatrixOld" target="volumeMatrixOld"/>
+            <OutputLink source="SoilLayerTemperature.matrixPrimaryDiagonal" target="matrixPrimaryDiagonal"/>
+            <OutputLink source="SoilLayerTemperature.matrixSecondaryDiagonal" target="matrixSecondaryDiagonal"/>
+            <OutputLink source="SoilLayerTemperature.heatConductivity" target="heatConductivity"/>
+            <OutputLink source="SoilLayerTemperature.heatConductivityMean" target="heatConductivityMean"/>
+            <OutputLink source="SoilLayerTemperature.heatCapacity" target="heatCapacity"/>
         </Links>
     </Composition>
 </ModelComposition>

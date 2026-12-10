@@ -2,6 +2,10 @@ cdef int groundLayer
 cdef int bottomLayer
 cdef int i
 cdef int j, j_1
+cdef float solution[noOfTempLayers]
+cdef float matrixDiagonal[noOfTempLayers]
+cdef float matrixLowerTriangle[noOfTempLayers]
+cdef float heatFlow[noOfTempLayers]
 
 groundLayer = noOfTempLayers - 2
 bottomLayer = noOfTempLayers - 1
@@ -10,8 +14,10 @@ bottomLayer = noOfTempLayers - 1
 # Internal Subroutine Numerical Solution - Suckow,F. (1986)
 ##############################################################
 #soilSurfaceTemperature = calcSoilSurfaceTemperature(prevDaySoilSurfaceTemperature, tmin, tmax, globrad)
+for i in range(noOfTempLayers):
+    heatFlow[i] = 0.0
+    matrixLowerTriangle[i] = 0.0
 heatFlow[0] = soilSurfaceTemperature * B[0] * heatConductivityMean[0] # [J]
-#assert _heatFlow[i>0] == 0.0;
 
 
 for i in range(noOfTempLayers):

@@ -19,7 +19,7 @@ library(gsubfn)
 #' @param quartzRawDensity (kg/m**3) QuartzRawDensity constant (2650.0, -) 
 #' @param specificHeatCapacityQuartz (J/kg/K) SpecificHeatCapacityQuartz constant (750.0, -) 
 #' @param nTau (?) NTau constant (0.65, -) 
-#' @param layerThickness (m) layerThickness constant (, -) 
+#' @param layerThickness (m) layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m constant (, -) 
 #' @param soilBulkDensity (kg/m**3) bulkDensity constant (, -) 
 #' @param saturation (m**3/m**3) saturation constant (, -) 
 #' @param soilOrganicMatter (m**3/m**3) soilOrganicMatter constant (, -) 
@@ -27,6 +27,15 @@ library(gsubfn)
 #' @return
 #' \describe{
 #'   \item{soilTemperature (°C)}{soilTemperature next day state (-)}
+#'   \item{V (°C)}{V state (-)}
+#'   \item{B (°C)}{B state (-)}
+#'   \item{volumeMatrix (°C)}{volumeMatrix state (-)}
+#'   \item{volumeMatrixOld (°C)}{volumeMatrixOld state (-)}
+#'   \item{matrixPrimaryDiagonal (°C)}{matrixPrimaryDiagonal state (-)}
+#'   \item{matrixSecondaryDiagonal (°C)}{matrixSecondaryDiagonal state (-)}
+#'   \item{heatConductivity (°C)}{heatConductivity state (-)}
+#'   \item{heatConductivityMean (°C)}{heatConductivityMean state (-)}
+#'   \item{heatCapacity (°C)}{heatCapacity state (-)}
 #' }
 #' @export
 init_soillayertemperature <- function (noOfSoilLayers,
@@ -60,10 +69,6 @@ init_soillayertemperature <- function (noOfSoilLayers,
     heatConductivity <- vector(,noOfTempLayers)
     heatConductivityMean <- vector(,noOfTempLayers)
     heatCapacity <- vector(,noOfTempLayers)
-    solution <- vector(,noOfTempLayers)
-    matrixDiagonal <- vector(,noOfTempLayers)
-    matrixLowerTriangle <- vector(,noOfTempLayers)
-    heatFlow <- vector(,noOfTempLayers)
     soilTemperature <-  rep(0.0,noOfTempLayers)
     V <-  rep(0.0,noOfTempLayers)
     B <-  rep(0.0,noOfTempLayers)
@@ -74,10 +79,6 @@ init_soillayertemperature <- function (noOfSoilLayers,
     heatConductivity <-  rep(0.0,noOfTempLayers)
     heatConductivityMean <-  rep(0.0,noOfTempLayers)
     heatCapacity <-  rep(0.0,noOfTempLayers)
-    solution <-  rep(0.0,noOfTempLayers)
-    matrixDiagonal <-  rep(0.0,noOfTempLayers)
-    matrixLowerTriangle <-  rep(0.0,noOfTempLayers)
-    heatFlow <-  rep(0.0,noOfTempLayers)
     groundLayer <- 0
     bottomLayer <- 0
     lti_1 <- 0.0
@@ -97,21 +98,25 @@ init_soillayertemperature <- function (noOfSoilLayers,
     somi <- 0.0
     hci_1 <- 0.0
     hci <- 0.0
+    lt <- vector(,noOfTempLayers)
     i <- 0
     for( i in seq(0, noOfSoilLayers-1, 1)){
         soilTemperature[i+1] <- (1.0 - (as.double(i) / noOfSoilLayers)) * initialSurfaceTemp + (as.double(i) / noOfSoilLayers * baseTemp)
     }
     groundLayer <- noOfTempLayers - 2
     bottomLayer <- noOfTempLayers - 1
-    layerThickness[groundLayer+1] <- 2.0 * layerThickness[(groundLayer - 1)+1]
-    layerThickness[bottomLayer+1] <- 1.0
+    for( i in seq(0, noOfTempLayers-1, 1)){
+        lt[i+1] <- layerThickness[i+1]
+    }
+    lt[groundLayer+1] <- 2.0 * lt[(groundLayer - 1)+1]
+    lt[bottomLayer+1] <- 1.0
     soilTemperature[groundLayer+1] <- (soilTemperature[groundLayer - 1+1] + baseTemp) * 0.5
     soilTemperature[bottomLayer+1] <- baseTemp
-    V[1] <- layerThickness[1]
-    B[1] <- 2.0 / layerThickness[1]
+    V[1] <- lt[1]
+    B[1] <- 2.0 / lt[1]
     for( i in seq(1, noOfTempLayers-1, 1)){
-        lti_1 <- layerThickness[i - 1+1]
-        lti <- layerThickness[i+1]
+        lti_1 <- lt[i - 1+1]
+        lti <- lt[i+1]
         B[i+1] <- 2.0 / (lti + lti_1)
         V[i+1] <- lti * nTau
     }
@@ -139,8 +144,8 @@ init_soillayertemperature <- function (noOfSoilLayers,
     soilSurfaceTemperature <- initialSurfaceTemp
     heatConductivityMean[1] <- heatConductivity[1]
     for( i in seq(1, noOfTempLayers-1, 1)){
-        lti_1 <- layerThickness[i - 1+1]
-        lti <- layerThickness[i+1]
+        lti_1 <- lt[i - 1+1]
+        lti <- lt[i+1]
         hci_1 <- heatConductivity[i - 1+1]
         hci <- heatConductivity[i+1]
         heatConductivityMean[i+1] <- (lti_1 * hci_1 + (lti * hci)) / (lti + lti_1)
@@ -154,7 +159,7 @@ init_soillayertemperature <- function (noOfSoilLayers,
     for( i in seq(0, noOfTempLayers-1, 1)){
         matrixPrimaryDiagonal[i+1] <- volumeMatrix[i+1] - matrixSecondaryDiagonal[i+1] - matrixSecondaryDiagonal[i + 1+1]
     }
-    return (list ("soilSurfaceTemperature" = soilSurfaceTemperature,"soilTemperature" = soilTemperature,"V" = V,"B" = B,"volumeMatrix" = volumeMatrix,"volumeMatrixOld" = volumeMatrixOld,"matrixPrimaryDiagonal" = matrixPrimaryDiagonal,"matrixSecondaryDiagonal" = matrixSecondaryDiagonal,"heatConductivity" = heatConductivity,"heatConductivityMean" = heatConductivityMean,"heatCapacity" = heatCapacity,"solution" = solution,"matrixDiagonal" = matrixDiagonal,"matrixLowerTriangle" = matrixLowerTriangle,"heatFlow" = heatFlow))
+    return (list ("soilSurfaceTemperature" = soilSurfaceTemperature,"soilTemperature" = soilTemperature,"V" = V,"B" = B,"volumeMatrix" = volumeMatrix,"volumeMatrixOld" = volumeMatrixOld,"matrixPrimaryDiagonal" = matrixPrimaryDiagonal,"matrixSecondaryDiagonal" = matrixSecondaryDiagonal,"heatConductivity" = heatConductivity,"heatConductivityMean" = heatConductivityMean,"heatCapacity" = heatCapacity))
 }
 
 #' Model of the soil layer temperatures
@@ -177,7 +182,7 @@ init_soillayertemperature <- function (noOfSoilLayers,
 #' @param quartzRawDensity (kg/m**3) QuartzRawDensity constant (2650.0, -) 
 #' @param specificHeatCapacityQuartz (J/kg/K) SpecificHeatCapacityQuartz constant (750.0, -) 
 #' @param nTau (?) NTau constant (0.65, -) 
-#' @param layerThickness (m) layerThickness constant (, -) 
+#' @param layerThickness (m) layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m constant (, -) 
 #' @param soilBulkDensity (kg/m**3) bulkDensity constant (, -) 
 #' @param saturation (m**3/m**3) saturation constant (, -) 
 #' @param soilOrganicMatter (m**3/m**3) soilOrganicMatter constant (, -) 
@@ -191,14 +196,19 @@ init_soillayertemperature <- function (noOfSoilLayers,
 #' @param heatConductivity (°C) heatConductivity state (, -) 
 #' @param heatConductivityMean (°C) heatConductivityMean state (, -) 
 #' @param heatCapacity (°C) heatCapacity state (, -) 
-#' @param solution (°C) solution state (, -) 
-#' @param matrixDiagonal (°C) matrixDiagonal state (, -) 
-#' @param matrixLowerTriangle (°C) matrixLowerTriangle state (, -) 
-#' @param heatFlow (°C) heatFlow state (, -) 
 #'
 #' @return
 #' \describe{
 #'   \item{soilTemperature (°C)}{soilTemperature next day state (-)} 
+#'   \item{V (°C)}{V state (-)} 
+#'   \item{B (°C)}{B state (-)} 
+#'   \item{volumeMatrix (°C)}{volumeMatrix state (-)} 
+#'   \item{volumeMatrixOld (°C)}{volumeMatrixOld state (-)} 
+#'   \item{matrixPrimaryDiagonal (°C)}{matrixPrimaryDiagonal state (-)} 
+#'   \item{matrixSecondaryDiagonal (°C)}{matrixSecondaryDiagonal state (-)} 
+#'   \item{heatConductivity (°C)}{heatConductivity state (-)} 
+#'   \item{heatConductivityMean (°C)}{heatConductivityMean state (-)} 
+#'   \item{heatCapacity (°C)}{heatCapacity state (-)} 
 #' }
 #' @export
 model_soillayertemperature <- function (noOfSoilLayers,
@@ -231,18 +241,22 @@ model_soillayertemperature <- function (noOfSoilLayers,
          matrixSecondaryDiagonal,
          heatConductivity,
          heatConductivityMean,
-         heatCapacity,
-         solution,
-         matrixDiagonal,
-         matrixLowerTriangle,
-         heatFlow){
+         heatCapacity){
     groundLayer <- 0
     bottomLayer <- 0
     i <- 0
     j <- 0
     j_1 <- 0
+    solution <- vector(,noOfTempLayers)
+    matrixDiagonal <- vector(,noOfTempLayers)
+    matrixLowerTriangle <- vector(,noOfTempLayers)
+    heatFlow <- vector(,noOfTempLayers)
     groundLayer <- noOfTempLayers - 2
     bottomLayer <- noOfTempLayers - 1
+    for( i in seq(0, noOfTempLayers-1, 1)){
+        heatFlow[i+1] <- 0.0
+        matrixLowerTriangle[i+1] <- 0.0
+    }
     heatFlow[1] <- soilSurfaceTemperature * B[1] * heatConductivityMean[1]
     for( i in seq(0, noOfTempLayers-1, 1)){
         solution[i+1] <- (volumeMatrixOld[i+1] + ((volumeMatrix[i+1] - volumeMatrixOld[i+1]) / layerThickness[i+1])) * soilTemperature[i+1] + heatFlow[i+1]
@@ -269,5 +283,5 @@ model_soillayertemperature <- function (noOfSoilLayers,
     }
     volumeMatrixOld[groundLayer+1] <- volumeMatrix[groundLayer+1]
     volumeMatrixOld[bottomLayer+1] <- volumeMatrix[bottomLayer+1]
-    return (list('soilTemperature' = soilTemperature))
+    return (list ("soilTemperature" = soilTemperature,"V" = V,"B" = B,"volumeMatrix" = volumeMatrix,"volumeMatrixOld" = volumeMatrixOld,"matrixPrimaryDiagonal" = matrixPrimaryDiagonal,"matrixSecondaryDiagonal" = matrixSecondaryDiagonal,"heatConductivity" = heatConductivity,"heatConductivityMean" = heatConductivityMean,"heatCapacity" = heatCapacity))
 }

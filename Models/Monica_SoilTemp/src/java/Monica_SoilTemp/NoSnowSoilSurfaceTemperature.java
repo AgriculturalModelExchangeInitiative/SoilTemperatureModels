@@ -92,9 +92,10 @@ public class NoSnowSoilSurfaceTemperature
         double soilCoverage = ex.getsoilCoverage();
         double soilSurfaceTemperature = s.getsoilSurfaceTemperature();
         double shadingCoefficient;
-        globrad = Math.max(8.33d, globrad);
+        double rad;
+        rad = Math.max(8.33d, globrad);
         shadingCoefficient = 0.1d + (soilCoverage * dampingFactor + ((1 - soilCoverage) * (1 - dampingFactor)));
-        soilSurfaceTemperature = (1.0d - shadingCoefficient) * (tmin + ((tmax - tmin) * Math.pow(0.03d * globrad, 0.5d))) + (shadingCoefficient * soilSurfaceTemperature);
+        soilSurfaceTemperature = (1.0d - shadingCoefficient) * (tmin + ((tmax - tmin) * Math.pow(0.03d * rad, 0.5d))) + (shadingCoefficient * soilSurfaceTemperature);
         if (soilSurfaceTemperature < 0.0d)
         {
             soilSurfaceTemperature = soilSurfaceTemperature * 0.5d;

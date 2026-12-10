@@ -3,6 +3,8 @@ import  java.util.*;
 import java.time.LocalDateTime;
 public class SoilTemperatureState
 {
+    private double soilSurfaceTemperature;
+    private Double [] soilTemperature;
     private Double [] V;
     private Double [] B;
     private Double [] volumeMatrix;
@@ -12,12 +14,6 @@ public class SoilTemperatureState
     private Double [] heatConductivity;
     private Double [] heatConductivityMean;
     private Double [] heatCapacity;
-    private Double [] solution;
-    private Double [] matrixDiagonal;
-    private Double [] matrixLowerTriangle;
-    private Double [] heatFlow;
-    private double soilSurfaceTemperature;
-    private Double [] soilTemperature;
     
     public SoilTemperatureState() { }
     
@@ -25,6 +21,12 @@ public class SoilTemperatureState
     {
         if (copyAll)
         {
+            this.soilSurfaceTemperature = toCopy.getsoilSurfaceTemperature();
+            soilTemperature = new Double[toCopy.getsoilTemperature().length];
+        for (int i = 0; i < toCopy.getsoilTemperature().length; i++)
+        {
+            soilTemperature[i] = toCopy.getsoilTemperature()[i];
+        }
             V = new Double[toCopy.getV().length];
         for (int i = 0; i < toCopy.getV().length; i++)
         {
@@ -70,34 +72,20 @@ public class SoilTemperatureState
         {
             heatCapacity[i] = toCopy.getheatCapacity()[i];
         }
-            solution = new Double[toCopy.getsolution().length];
-        for (int i = 0; i < toCopy.getsolution().length; i++)
-        {
-            solution[i] = toCopy.getsolution()[i];
-        }
-            matrixDiagonal = new Double[toCopy.getmatrixDiagonal().length];
-        for (int i = 0; i < toCopy.getmatrixDiagonal().length; i++)
-        {
-            matrixDiagonal[i] = toCopy.getmatrixDiagonal()[i];
-        }
-            matrixLowerTriangle = new Double[toCopy.getmatrixLowerTriangle().length];
-        for (int i = 0; i < toCopy.getmatrixLowerTriangle().length; i++)
-        {
-            matrixLowerTriangle[i] = toCopy.getmatrixLowerTriangle()[i];
-        }
-            heatFlow = new Double[toCopy.getheatFlow().length];
-        for (int i = 0; i < toCopy.getheatFlow().length; i++)
-        {
-            heatFlow[i] = toCopy.getheatFlow()[i];
-        }
-            this.soilSurfaceTemperature = toCopy.getsoilSurfaceTemperature();
-            soilTemperature = new Double[22];
-        for (int i = 0; i < 22; i++)
-        {
-            soilTemperature[i] = toCopy.getsoilTemperature()[i];
-        }
         }
     }
+    public double getsoilSurfaceTemperature()
+    { return soilSurfaceTemperature; }
+
+    public void setsoilSurfaceTemperature(double _soilSurfaceTemperature)
+    { this.soilSurfaceTemperature= _soilSurfaceTemperature; } 
+    
+    public Double [] getsoilTemperature()
+    { return soilTemperature; }
+
+    public void setsoilTemperature(Double [] _soilTemperature)
+    { this.soilTemperature= _soilTemperature; } 
+    
     public Double [] getV()
     { return V; }
 
@@ -151,41 +139,5 @@ public class SoilTemperatureState
 
     public void setheatCapacity(Double [] _heatCapacity)
     { this.heatCapacity= _heatCapacity; } 
-    
-    public Double [] getsolution()
-    { return solution; }
-
-    public void setsolution(Double [] _solution)
-    { this.solution= _solution; } 
-    
-    public Double [] getmatrixDiagonal()
-    { return matrixDiagonal; }
-
-    public void setmatrixDiagonal(Double [] _matrixDiagonal)
-    { this.matrixDiagonal= _matrixDiagonal; } 
-    
-    public Double [] getmatrixLowerTriangle()
-    { return matrixLowerTriangle; }
-
-    public void setmatrixLowerTriangle(Double [] _matrixLowerTriangle)
-    { this.matrixLowerTriangle= _matrixLowerTriangle; } 
-    
-    public Double [] getheatFlow()
-    { return heatFlow; }
-
-    public void setheatFlow(Double [] _heatFlow)
-    { this.heatFlow= _heatFlow; } 
-    
-    public double getsoilSurfaceTemperature()
-    { return soilSurfaceTemperature; }
-
-    public void setsoilSurfaceTemperature(double _soilSurfaceTemperature)
-    { this.soilSurfaceTemperature= _soilSurfaceTemperature; } 
-    
-    public Double [] getsoilTemperature()
-    { return soilTemperature; }
-
-    public void setsoilTemperature(Double [] _soilTemperature)
-    { this.soilTemperature= _soilTemperature; } 
     
 }

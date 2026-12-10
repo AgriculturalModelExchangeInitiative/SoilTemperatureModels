@@ -32,10 +32,6 @@ def init_soillayertemperature(int noOfSoilLayers,
     cdef float heatConductivity[noOfTempLayers]
     cdef float heatConductivityMean[noOfTempLayers]
     cdef float heatCapacity[noOfTempLayers]
-    cdef float solution[noOfTempLayers]
-    cdef float matrixDiagonal[noOfTempLayers]
-    cdef float matrixLowerTriangle[noOfTempLayers]
-    cdef float heatFlow[noOfTempLayers]
     soilTemperature = array('f', [0.0]*noOfTempLayers)
     V = array('f', [0.0]*noOfTempLayers)
     B = array('f', [0.0]*noOfTempLayers)
@@ -46,10 +42,6 @@ def init_soillayertemperature(int noOfSoilLayers,
     heatConductivity = array('f', [0.0]*noOfTempLayers)
     heatConductivityMean = array('f', [0.0]*noOfTempLayers)
     heatCapacity = array('f', [0.0]*noOfTempLayers)
-    solution = array('f', [0.0]*noOfTempLayers)
-    matrixDiagonal = array('f', [0.0]*noOfTempLayers)
-    matrixLowerTriangle = array('f', [0.0]*noOfTempLayers)
-    heatFlow = array('f', [0.0]*noOfTempLayers)
     # initialize the two additional layers to the same values 
     # as the bottom most standard soil layer
     # even though this hadn't been done before it was ok, 
@@ -65,6 +57,7 @@ def init_soillayertemperature(int noOfSoilLayers,
     cdef float lti_1, lti
     cdef float ts, dw, cw, dq, cq, da, ca, dh, ch,sbdi, smi, sati, somi
     cdef float hci_1, hci
+    cdef float lt[noOfTempLayers]
     # Initialising the soil properties
     cdef int i
     for i in range(noOfSoilLayers):
@@ -75,15 +68,18 @@ def init_soillayertemperature(int noOfSoilLayers,
     # with Cholesky-Method
     groundLayer = noOfTempLayers - 2
     bottomLayer = noOfTempLayers - 1
-    layerThickness[groundLayer] = 2.0 * layerThickness[groundLayer - 1]
-    layerThickness[bottomLayer] = 1.0
+    # the parameter stays untouched, the ground and bottom layer get their own thickness
+    for i in range(noOfTempLayers):
+        lt[i] = layerThickness[i]
+    lt[groundLayer] = 2.0 * lt[groundLayer - 1]
+    lt[bottomLayer] = 1.0
     soilTemperature[groundLayer] = (soilTemperature[groundLayer - 1] + baseTemp) * 0.5
     soilTemperature[bottomLayer] = baseTemp
-    V[0] = layerThickness[0]
-    B[0] = 2.0 / layerThickness[0]
+    V[0] = lt[0]
+    B[0] = 2.0 / lt[0]
     for i in range(1, noOfTempLayers):
-        lti_1 = layerThickness[i-1] # [m]
-        lti = layerThickness[i] # [m]
+        lti_1 = lt[i-1] # [m]
+        lti = lt[i] # [m]
         B[i] = 2.0 / (lti + lti_1) # [m]
         V[i] = lti * nTau # [m3]
     # End determination of the geometry parameters for soil temperature calculation
@@ -142,8 +138,8 @@ def init_soillayertemperature(int noOfSoilLayers,
     # Calculation of the mean heat conductivity per layer
     heatConductivityMean[0] = heatConductivity[0]
     for i in range(1, noOfTempLayers):
-        lti_1 = layerThickness[i - 1]
-        lti = layerThickness[i]
+        lti_1 = lt[i - 1]
+        lti = lt[i]
         hci_1 = heatConductivity[i - 1]
         hci = heatConductivity[i]
         # @todo Claas: check formula
@@ -160,7 +156,7 @@ def init_soillayertemperature(int noOfSoilLayers,
     for i in range(noOfTempLayers):
         matrixPrimaryDiagonal[i] = volumeMatrix[i] \
             - matrixSecondaryDiagonal[i] - matrixSecondaryDiagonal[i + 1] # [J K-1]
-    return  soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity, solution, matrixDiagonal, matrixLowerTriangle, heatFlow
+    return  soilSurfaceTemperature, soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity
 
 def model_soillayertemperature(int noOfSoilLayers,
                                int noOfTempLayers,
@@ -192,11 +188,7 @@ def model_soillayertemperature(int noOfSoilLayers,
                                float matrixSecondaryDiagonal[noOfTempLayersPlus1],
                                float heatConductivity[noOfTempLayers],
                                float heatConductivityMean[noOfTempLayers],
-                               float heatCapacity[noOfTempLayers],
-                               float solution[noOfTempLayers],
-                               float matrixDiagonal[noOfTempLayers],
-                               float matrixLowerTriangle[noOfTempLayers],
-                               float heatFlow[noOfTempLayers]):
+                               float heatCapacity[noOfTempLayers]):
     """
     Model of the soil layer temperatures
     Author: Michael Berg-Mohnicke
@@ -210,14 +202,20 @@ def model_soillayertemperature(int noOfSoilLayers,
     cdef int bottomLayer
     cdef int i
     cdef int j, j_1
+    cdef float solution[noOfTempLayers]
+    cdef float matrixDiagonal[noOfTempLayers]
+    cdef float matrixLowerTriangle[noOfTempLayers]
+    cdef float heatFlow[noOfTempLayers]
     groundLayer = noOfTempLayers - 2
     bottomLayer = noOfTempLayers - 1
     ##############################################################
     # Internal Subroutine Numerical Solution - Suckow,F. (1986)
     ##############################################################
     #soilSurfaceTemperature = calcSoilSurfaceTemperature(prevDaySoilSurfaceTemperature, tmin, tmax, globrad)
+    for i in range(noOfTempLayers):
+        heatFlow[i] = 0.0
+        matrixLowerTriangle[i] = 0.0
     heatFlow[0] = soilSurfaceTemperature * B[0] * heatConductivityMean[0] # [J]
-    #assert _heatFlow[i>0] == 0.0;
     for i in range(noOfTempLayers):
         solution[i] = (volumeMatrixOld[i] + (volumeMatrix[i] - volumeMatrixOld[i]) / layerThickness[i]) \
                       * soilTemperature[i] + heatFlow[i]
@@ -251,7 +249,7 @@ def model_soillayertemperature(int noOfSoilLayers,
         #newSoilTemperature[i] = soilTemperature[i]
     volumeMatrixOld[groundLayer] = volumeMatrix[groundLayer]
     volumeMatrixOld[bottomLayer] = volumeMatrix[bottomLayer]
-    return  soilTemperature
+    return  soilTemperature, V, B, volumeMatrix, volumeMatrixOld, matrixPrimaryDiagonal, matrixSecondaryDiagonal, heatConductivity, heatConductivityMean, heatCapacity
 
 
 

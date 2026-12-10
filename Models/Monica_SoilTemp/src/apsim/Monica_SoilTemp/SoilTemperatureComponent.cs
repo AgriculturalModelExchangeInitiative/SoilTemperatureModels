@@ -310,9 +310,9 @@ public class SoilTemperatureComponent
     }
 
     /// <summary>
-    /// Gets and sets the layerThickness
+    /// Gets and sets the layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m
     /// </summary>
-    [Description("layerThickness")] 
+    [Description("layerThickness; the ground and bottom layer (the last two) get 2 * the last soil layer's and 1 m")] 
     [Units("m")] 
     public double[] layerThickness
     {

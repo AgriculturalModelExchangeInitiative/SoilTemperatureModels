@@ -1,12 +1,13 @@
 # corrected for very low radiation in winter
 cdef float shadingCoefficient
-globrad = max(8.33, globrad)
+cdef float rad
+rad = max(8.33, globrad)
 shadingCoefficient = 0.1 + ((soilCoverage * dampingFactor) + ((1 - soilCoverage) * (1 - dampingFactor)))
 
 # Soil surface temperature calculation following Williams 1984
 soilSurfaceTemperature = \
     (1.0 - shadingCoefficient) \
-    * (tmin + ((tmax - tmin) * pow((0.03 * globrad), 0.5))) \
+    * (tmin + ((tmax - tmin) * pow((0.03 * rad), 0.5))) \
     + shadingCoefficient * soilSurfaceTemperature
 
 # damping negative temperatures due to heat loss for freezing water

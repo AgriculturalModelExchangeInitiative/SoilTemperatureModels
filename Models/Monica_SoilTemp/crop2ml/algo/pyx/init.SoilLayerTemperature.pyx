@@ -15,6 +15,7 @@ cdef int bottomLayer
 cdef float lti_1, lti
 cdef float ts, dw, cw, dq, cq, da, ca, dh, ch,sbdi, smi, sati, somi
 cdef float hci_1, hci
+cdef float lt[noOfTempLayers]
 
 # Initialising the soil properties
 cdef int i
@@ -29,16 +30,19 @@ for i in range(noOfSoilLayers):
 
 groundLayer = noOfTempLayers - 2
 bottomLayer = noOfTempLayers - 1
-layerThickness[groundLayer] = 2.0 * layerThickness[groundLayer - 1]
-layerThickness[bottomLayer] = 1.0
+# the parameter stays untouched, the ground and bottom layer get their own thickness
+for i in range(noOfTempLayers):
+    lt[i] = layerThickness[i]
+lt[groundLayer] = 2.0 * lt[groundLayer - 1]
+lt[bottomLayer] = 1.0
 soilTemperature[groundLayer] = (soilTemperature[groundLayer - 1] + baseTemp) * 0.5
 soilTemperature[bottomLayer] = baseTemp
 
-V[0] = layerThickness[0]
-B[0] = 2.0 / layerThickness[0]
+V[0] = lt[0]
+B[0] = 2.0 / lt[0]
 for i in range(1, noOfTempLayers):
-    lti_1 = layerThickness[i-1] # [m]
-    lti = layerThickness[i] # [m]
+    lti_1 = lt[i-1] # [m]
+    lti = lt[i] # [m]
     B[i] = 2.0 / (lti + lti_1) # [m]
     V[i] = lti * nTau # [m3]
 # End determination of the geometry parameters for soil temperature calculation
@@ -108,8 +112,8 @@ soilSurfaceTemperature = initialSurfaceTemp
 heatConductivityMean[0] = heatConductivity[0]
  
 for i in range(1, noOfTempLayers):
-    lti_1 = layerThickness[i - 1]
-    lti = layerThickness[i]
+    lti_1 = lt[i - 1]
+    lti = lt[i]
     hci_1 = heatConductivity[i - 1]
     hci = heatConductivity[i]
 

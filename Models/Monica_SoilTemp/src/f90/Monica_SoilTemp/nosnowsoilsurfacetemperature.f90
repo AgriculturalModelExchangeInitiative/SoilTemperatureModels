@@ -17,6 +17,7 @@ CONTAINS
         REAL, INTENT(IN) :: dampingFactor
         REAL, INTENT(INOUT) :: soilSurfaceTemperature
         REAL:: shadingCoefficient
+        REAL:: rad
         !- Name: NoSnowSoilSurfaceTemperature -Version: 1, -Time step: 1
         !- Description:
     !            * Title: Soil surface temperature
@@ -88,11 +89,11 @@ CONTAINS
     !                          ** max : 
     !                          ** min : 
     !                          ** unit : °C
-        globrad = MAX(8.33, globrad)
+        rad = MAX(8.33, globrad)
         shadingCoefficient = 0.1 + (soilCoverage * dampingFactor + ((1 -  &
                 soilCoverage) * (1 - dampingFactor)))
         soilSurfaceTemperature = (1.0 - shadingCoefficient) * (tmin + ((tmax  &
-                - tmin) *  ((0.03 * globrad) ** 0.5))) + (shadingCoefficient *  &
+                - tmin) *  ((0.03 * rad) ** 0.5))) + (shadingCoefficient *  &
                 soilSurfaceTemperature)
         IF(soilSurfaceTemperature .LT. 0.0) THEN
             soilSurfaceTemperature = soilSurfaceTemperature * 0.5
