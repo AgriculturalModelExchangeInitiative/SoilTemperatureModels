@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE Package PUBLIC " " "https://raw.githubusercontent.com/AgriculturalModelExchangeInitiative/crop2ml/master/package.dtd">
 <!-- crop2mlversion : used to specify which version of crop2ml DTD models are conformed to-->
-<Package name="Monica_SoilTemp.SoilTemp" version="1.0" license="MIT" crop2mlVersion="1.0.0">
+<Package name="Monica_SoilTemp.SoilTemperature" version="1.0" license="MIT" crop2mlVersion="1.0.0">
     <Authors>
         <FirstAndLastName>Michael Berg-Mohnicke</FirstAndLastName>
         <Institution>ZALF e.V.</Institution>
     </Authors>
     <Encoders>
         <FirstAndLastName>Michael Berg-Mohnicke</FirstAndLastName>
-        <Institution>ZALF e.V.</Institution>  
+        <Institution>ZALF e.V.</Institution>
         <Email>michael.berg-mohnicke@zalf.de</Email>
     </Encoders>
     <Features>
@@ -21,9 +21,24 @@
         <file></file>
     </Doc>
     <Transformation path="/src">
-            <pyx />
+        <Languages>
+            <pyx/>
+            <py/>
+            <cs/>
+            <java/>
+            <f90/>
+            <cpp/>
+            <r/>
         </Languages>
-        <Platforms>          
+        <Platforms>
+            <openalea/>
+            <bioma/>
+            <simplace/>
+            <record/>
+            <dssat/>
+            <apsim/>
+            <stics/>
+            <sirius/>
         </Platforms>
     </Transformation>
 </Package>
